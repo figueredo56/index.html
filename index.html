@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title id="page-title">ZARD Finance | Creador de Tokens & Ecosistema Web3</title>
+    <title id="page-title">ZARD FINANCE | Creador de Tokens & Ecosistema Web3</title>
 
-    <!-- Etiquetas Open Graph para Redes Sociales -->
+    <!-- Etiquetas Open Graph y Twitter para Redes Sociales -->
     <meta property="og:url" content="https://figueredo56.github.io/DAIoficial/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ZARD Finance | Creador de Tokens & Ecosistema Web3">
-    <meta property="og:description" content="Crea tokens seguros sin impuestos en BNB Smart Chain con liquidez en ZARD, PANGA, ZARED o ZYM y balances en tiempo real.">
+    <meta property="og:title" content="ZARD FINANCE | Creador de Tokens & Ecosistema Web3">
+    <meta property="og:description" content="Crea tokens seguros en BNB Smart Chain eligiendo liquidez con ZARD, PANGA, ZARED o ZYM.">
     <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@
             height: 100vh;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.9;
+            opacity: 0.85;
         }
 
         @keyframes pulseBorder {
@@ -94,42 +94,10 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* PORTADA ROTATIVA CON EFECTO DE CAMBIO */
-        .banner-rotator-box {
-            position: relative;
-            width: 100%;
-            height: 225px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 28px rgba(76, 201, 240, 0.45), 0 0 42px rgba(249, 115, 22, 0.22);
-            background: #1a0b38;
-        }
-
-        .rotator-slide {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transform: scale(1.06);
-            transition: opacity 0.9s ease, transform 4.2s ease;
-            pointer-events: none;
-        }
-
-        .rotator-slide.active {
-            opacity: 1;
-            transform: scale(1);
-            z-index: 1;
-        }
-
-        .rotator-glow-bar {
-            position: absolute;
-            inset: 0;
-            z-index: 2;
-            background: linear-gradient(180deg, rgba(125,211,252,0.12), rgba(24,10,56,0.22) 65%, rgba(168,85,247,0.25));
-            pointer-events: none;
+        @keyframes centerSpinPulse {
+            0% { transform: scale(0.98) rotate(0deg); }
+            50% { transform: scale(1.04) rotate(2deg); }
+            100% { transform: scale(0.98) rotate(0deg); }
         }
 
         /* PANTALLA DE BIENVENIDA */
@@ -137,14 +105,13 @@
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: rgba(9, 4, 24, 0.84);
+            background: rgba(5, 2, 12, 0.82);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
             padding: 32px 20px;
             text-align: center;
             transition: opacity 0.5s ease, visibility 0.5s ease;
@@ -156,51 +123,15 @@
             pointer-events: none;
         }
 
-        .welcome-bg-watermark {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background-image: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png');
-            background-size: cover;
-            background-position: center;
-            opacity: 0.22;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .welcome-lang-box {
-            position: absolute;
-            top: 15px;
-            right: 18px;
-            z-index: 5;
-            background: rgba(14, 6, 36, 0.92);
-            border: 1px solid rgba(125, 211, 252, 0.8);
-            padding: 7px 13px;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-        }
-
-        .welcome-lang-box select {
-            background: transparent;
-            color: #fff;
-            border: none;
-            font-size: 0.9em;
-            font-weight: bold;
-            outline: none;
-            cursor: pointer;
-        }
-
         .giant-glow-logo {
-            width: 196px;
-            height: 196px;
-            min-width: 196px;
-            min-height: 196px;
+            width: 185px;
+            height: 185px;
             border-radius: 50%;
             overflow: hidden;
             border: 4px solid var(--neon-cyan);
-            background: rgba(24, 10, 56, 0.85);
+            background: rgba(0,0,0,0.8);
             padding: 6px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             position: relative;
             z-index: 2;
             animation: powerGlow 3s ease-in-out infinite;
@@ -216,119 +147,51 @@
         .welcome-content-box {
             position: relative;
             z-index: 2;
-            max-width: 860px;
+            max-width: 760px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            background: rgba(18, 8, 46, 0.85);
-            border: 1.5px solid rgba(168, 85, 247, 0.7);
-            border-radius: 24px;
-            padding: 28px 24px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 45px rgba(168, 85, 247, 0.45), 0 0 30px rgba(125, 211, 252, 0.25);
+            gap: 14px;
+            background: rgba(9, 4, 22, 0.78);
+            border: 1px solid rgba(76, 201, 240, 0.45);
+            border-radius: 22px;
+            padding: 22px 20px;
         }
 
-        .welcome-brand-potent {
+        .welcome-content-box h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.25rem;
-            font-weight: 900;
-            letter-spacing: 1.8px;
-            line-height: 1.2;
-            color: #c084fc;
-            text-shadow: 0 0 18px #9333ea, 0 0 38px #7e22ce, 0 0 60px rgba(168, 85, 247, 0.85);
+            color: #ffffff;
+            font-size: 1.85rem;
+            line-height: 1.3;
         }
 
-        @media (max-width: 560px) {
-            .welcome-brand-potent {
-                font-size: 1.62rem;
-            }
-        }
-
-        .welcome-sub-tech {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: #7dd3fc;
-            letter-spacing: 0.7px;
-            line-height: 1.45;
-        }
-
-        .welcome-green-copy {
-            color: #34d399;
-            font-size: 1.18rem;
-            line-height: 1.8;
-            font-weight: 500;
-            text-align: left;
-            text-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
-        }
-
-        @media (max-width: 560px) {
-            .welcome-green-copy {
-                font-size: 1.08rem;
-                line-height: 1.72;
-            }
-        }
-
-        .welcome-green-copy p {
-            margin-bottom: 12px;
-        }
-
-        .welcome-green-copy p:last-child {
-            margin-bottom: 0;
-        }
-
-        .tok-zard {
-            color: #38bdf8;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
-        }
-
-        .tok-panga {
-            color: #facc15;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
-        }
-
-        .tok-zared {
-            color: #f472b6;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(244, 114, 182, 0.55);
-        }
-
-        .tok-zym {
-            color: #c084fc;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(192, 132, 252, 0.55);
+        .welcome-content-box p {
+            color: #f5efff;
+            font-size: 1.1rem;
+            line-height: 1.65;
         }
 
         .ecosystem-enter-btn {
             display: inline-block;
-            padding: 18px 42px;
-            background: linear-gradient(135deg, rgba(123,44,191,0.95), rgba(6,214,160,0.8));
+            padding: 16px 38px;
+            background: linear-gradient(135deg, rgba(123,44,191,0.95), rgba(6,214,160,0.85));
             border: 2px solid var(--neon-green);
             border-radius: 16px;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.08rem;
+            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            box-shadow: 0 0 45px rgba(6,214,160,0.8), 0 0 25px rgba(76,201,240,0.6);
-            transition: all 0.3s ease;
-            margin-top: 12px;
+            box-shadow: 0 0 40px rgba(6,214,160,0.75);
+            margin-top: 10px;
             position: relative;
             z-index: 2;
-        }
-
-        .ecosystem-enter-btn:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 65px var(--neon-green), 0 0 35px var(--neon-cyan);
         }
 
         /* ESTRUCTURA PRINCIPAL */
         .main-wrapper {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1120px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -345,12 +208,9 @@
             padding: 12px 18px;
             border-radius: 16px;
             backdrop-filter: blur(14px);
-            box-shadow: 0 4px 25px rgba(0,0,0,0.65), 0 0 15px rgba(76,201,240,0.2);
             position: sticky;
             top: 8px;
             z-index: 50;
-            flex-wrap: wrap;
-            gap: 10px;
         }
 
         .logo-container {
@@ -366,14 +226,12 @@
             border-radius: 50%;
             border: 2px solid var(--neon-cyan);
             object-fit: cover;
-            box-shadow: 0 0 12px var(--neon-cyan);
         }
 
         .brand-name {
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
             font-size: 1.05rem;
-            letter-spacing: 0.5px;
         }
 
         .brand-name .lite {
@@ -384,7 +242,6 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
         }
 
         .lang-selector {
@@ -407,18 +264,11 @@
             font-size: 0.8rem;
             cursor: pointer;
             box-shadow: 0 0 16px rgba(6,214,160,0.65);
-            transition: all 0.25s ease;
-            white-space: nowrap;
         }
 
         .btn-connect.connected {
             background: linear-gradient(135deg, var(--primary-purple), var(--neon-cyan));
             color: #fff;
-            box-shadow: 0 0 16px var(--neon-cyan);
-        }
-
-        .content-container {
-            width: 100%;
         }
 
         .view-section {
@@ -432,580 +282,453 @@
             display: flex;
         }
 
-        .welcome-hero, .creator-header-banner {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .welcome-hero h1, .creator-header-banner h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .welcome-hero p, .creator-header-banner p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* CUADRÍCULA 2x2 DE DApps / SECCIONES */
-        .hub-cards-grid {
+        /* BANNER PRINCIPAL CON FÉNIX Y MASCOTA */
+        .top-duo-banner {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 28px rgba(76, 201, 240, 0.45);
+            background: #080314;
+            padding: 8px;
         }
 
         @media (max-width: 650px) {
-            .hub-cards-grid {
+            .top-duo-banner {
                 grid-template-columns: 1fr;
             }
         }
 
-        .hub-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-glow);
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 18px rgba(76, 201, 240, 0.16);
-        }
-
-        .hub-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 28px rgba(76, 201, 240, 0.55), 0 0 36px rgba(247, 37, 133, 0.22);
-        }
-
-        .card-img-banner {
+        .top-duo-banner img {
             width: 100%;
-            height: 122px;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid rgba(76, 201, 240, 0.35);
-            background: #0b041a;
-        }
-
-        .card-custom-img {
-            width: 100%;
-            height: 100%;
+            height: 195px;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            border-radius: 12px;
         }
 
-        .hub-card:hover .card-custom-img {
-            transform: scale(1.05);
-        }
-
-        .hub-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.92rem;
-            color: #fff;
-        }
-
-        .hub-card p {
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
-
-        .card-link-text {
-            display: inline-block;
-            margin-top: auto;
-            padding: 7px 12px;
-            background: linear-gradient(135deg, rgba(76,201,240,0.2), rgba(123,44,191,0.3));
-            border: 1px solid var(--neon-cyan);
-            border-radius: 9px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--neon-cyan);
-            align-self: flex-start;
-            text-decoration: none;
-        }
-
-        /* BARRA DE ENLACES RÁPIDOS */
-        .quick-links-box {
-            background: rgba(14, 6, 30, 0.94);
-            border: 1.5px solid rgba(192, 132, 252, 0.45);
-            border-radius: 16px;
-            padding: 14px;
+        /* ESCENARIO INTERACTIVO DE 3 PANELES (CIRCUITOS/MONEDAS + LOGO CENTRAL + ONDAS) */
+        .lp-stage-card {
+            background: linear-gradient(160deg, rgba(16, 7, 36, 0.96), rgba(8, 22, 42, 0.96));
+            border: 2px solid var(--neon-cyan);
+            border-radius: 20px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            box-shadow: 0 0 24px rgba(123, 44, 191, 0.25);
+            gap: 14px;
+            box-shadow: 0 0 32px rgba(76, 201, 240, 0.35);
         }
 
-        .quick-links-title {
-            text-align: center;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #e9d5ff;
-        }
-
-        .quick-links-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        @media (max-width: 650px) {
-            .quick-links-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        .quick-link-pill {
-            background: rgba(30, 12, 58, 0.9);
-            border: 1px solid rgba(76, 201, 240, 0.4);
-            color: #f8fafc;
-            border-radius: 9px;
-            padding: 8px 10px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-align: center;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .quick-link-pill:hover {
-            border-color: var(--neon-green);
-            box-shadow: 0 0 14px rgba(6, 214, 160, 0.4);
-        }
-
-        /* CONTENEDOR RECTANGULAR NÍTIDO A LO ANCHO: 40 NODOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS DER */
-        .zard-wow-arena {
-            position: relative;
-            overflow: hidden;
-            background:
-                linear-gradient(90deg, rgba(147, 51, 234, 0.24), rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.24)),
-                rgba(16, 8, 42, 0.96);
-            border: 2px solid var(--neon-cyan);
-            border-radius: 18px;
-            padding: 14px;
-            box-shadow: 0 0 36px rgba(76, 201, 240, 0.35), 0 0 65px rgba(168, 85, 247, 0.25);
-            animation: pulseBorder 3.4s infinite ease-in-out;
-        }
-
-        .zard-wow-top {
+        .lp-stage-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 10px;
         }
 
-        .zard-wow-title {
+        .lp-stage-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.92rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, #c084fc, #7dd3fc, #34d399, #facc15);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .zard-wow-chips {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-
-        @media (max-width: 680px) {
-            .zard-wow-chips {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        .zard-wow-chip {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 9px;
-            border-radius: 12px;
-            background: rgba(34, 16, 74, 0.92);
-            border: 1.5px solid rgba(125, 211, 252, 0.45);
-            color: #fff;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            text-align: left;
-        }
-
-        .zard-wow-chip img {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
-        }
-
-        .zard-wow-chip.active {
-            border-color: #e0f2fe;
-            box-shadow: 0 0 20px rgba(125, 211, 252, 0.65), 0 0 28px rgba(168, 85, 247, 0.45);
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.32));
-            transform: translateY(-2px);
-        }
-
-        /* DEGRADADO HORIZONTAL: MORADITO IZQUIERDA -> AZUL MEDIO -> VERDECITO DERECHA */
-        .wide-triple-stage {
-            position: relative;
-            width: 100%;
-            height: 228px;
-            border-radius: 14px;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 12% 50%, rgba(192, 132, 252, 0.55), transparent 48%),
-                radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.55), transparent 52%),
-                radial-gradient(circle at 88% 50%, rgba(52, 211, 153, 0.55), transparent 48%),
-                linear-gradient(90deg, #3b0764 0%, #5b21b6 24%, #1d4ed8 50%, #0284c7 74%, #059669 100%);
-            border: 1.5px solid rgba(125, 211, 252, 0.85);
-            display: grid;
-            grid-template-columns: 1.32fr 0.92fr 1.24fr;
-            align-items: stretch;
-        }
-
-        @media (max-width: 560px) {
-            .wide-triple-stage {
-                height: 196px;
-                grid-template-columns: 1.28fr 0.9fr 1.22fr;
-            }
-        }
-
-        #creatorFlameCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .stage-col {
-            position: relative;
-            z-index: 2;
-            padding: 8px 6px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-right: 1px solid rgba(255, 255, 255, 0.2);
-            min-width: 0;
-        }
-
-        .stage-col:last-child {
-            border-right: none;
-        }
-
-        .stage-label {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.6rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            letter-spacing: 0.4px;
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            color: var(--neon-green);
         }
 
-        /* LOGO PRINCIPAL MÁS GRANDE PERO SIEMPRE CONTENIDO DENTRO DEL MARCO */
-        .center-logo-medallion {
-            margin: auto;
-            width: 142px;
-            height: 142px;
-            max-width: 92%;
-            max-height: 76%;
-            border-radius: 50%;
-            padding: 5px;
-            background: conic-gradient(from 0deg, #c084fc, #7dd3fc, #34d399, #facc15, #c084fc);
-            box-shadow: 0 0 36px rgba(125, 211, 252, 0.95), 0 0 54px rgba(52, 211, 153, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (max-width: 560px) {
-            .center-logo-medallion {
-                width: 116px;
-                height: 116px;
-            }
-        }
-
-        .center-logo-medallion img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #2e1065;
-        }
-
-        .center-token-badge {
-            text-align: center;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow: 0 0 12px rgba(0, 0, 0, 0.75);
-        }
-
-        .zap-btn {
-            background: linear-gradient(135deg, #9333ea, #38bdf8, #10b981);
-            color: #fff;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 10px;
+        .lp-stage-pill {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(125, 211, 252, 0.65);
-        }
-
-        /* FORMULARIO DE CREACIÓN */
-        .creator-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-glow);
-            border-radius: 20px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            backdrop-filter: blur(12px);
-            animation: pulseBorder 4s infinite ease-in-out;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .input-group label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--neon-cyan);
-        }
-
-        .text-input {
-            width: 100%;
-            background: rgba(8, 3, 18, 0.9);
-            border: 1px solid rgba(76, 201, 240, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(76, 201, 240, 0.16);
+            border: 1px solid var(--neon-cyan);
             color: #fff;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            outline: none;
         }
 
-        .text-input:focus {
-            border-color: var(--neon-green);
-            box-shadow: 0 0 12px rgba(6, 214, 160, 0.35);
-        }
-
-        .supply-buttons {
+        .lp-selector-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
         }
 
-        @media (max-width: 520px) {
-            .supply-buttons {
+        @media (max-width: 600px) {
+            .lp-selector-tabs {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
+        .lp-tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(76, 201, 240, 0.35);
+            border-radius: 12px;
+            padding: 10px;
+            color: #fff;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .lp-tab-btn img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+
+        .lp-tab-btn .sym {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .lp-tab-btn .addr-mini {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .lp-tab-btn.active {
+            border-color: var(--neon-green);
+            background: rgba(6, 214, 160, 0.16);
+            box-shadow: 0 0 18px rgba(6, 214, 160, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .triptych-visual-box {
+            display: grid;
+            grid-template-columns: 1.15fr 0.9fr 1.15fr;
+            gap: 12px;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(76, 201, 240, 0.18), rgba(6, 3, 16, 0.95));
+            border: 1.5px solid rgba(76, 201, 240, 0.55);
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        @media (max-width: 780px) {
+            .triptych-visual-box {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .triptych-panel {
+            background: rgba(5, 10, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .triptych-caption {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            color: var(--neon-cyan);
+            margin-top: 8px;
+            letter-spacing: 0.6px;
+        }
+
+        .center-emblem-frame {
+            width: 146px;
+            height: 146px;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, var(--neon-green), var(--neon-cyan), var(--neon-pink), var(--neon-gold), var(--neon-green));
+            box-shadow: 0 0 32px rgba(76, 201, 240, 0.7), 0 0 50px rgba(6, 214, 160, 0.4);
+            animation: centerSpinPulse 4s infinite ease-in-out;
+        }
+
+        .center-emblem-frame img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #060212;
+        }
+
+        .center-token-label {
+            margin-top: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .center-token-ca {
+            font-family: monospace;
+            font-size: 0.68rem;
+            color: var(--neon-green);
+            word-break: break-all;
+            margin-top: 2px;
+        }
+
+        /* TARJETA PRINCIPAL DEL FORMULARIO */
+        .liquidity-card {
+            background: rgba(13, 5, 28, 0.94);
+            border: 1.5px solid var(--neon-cyan);
+            border-radius: 20px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            animation: pulseBorder 3.5s infinite ease-in-out;
+        }
+
+        .pool-badge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(6, 214, 160, 0.12);
+            border: 1px solid rgba(6, 214, 160, 0.4);
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: #a7f3d0;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+            margin-right: 6px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .input-group label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .dual-inputs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .text-input {
+            width: 100%;
+            background: rgba(10, 4, 24, 0.88);
+            border: 1px solid var(--border-glow);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 14px rgba(76, 201, 240, 0.4);
+        }
+
+        .text-input.short {
+            max-width: 130px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .supply-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
         .supply-btn {
-            background: rgba(123, 44, 191, 0.25);
+            background: rgba(0,0,0,0.55);
             border: 1px solid var(--border-glow);
             color: #fff;
-            padding: 8px;
-            border-radius: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
+            padding: 9px 4px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 600;
             cursor: pointer;
         }
 
         .supply-btn.active {
-            background: linear-gradient(135deg, var(--neon-cyan), var(--primary-purple));
-            border-color: #fff;
-            box-shadow: 0 0 14px rgba(76, 201, 240, 0.6);
+            background: var(--primary-purple);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px var(--neon-cyan);
         }
 
         .optional-box {
-            background: rgba(10, 4, 24, 0.75);
-            border: 1px dashed rgba(76, 201, 240, 0.5);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(76, 201, 240, 0.4);
             border-radius: 14px;
-            padding: 14px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .optional-tag {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--neon-green);
-        }
-
-        .eco-liquidity-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
         }
 
-        @media (max-width: 600px) {
+        .optional-tag {
+            font-size: 0.74rem;
+            color: var(--neon-gold);
+            font-weight: 600;
+        }
+
+        /* SELECTOR DE TOKENS PARA LIQUIDEZ */
+        .eco-liquidity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 520px) {
             .eco-liquidity-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         .eco-token-card {
-            background: rgba(12, 5, 26, 0.92);
-            border: 1.5px solid rgba(255, 255, 255, 0.16);
-            border-radius: 14px;
-            padding: 12px;
+            background: rgba(12, 5, 28, 0.88);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 13px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: all 0.25s ease;
         }
 
         .eco-token-card:hover {
+            border-color: var(--neon-cyan);
             transform: translateY(-2px);
-            border-color: rgba(76, 201, 240, 0.65);
         }
 
-        .eco-token-card.active-lp {
+        .eco-token-card.selected-lp {
             border-color: var(--neon-green);
-            box-shadow: 0 0 22px rgba(6, 214, 160, 0.42), 0 0 14px rgba(76, 201, 240, 0.35);
-            background: linear-gradient(135deg, rgba(6, 214, 160, 0.12), rgba(18, 8, 35, 0.96));
+            background: rgba(6, 214, 160, 0.14);
+            box-shadow: 0 0 22px rgba(6, 214, 160, 0.45);
         }
 
         .eco-token-top {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
         }
 
         .eco-token-top img {
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.35);
+            border: 2px solid var(--neon-cyan);
         }
 
         .eco-liquidity-info {
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            overflow: hidden;
         }
 
-        .eco-liquidity-info .name {
+        .eco-liquidity-info span.name {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 800;
         }
 
-        .eco-liquidity-info .desc {
-            font-size: 0.78rem;
-            color: #e2e8f0;
+        .eco-liquidity-info span.desc {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .eco-liquidity-info span.ca-sub {
+            font-family: monospace;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            word-break: break-all;
         }
 
         .eco-badge {
-            display: inline-block;
-            width: fit-content;
-            font-size: 0.66rem;
-            padding: 2px 7px;
+            font-size: 0.65rem;
+            padding: 2px 8px;
             border-radius: 999px;
             font-weight: 700;
-            margin-top: 2px;
+            width: fit-content;
+            margin-top: 3px;
         }
 
-        .badge-lp {
+        .badge-selected {
             background: rgba(6, 214, 160, 0.22);
             color: var(--neon-green);
             border: 1px solid var(--neon-green);
         }
 
-        .badge-bal {
+        .badge-ready {
             background: rgba(76, 201, 240, 0.14);
-            color: #bae6fd;
+            color: var(--neon-cyan);
             border: 1px solid rgba(76, 201, 240, 0.45);
         }
 
         .eco-link {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--neon-cyan);
             text-decoration: none;
             font-weight: 600;
-            width: fit-content;
         }
 
-        .shield-info-card {
-            background: rgba(6, 214, 160, 0.12);
-            border: 1px solid var(--neon-green);
-            color: #d1fae5;
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 0.8rem;
+        .eco-link:hover {
+            text-decoration: underline;
         }
 
         .action-buttons {
             display: flex;
             gap: 10px;
-            flex-wrap: wrap;
+            margin-top: 6px;
         }
 
         .btn-action {
             flex: 1;
-            min-width: 150px;
-            padding: 12px 18px;
+            padding: 14px 12px;
             border-radius: 12px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 700;
             border: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-action:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-action.secondary {
-            background: rgba(123, 44, 191, 0.35);
-            border: 1px solid var(--border-glow);
-            color: #fff;
+            cursor: pointer;
+            text-align: center;
         }
 
         .btn-action.supply {
-            background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan), var(--primary-purple));
-            background-size: 220% 220%;
-            animation: shimmerBtn 3.5s ease infinite;
-            color: #05020f;
-            box-shadow: 0 0 24px rgba(6, 214, 160, 0.55);
+            background: linear-gradient(135deg, var(--primary-purple), var(--neon-pink), var(--neon-cyan));
+            background-size: 200% 200%;
+            animation: shimmerBtn 4s ease infinite;
+            color: #fff;
+            box-shadow: 0 0 22px rgba(247,37,133,0.6);
         }
 
         .lp-info-box {
-            background: rgba(10, 4, 24, 0.85);
-            border: 1px solid rgba(76, 201, 240, 0.4);
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 0.82rem;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            word-break: break-word;
         }
 
         .text-glow {
@@ -1015,391 +738,315 @@
 
         /* MODALES */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
             display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 2, 12, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 10000;
             justify-content: center;
             align-items: center;
-            z-index: 10000;
-            padding: 16px;
+            padding: 20px;
         }
 
         .modal-content {
-            background: #120624;
+            background: #140728;
             border: 2px solid var(--neon-cyan);
             border-radius: 18px;
-            padding: 22px;
             width: 100%;
-            max-width: 390px;
+            max-width: 360px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             gap: 12px;
             text-align: center;
-            box-shadow: 0 0 40px rgba(76, 201, 240, 0.45);
-        }
-
-        .browser-tip-box {
-            background: rgba(76, 201, 240, 0.14);
-            border: 1px solid rgba(76, 201, 240, 0.45);
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 0.74rem;
-            color: #e0f2fe;
-            text-align: left;
         }
 
         .wallet-option {
-            background: rgba(123, 44, 191, 0.25);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border-glow);
+            padding: 12px 14px;
+            border-radius: 12px;
             color: #fff;
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.86rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
         }
 
         .wallet-option:hover {
-            border-color: var(--neon-green);
-            background: rgba(6, 214, 160, 0.2);
+            background: var(--primary-purple);
+            border-color: var(--neon-cyan);
         }
 
         .wallet-option.disconnect {
-            background: rgba(255, 77, 77, 0.2);
+            background: rgba(255, 77, 77, 0.15);
             border-color: var(--neon-red);
-            color: #fecaca;
+            color: var(--neon-red);
         }
 
         .close-modal {
             background: transparent;
             border: none;
             color: var(--text-muted);
-            font-weight: 700;
+            font-size: 0.78rem;
             cursor: pointer;
             margin-top: 4px;
         }
     </style>
 </head>
 <body>
+
     <canvas id="lightningCanvas"></canvas>
 
     <!-- PANTALLA DE BIENVENIDA -->
     <div id="welcomeOverlay">
-        <div class="welcome-bg-watermark"></div>
-        <div class="welcome-lang-box">
-            <select id="welcomeLangSelect" onchange="changeLanguage(this.value)">
-                <option value="es">🇪🇸 ES</option>
-                <option value="en">🇺🇸 EN</option>
-                <option value="pt">🇧🇷 PT</option>
-                <option value="zh">🇨🇳 中文</option>
-                <option value="ar">🇸🇦 العربية</option>
-            </select>
-        </div>
-
         <div class="giant-glow-logo">
-            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD Giant Logo">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZAARD INNOVATION Core">
         </div>
 
         <div class="welcome-content-box">
-            <div class="welcome-brand-potent">ZAARD INNOVATION</div>
-            <div class="welcome-sub-tech">ARQUITECTURA DE DESPLIEGUE BEP-20 · LIQUIDEZ MULTI-ACTIVO · BNB SMART CHAIN</div>
-            <div class="welcome-green-copy">
-                <p>ZAARD INNOVATION redefine el despliegue on-chain en BNB Smart Chain mediante contratos minimalistas zero-tax de 18 decimales, firma criptográfica directa desde billetera y parámetros estructurados de suministro, metadatos verificables (PinkSale / IPFS) y enlaces comunitarios.</p>
-                <p>Cada creación permite seleccionar respaldo de liquidez inicial con <span class="tok-zard">ZARD</span>, <span class="tok-panga">PANGA</span>, <span class="tok-zared">ZARED</span> o <span class="tok-zym">ZYM</span>, consultando balances reales en vivo directamente desde la red y marcando la pauta técnica del futuro Web3.</p>
+            <h1>CREADOR DE TOKENS & LIQUIDEZ · ZAARD FINANCE</h1>
+            <p>
+                Crea tu token en <strong>BNB Smart Chain (BSC)</strong> y elige con qué activo aportar liquidez inicial:
+                <span style="color: #4cc9f0; font-weight: bold;">ZARD</span>,
+                <span style="color: #f3ba2f; font-weight: bold;">PANGA</span>,
+                <span style="color: #f72585; font-weight: bold;">ZARED</span> o
+                <span style="color: #06d6a0; font-weight: bold;">ZYM</span>.
+            </p>
+            <div>
+                <button type="button" onclick="enterEcosystem()" class="ecosystem-enter-btn">
+                    ⚡ ENTRAR AL CREADOR ↗
+                </button>
             </div>
         </div>
-
-        <button type="button" class="ecosystem-enter-btn" onclick="enterEcosystem()">⚡ ENTRAR A ZARD FINANCE</button>
     </div>
 
-    <!-- ESTRUCTURA PRINCIPAL -->
     <div class="main-wrapper">
         <header>
-            <div class="logo-container" onclick="switchTab('home')">
-                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD Logo" class="nav-logo">
-                <span class="brand-name">ZARD <span class="lite">FINANCE</span></span>
+            <div class="logo-container" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD Finance" class="nav-logo">
+                <span class="brand-name">ZARD<span class="lite">FINANCE</span></span>
             </div>
 
             <div class="header-right">
-                <select id="languageSelect" class="lang-selector" onchange="changeLanguage(this.value)">
+                <select id="languageSelect" onchange="changeLanguage(this.value)" class="lang-selector">
                     <option value="es">🇪🇸 ES</option>
-                    <option value="en">🇺🇸 EN</option>
-                    <option value="pt">🇧🇷 PT</option>
-                    <option value="zh">🇨🇳 中文</option>
-                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇬🇧 EN</option>
                 </select>
-                <button type="button" id="connectWalletBtn" class="btn-connect" onclick="handleWalletClick()">Conectar Billetera</button>
+                <button type="button" id="connectWalletBtn" onclick="handleWalletClick()" class="btn-connect">Conectar Billetera</button>
             </div>
         </header>
 
-        <main class="content-container">
-            <!-- VISTA INICIO -->
-            <section id="tab-home" class="view-section active">
-                <div class="welcome-hero">
-                    <div class="banner-rotator-box" data-rotator>
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285671929-56284b77115a0bdcbf9f41083e68d0a2.png" alt="Portada ZARD 1" class="rotator-slide active">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada ZARD 2" class="rotator-slide">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada ZARD 3" class="rotator-slide">
-                        <div class="rotator-glow-bar"></div>
-                    </div>
-                    <h1>Bienvenido al Núcleo de ZARD Finance</h1>
-                    <p>Selecciona una opción del ecosistema para comenzar en BNB Smart Chain.</p>
+        <section id="tab-creator" class="view-section active">
+            <!-- BANNER SUPERIOR -->
+            <div class="top-duo-banner">
+                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png" alt="Fénix ZAARD">
+                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD Finance Mascota">
+            </div>
+
+            <!-- ESCENARIO DE LIQUIDEZ: CIRCUITOS + EMBLEMA DEL TOKEN ELEGIDO + ONDAS -->
+            <div class="lp-stage-card">
+                <div class="lp-stage-header">
+                    <div class="lp-stage-title">⚡ ESCENARIO DE LIQUIDEZ · ZARD / PANGA / ZARED / ZYM</div>
+                    <div class="lp-stage-pill" id="activeStagePill">Token LP Activo: ZARD</div>
                 </div>
 
-                <div class="hub-cards-grid">
-                    <div class="hub-card" onclick="switchTab('creator')">
-                        <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Crear Token & Liquidez" class="card-custom-img">
+                <div class="lp-selector-tabs">
+                    <button type="button" class="lp-tab-btn active" id="pill-ZARD" onclick="selectLiquidityToken('ZARD')">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD">
+                        <div>
+                            <span class="sym" style="color:var(--neon-cyan);">ZARD</span>
+                            <span class="addr-mini">0xE287...A3fB</span>
                         </div>
-                        <h3>Crear Token & Liquidez</h3>
-                        <p>Crea tu token eligiendo liquidez inicial con ZARD, PANGA, ZARED o ZYM.</p>
-                        <span class="card-link-text">Iniciar Creación →</span>
-                    </div>
+                    </button>
 
-                    <div class="hub-card" onclick="switchTab('creator')">
-                        <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="Balances PANGA ZARED ZYM" class="card-custom-img">
+                    <button type="button" class="lp-tab-btn" id="pill-PANGA" onclick="selectLiquidityToken('PANGA')">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
+                        <div>
+                            <span class="sym" style="color:var(--neon-gold);">PANGA</span>
+                            <span class="addr-mini">0x72fa...cea4</span>
                         </div>
-                        <h3>Balances & Activos BSC</h3>
-                        <p>Consulta saldos en vivo de ZARD, PANGA, ZARED y ZYM en BNB Smart Chain.</p>
-                        <span class="card-link-text">Ver Balances →</span>
-                    </div>
+                    </button>
 
-                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank', 'noopener,noreferrer')">
-                        <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARD Ecosistema" class="card-custom-img">
+                    <button type="button" class="lp-tab-btn" id="pill-ZARED" onclick="selectLiquidityToken('ZARED')">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED">
+                        <div>
+                            <span class="sym" style="color:var(--neon-pink);">ZARED</span>
+                            <span class="addr-mini">0xfc2a...690e</span>
                         </div>
-                        <h3>ZARD Ecosistema</h3>
-                        <p>Explora las plataformas y el portal oficial de ZAARD INNOVATION.</p>
-                        <span class="card-link-text">Explorar Web →</span>
-                    </div>
+                    </button>
 
-                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank', 'noopener,noreferrer')">
-                        <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZAARD Tracker" class="card-custom-img">
+                    <button type="button" class="lp-tab-btn" id="pill-ZYM" onclick="selectLiquidityToken('ZYM')">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
+                        <div>
+                            <span class="sym" style="color:var(--neon-green);">ZYM</span>
+                            <span class="addr-mini">0x3984...7bc7</span>
                         </div>
-                        <h3>ZAARD & PANGA Tracker</h3>
-                        <p>Rastreador de métricas y análisis de tokens del ecosistema en tiempo real.</p>
-                        <span class="card-link-text">Abrir Tracker →</span>
-                    </div>
+                    </button>
                 </div>
 
-                <div class="quick-links-box">
-                    <div class="quick-links-title">🔗 Enlaces Rápidos del Ecosistema</div>
-                    <div class="quick-links-grid">
-                        <button type="button" class="quick-link-pill" onclick="switchTab('home')">⚡ Núcleo ZARD</button>
-                        <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" rel="noopener noreferrer" class="quick-link-pill">🌐 Web Oficial</a>
-                        <a href="https://figueredo56.github.io/zaard-wallet/wallet.html" target="_blank" rel="noopener noreferrer" class="quick-link-pill">👛 ZARD Wallet</a>
-                        <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" rel="noopener noreferrer" class="quick-link-pill">📊 Tracker Pro</a>
+                <div class="triptych-visual-box">
+                    <!-- Panel Izquierdo: Circuitos y Monedas -->
+                    <div class="triptych-panel">
+                        <canvas id="circuitCanvas" width="260" height="150" style="width:100%;max-width:260px;height:150px;"></canvas>
+                        <div class="triptych-caption">CIRCUITOS & NODOS BSC</div>
+                    </div>
+
+                    <!-- Panel Central: Imagen en Alta Calidad del Token Elegido para Liquidez -->
+                    <div class="triptych-panel" style="border-color: var(--neon-green);">
+                        <div class="center-emblem-frame">
+                            <img id="centerLpLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Liquidez Seleccionado">
+                        </div>
+                        <div class="center-token-label" id="centerLpName">ZARD</div>
+                        <div class="center-token-ca" id="centerLpCa">0xE2879d1172215E728472D7827586bd2796aFA3fB</div>
+                    </div>
+
+                    <!-- Panel Derecho: Ondas Energéticas -->
+                    <div class="triptych-panel">
+                        <canvas id="waveCanvas" width="260" height="150" style="width:100%;max-width:260px;height:150px;"></canvas>
+                        <div class="triptych-caption">FLUJO DE LIQUIDEZ EN VIVO</div>
                     </div>
                 </div>
-            </section>
+            </div>
 
-            <!-- VISTA CREADOR -->
-            <section id="tab-creator" class="view-section">
-                <div class="creator-header-banner">
-                    <div class="banner-rotator-box" data-rotator>
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285671929-56284b77115a0bdcbf9f41083e68d0a2.png" alt="Portada Creador 1" class="rotator-slide active">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada Creador 2" class="rotator-slide">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada Creador 3" class="rotator-slide">
-                        <div class="rotator-glow-bar"></div>
-                    </div>
-                    <h2>⚡ CREADOR DE TOKENS & LIQUIDEZ ZARD / PANGA / ZARED / ZYM</h2>
-                    <p>40 monedas flotando con circuitos a la izquierda, logo grande al centro y 3 ondas llamativas a la derecha.</p>
+            <!-- FORMULARIO CREADOR DE TOKENS -->
+            <div class="liquidity-card">
+                <div class="pool-badge-header">
+                    <span><span class="live-dot"></span>BSC Mainnet Token Factory</span>
+                    <span style="font-weight:700;color:var(--neon-green);" id="headerLpBadge">Liquidez con: ZARD</span>
                 </div>
 
-                <!-- BLOQUE RECTANGULAR NÍTIDO A LO ANCHO -->
-                <div class="zard-wow-arena">
-                    <div class="zard-wow-top">
-                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · 40 COINS + LOGO + 3 WAVES</div>
-                        <button type="button" class="zap-btn" onclick="triggerCreatorZap()">⚡ DESCARGA ELÉCTRICA</button>
-                    </div>
-
-                    <div class="zard-wow-chips" id="wowTokenChips"></div>
-
-                    <div class="wide-triple-stage">
-                        <canvas id="creatorFlameCanvas"></canvas>
-
-                        <!-- Izquierda: 40 Monedas Flotantes con Circuitos -->
-                        <div class="stage-col">
-                            <span class="stage-label">🫧 40 COINS & CIRCUITS</span>
-                            <div id="bubbleMapInfo" style="font-size:0.62rem; color:#f3e8ff; font-weight:700; text-shadow:0 0 8px rgba(0,0,0,0.6);">ZARD · 40 Monedas</div>
-                        </div>
-
-                        <!-- Centro: Logo del Token Activo (Grande y Contenida) -->
-                        <div class="stage-col" style="align-items:center; justify-content:center; gap:4px;">
-                            <div class="center-logo-medallion">
-                                <img id="centerShowcaseLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Activo">
-                            </div>
-                            <div class="center-token-badge" id="centerShowcaseSymbol">ZARD</div>
-                        </div>
-
-                        <!-- Derecha: 3 Ondas Llamativas en Movimiento -->
-                        <div class="stage-col">
-                            <span class="stage-label" style="text-align:right;">🌊 3 ONDAS · FLUJO</span>
-                            <div id="chartPulseInfo" style="font-size:0.62rem; color:#d1fae5; font-weight:700; text-align:right; text-shadow:0 0 8px rgba(0,0,0,0.6);">3 Ondas activas</div>
-                        </div>
+                <div class="input-group">
+                    <label>1. Nombre y Símbolo del Token *</label>
+                    <div class="dual-inputs">
+                        <input type="text" id="tokenName" placeholder="Ej: Mi Token Oficial" class="text-input">
+                        <input type="text" id="tokenSymbol" placeholder="Ej: MTO" class="text-input short">
                     </div>
                 </div>
 
-                <div class="creator-card">
-                    <!-- 1. Nombre y Símbolo -->
-                    <div class="input-group">
-                        <label>1. Nombre y Símbolo del Token *</label>
-                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px;">
-                            <input type="text" id="tokenName" placeholder="Ej: ZARD Phoenix" class="text-input">
-                            <input type="text" id="tokenSymbol" placeholder="Ej: ZPHX" class="text-input">
-                        </div>
+                <div class="input-group">
+                    <label>2. Suministro Total (Supply) · Decimales 18 *</label>
+                    <div class="supply-buttons">
+                        <button type="button" class="supply-btn" onclick="setSupply(1000, this)">1,000</button>
+                        <button type="button" class="supply-btn active" onclick="setSupply(1000000, this)">1 Millón</button>
+                        <button type="button" class="supply-btn" onclick="setSupply(1000000000, this)">1 Billón</button>
+                        <button type="button" class="supply-btn" onclick="setSupply(1000000000000, this)">1 Trillón</button>
                     </div>
+                    <input type="number" id="tokenSupply" value="1000000" min="1" class="text-input" style="text-align:center;">
+                </div>
 
-                    <!-- 2. Supply (Obligatorio) -->
-                    <div class="input-group">
-                        <label>2. Suministro Total (Supply) · Decimales 18 *</label>
-                        <div class="supply-buttons">
-                            <button type="button" class="supply-btn" onclick="setSupply(1000, this)">1,000</button>
-                            <button type="button" class="supply-btn active" onclick="setSupply(1000000, this)">1 Millón</button>
-                            <button type="button" class="supply-btn" onclick="setSupply(1000000000, this)">1 Billón</button>
-                            <button type="button" class="supply-btn" onclick="setSupply(1000000000000, this)">1 Trillón</button>
-                        </div>
-                        <input type="number" id="tokenSupply" value="1000000" min="1" class="text-input" style="text-align:center;">
-                    </div>
+                <div class="input-group">
+                    <label>3. URL Directa del Logo (PinkSale Uploader / IPFS) *</label>
+                    <input type="text" id="tokenLogoUrl" placeholder="https://photos.pinksale.finance/..." class="text-input">
+                </div>
 
-                    <!-- 3. Logo (Obligatorio) -->
-                    <div class="input-group">
-                        <label>3. URL Directa del Logo (PinkSale Uploader / IPFS) *</label>
-                        <input type="text" id="tokenLogoUrl" placeholder="https://photos.pinksale.finance/..." class="text-input">
-                    </div>
+                <div class="input-group">
+                    <label>4. Descripción del Token *</label>
+                    <textarea id="tokenDescription" rows="2" placeholder="Describe brevemente tu token..." class="text-input" style="resize:vertical;"></textarea>
+                </div>
 
-                    <!-- 4. Descripción (Obligatorio) -->
-                    <div class="input-group">
-                        <label>4. Descripción del Token *</label>
-                        <textarea id="tokenDescription" rows="2" placeholder="Describe brevemente tu token..." class="text-input" style="resize:vertical;"></textarea>
-                    </div>
+                <div class="input-group">
+                    <label>5. Página Web Oficial *</label>
+                    <input type="url" id="tokenWebsite" placeholder="https://tu-proyecto.com" class="text-input">
+                </div>
 
-                    <!-- 5. Página Web (Obligatorio) -->
-                    <div class="input-group">
-                        <label>5. Página Web Oficial *</label>
-                        <input type="url" id="tokenWebsite" placeholder="https://tu-proyecto.com" class="text-input">
-                    </div>
+                <div class="optional-box">
+                    <div class="optional-tag">🌐 Redes Sociales y Comunidad (Opcionales)</div>
+                    <input type="text" id="socialTwitter" placeholder="X / Twitter (https://x.com/tu_cuenta)" class="text-input">
+                    <input type="text" id="socialTelegram" placeholder="Telegram (https://t.me/tu_comunidad)" class="text-input">
+                    <input type="text" id="socialDiscord" placeholder="Discord (https://discord.gg/tu_servidor)" class="text-input">
+                </div>
 
-                    <!-- 6. Redes Sociales (Opcionales estilo BSC) -->
-                    <div class="optional-box">
-                        <div class="optional-tag">🌐 Redes Sociales y Comunidad (Opcionales · No obligatorios)</div>
-
-                        <div class="input-group">
-                            <label>X (Twitter)</label>
-                            <input type="text" id="socialTwitter" placeholder="https://x.com/tu_cuenta o @tu_cuenta" class="text-input">
-                        </div>
-
-                        <div class="input-group">
-                            <label>Comunidad de Telegram</label>
-                            <input type="text" id="socialTelegram" placeholder="https://t.me/tu_comunidad" class="text-input">
-                        </div>
-
-                        <div class="input-group">
-                            <label>Discord</label>
-                            <input type="text" id="socialDiscord" placeholder="https://discord.gg/tu_servidor" class="text-input">
-                        </div>
-                    </div>
-
-                    <!-- 7. Tokens del Ecosistema (Los 4 habilitados para elegir Liquidez + Balance + Enlace) -->
-                    <div class="input-group">
-                        <label>6. Elige con qué Token aportar Liquidez (<strong id="selectedLpLabel">ZARD</strong> seleccionado)</label>
-                        <div class="eco-liquidity-grid">
-                            <!-- ZARD -->
-                            <div class="eco-token-card active-lp" id="opt-ZARD" onclick="selectLiquidityToken('ZARD')">
-                                <div class="eco-token-top">
-                                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD">
-                                    <div class="eco-liquidity-info">
-                                        <span class="name" style="color:var(--neon-cyan);">ZARD</span>
-                                        <span class="desc">Bal: <strong id="bal-ZARD">0.00</strong></span>
-                                        <span class="eco-badge badge-lp" id="badge-ZARD">⚡ Liquidez Seleccionada</span>
-                                    </div>
+                <!-- 6. ELEGIR CON QUÉ TOKEN APORTAR LIQUIDEZ -->
+                <div class="input-group">
+                    <label>6. Elige con qué Token aportar Liquidez (<span id="chosenTokenInline" style="color:var(--neon-green);font-weight:700;">ZARD seleccionado</span>)</label>
+                    <div class="eco-liquidity-grid">
+                        <!-- ZARD -->
+                        <div class="eco-token-card selected-lp" id="opt-ZARD" onclick="selectLiquidityToken('ZARD')">
+                            <div class="eco-token-top">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD">
+                                <div class="eco-liquidity-info">
+                                    <span class="name" style="color:var(--neon-cyan);">ZARD</span>
+                                    <span class="desc">Bal: <strong id="bal-ZARD">0.00</strong></span>
+                                    <span class="ca-sub">0xE2879d1172215E728472D7827586bd2796aFA3fB</span>
+                                    <span class="eco-badge badge-selected" id="badge-ZARD">✓ Liquidez Seleccionada</span>
                                 </div>
-                                <a href="https://bscscan.com/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" class="eco-link" onclick="event.stopPropagation()">Sitio / BscScan ZARD ↗</a>
                             </div>
+                            <a href="https://bscscan.com/token/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" onclick="event.stopPropagation()" class="eco-link">Sitio / BscScan ZARD ↗</a>
+                        </div>
 
-                            <!-- PANGA -->
-                            <div class="eco-token-card" id="opt-PANGA" onclick="selectLiquidityToken('PANGA')">
-                                <div class="eco-token-top">
-                                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
-                                    <div class="eco-liquidity-info">
-                                        <span class="name" style="color:var(--neon-gold);">PANGA</span>
-                                        <span class="desc">Bal: <strong id="bal-PANGA">0.00</strong></span>
-                                        <span class="eco-badge badge-bal" id="badge-PANGA">Elegir para Liquidez</span>
-                                    </div>
+                        <!-- PANGA -->
+                        <div class="eco-token-card" id="opt-PANGA" onclick="selectLiquidityToken('PANGA')">
+                            <div class="eco-token-top">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
+                                <div class="eco-liquidity-info">
+                                    <span class="name" style="color:var(--neon-gold);">PANGA</span>
+                                    <span class="desc">Bal: <strong id="bal-PANGA">0.00</strong></span>
+                                    <span class="ca-sub">0x72faa326fa27a920a351f04e7abcbc4de522cea4</span>
+                                    <span class="eco-badge badge-ready" id="badge-PANGA">Elegir para Liquidez</span>
                                 </div>
-                                <a href="https://bscscan.com/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank" rel="noopener noreferrer" class="eco-link" onclick="event.stopPropagation()">Sitio / BscScan PANGA ↗</a>
                             </div>
+                            <a href="https://bscscan.com/token/0x72faa326fa27a920a351f04e7abcbc4de522cea4" target="_blank" onclick="event.stopPropagation()" class="eco-link">Sitio / BscScan PANGA ↗</a>
+                        </div>
 
-                            <!-- ZARED -->
-                            <div class="eco-token-card" id="opt-ZARED" onclick="selectLiquidityToken('ZARED')">
-                                <div class="eco-token-top">
-                                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED">
-                                    <div class="eco-liquidity-info">
-                                        <span class="name" style="color:var(--neon-pink);">ZARED</span>
-                                        <span class="desc">Bal: <strong id="bal-ZARED">0.00</strong></span>
-                                        <span class="eco-badge badge-bal" id="badge-ZARED">Elegir para Liquidez</span>
-                                    </div>
+                        <!-- ZARED -->
+                        <div class="eco-token-card" id="opt-ZARED" onclick="selectLiquidityToken('ZARED')">
+                            <div class="eco-token-top">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED">
+                                <div class="eco-liquidity-info">
+                                    <span class="name" style="color:var(--neon-pink);">ZARED</span>
+                                    <span class="desc">Bal: <strong id="bal-ZARED">0.00</strong></span>
+                                    <span class="ca-sub">0xfc2aca08fc64e51793c32e9088fc43a57d39690e</span>
+                                    <span class="eco-badge badge-ready" id="badge-ZARED">Elegir para Liquidez</span>
                                 </div>
-                                <a href="https://bscscan.com/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" rel="noopener noreferrer" class="eco-link" onclick="event.stopPropagation()">Sitio / BscScan ZARED ↗</a>
                             </div>
+                            <a href="https://bscscan.com/token/0xfc2aca08fc64e51793c32e9088fc43a57d39690e" target="_blank" onclick="event.stopPropagation()" class="eco-link">Sitio / BscScan ZARED ↗</a>
+                        </div>
 
-                            <!-- ZYM -->
-                            <div class="eco-token-card" id="opt-ZYM" onclick="selectLiquidityToken('ZYM')">
-                                <div class="eco-token-top">
-                                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
-                                    <div class="eco-liquidity-info">
-                                        <span class="name" style="color:var(--neon-green);">ZYM</span>
-                                        <span class="desc">Bal: <strong id="bal-ZYM">0.00</strong></span>
-                                        <span class="eco-badge badge-bal" id="badge-ZYM">Elegir para Liquidez</span>
-                                    </div>
+                        <!-- ZYM -->
+                        <div class="eco-token-card" id="opt-ZYM" onclick="selectLiquidityToken('ZYM')">
+                            <div class="eco-token-top">
+                                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
+                                <div class="eco-liquidity-info">
+                                    <span class="name" style="color:var(--neon-green);">ZYM</span>
+                                    <span class="desc">Bal: <strong id="bal-ZYM">0.00</strong></span>
+                                    <span class="ca-sub">0x3984bd80e73777f2e790892435338d032b987bc7</span>
+                                    <span class="eco-badge badge-ready" id="badge-ZYM">Elegir para Liquidez</span>
                                 </div>
-                                <a href="https://bscscan.com/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" rel="noopener noreferrer" class="eco-link" onclick="event.stopPropagation()">Sitio / BscScan ZYM ↗</a>
                             </div>
+                            <a href="https://bscscan.com/token/0x3984bd80e73777f2e790892435338d032b987bc7" target="_blank" onclick="event.stopPropagation()" class="eco-link">Sitio / BscScan ZYM ↗</a>
                         </div>
                     </div>
-
-                    <!-- 8. Cantidad del Token Elegido para Liquidez -->
-                    <div class="input-group">
-                        <label id="liquidityAmountLabel">7. Cantidad de <span style="color:var(--neon-cyan);font-weight:700;">ZARD</span> a aportar como Liquidez Inicial *</label>
-                        <input type="number" id="ecoLiquidityAmount" placeholder="Ej: 100" step="any" min="0" class="text-input">
-                    </div>
-
-                    <div class="shield-info-card" id="shieldInfoCard">
-                        🛡️ <strong>Liquidez Multi-Activa Activa:</strong> Respaldo configurado con <strong id="shieldTokenName">ZARD</strong> en la red BNB Smart Chain.
-                    </div>
-
-                    <div class="action-buttons">
-                        <button type="button" class="btn-action secondary" onclick="switchTab('home')">&larr; Volver</button>
-                        <button type="button" id="deployTokenBtn" class="btn-action supply" onclick="deployEcosystemToken()">⚡ Crear Token con ZARD</button>
-                    </div>
-
-                    <div class="lp-info-box">
-                        <span>Estado: </span><span id="statusText" class="text-glow">Conecta tu billetera Web3 para iniciar en BSC.</span>
-                    </div>
                 </div>
-            </section>
-        </main>
+
+                <!-- 7. CANTIDAD DE LIQUIDEZ -->
+                <div class="input-group">
+                    <label id="lpAmountLabel">7. Cantidad de <span style="color:var(--neon-green);font-weight:700;">ZARD</span> a aportar como Liquidez Inicial *</label>
+                    <input type="number" id="ecoLiquidityAmount" placeholder="Ej: 100" step="any" min="0" class="text-input">
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="deployTokenBtn" class="btn-action supply" onclick="deployEcosystemToken()">
+                        ⚡ Crear Token con <span id="btnTokenSym">ZARD</span>
+                    </button>
+                </div>
+
+                <div class="lp-info-box">
+                    <span>Estado: </span><span id="statusText" class="text-glow">Conecta tu billetera Web3 para ver balances en BSC.</span>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <!-- MODAL CONEXIÓN BILLETERA -->
+    <!-- MODAL CONEXIÓN -->
     <div id="walletModal" class="modal-overlay">
         <div class="modal-content">
             <h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;">Conectar Billetera Web3</h3>
-            <p style="font-size:0.74rem;color:var(--text-muted);">Al conectar entrarás directo al Creador en BNB Smart Chain.</p>
-
-            <div class="browser-tip-box">
-                💡 <strong>Tip Móvil:</strong> Abre esta página desde el navegador interno de Binance Web3 Wallet, Trust Wallet o MetaMask para conectar sin errores.
-            </div>
-
+            <p style="font-size:0.74rem;color:var(--text-muted);">Red principal: BNB Smart Chain (BSC).</p>
             <div class="wallet-option" onclick="connectDirectWallet('injected')">⚡ Billetera Web3 / Inyectada</div>
             <div class="wallet-option" onclick="connectDirectWallet('binance')">🟡 Binance Web3 Wallet</div>
             <div class="wallet-option" onclick="connectDirectWallet('trust')">🛡️ Trust Wallet</div>
             <div class="wallet-option" onclick="connectDirectWallet('metamask')">🦊 MetaMask</div>
-
             <button type="button" class="close-modal" onclick="closeModal('walletModal')">Cancelar</button>
         </div>
     </div>
@@ -1416,48 +1063,30 @@
 
     <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
     <script>
-        const MINI_NODE_LOGOS = [
-            "https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png",
-            "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
-            "https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png",
-            "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
-            "https://photos.pinksale.finance/file/pinksale-logo-upload/1790286389131-9ffaade2f1b5bc4c51858adc8fdf4bd4.png"
-        ];
-
-        const miniNodeImgs = MINI_NODE_LOGOS.map(url => {
-            const img = new Image();
-            img.src = url;
-            return img;
-        });
-
         const ECOSYSTEM_TOKENS = {
-            ZARD:  {
-                address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
+            ZARD: {
                 name: "ZARD",
-                color: "#38bdf8",
-                img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png",
-                canProvideLP: true
+                address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
+                logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png",
+                accent: "#4cc9f0"
             },
             PANGA: {
-                address: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
                 name: "PANGA",
-                color: "#facc15",
-                img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
-                canProvideLP: true
+                address: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
+                logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
+                accent: "#f3ba2f"
             },
             ZARED: {
-                address: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
                 name: "ZARED",
-                color: "#f472b6",
-                img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png",
-                canProvideLP: true
+                address: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
+                logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png",
+                accent: "#f72585"
             },
-            ZYM:   {
-                address: "0x3984bd80e73777f2e790892435338d032b987bc7",
+            ZYM: {
                 name: "ZYM",
-                color: "#c084fc",
-                img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
-                canProvideLP: true
+                address: "0x3984bd80e73777f2e790892435338d032b987bc7",
+                logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
+                accent: "#06d6a0"
             }
         };
 
@@ -1466,98 +1095,62 @@
             "function decimals() view returns (uint8)"
         ];
 
-        const BSC_READ_PROVIDER = new ethers.providers.JsonRpcProvider("https://bsc-dataseed.binance.org/");
-
         let selectedEcoToken = "ZARD";
-        let activeShowcaseKey = "ZARD";
-        let creatorZapPower = 0;
         let userAccount = null;
         let provider = null;
-
-        // ROTADOR DE PORTADA CON EFECTO DE CAMBIO
-        (function initBannerRotator() {
-            const boxes = document.querySelectorAll('[data-rotator]');
-            if (!boxes.length) return;
-            setInterval(() => {
-                boxes.forEach(box => {
-                    const slides = box.querySelectorAll('.rotator-slide');
-                    if (slides.length < 2) return;
-                    let idx = Array.from(slides).findIndex(s => s.classList.contains('active'));
-                    slides[idx].classList.remove('active');
-                    const nextIdx = (idx + 1) % slides.length;
-                    slides[nextIdx].classList.add('active');
-                });
-            }, 3400);
-        })();
-
-        function selectLiquidityToken(symbol) {
-            if (!ECOSYSTEM_TOKENS[symbol]) return;
-            selectedEcoToken = symbol;
-            activeShowcaseKey = symbol;
-            creatorZapPower = 1.25;
-
-            Object.keys(ECOSYSTEM_TOKENS).forEach(key => {
-                const card = document.getElementById(`opt-${key}`);
-                const badge = document.getElementById(`badge-${key}`);
-                const isSelected = key === symbol;
-                if (card) card.classList.toggle('active-lp', isSelected);
-                if (badge) {
-                    badge.className = 'eco-badge ' + (isSelected ? 'badge-lp' : 'badge-bal');
-                    badge.textContent = isSelected ? '⚡ Liquidez Seleccionada' : 'Elegir para Liquidez';
-                }
-            });
-
-            const tok = ECOSYSTEM_TOKENS[symbol];
-            const lpLabel = document.getElementById('selectedLpLabel');
-            const amtLabel = document.getElementById('liquidityAmountLabel');
-            const shieldName = document.getElementById('shieldTokenName');
-            const deployBtn = document.getElementById('deployTokenBtn');
-            const arenaTitle = document.getElementById('wowArenaTitle');
-            const centerLogo = document.getElementById('centerShowcaseLogo');
-            const centerSym = document.getElementById('centerShowcaseSymbol');
-            const bubbleInfo = document.getElementById('bubbleMapInfo');
-            const chartInfo = document.getElementById('chartPulseInfo');
-
-            if (lpLabel) lpLabel.textContent = tok.name;
-            if (amtLabel) {
-                amtLabel.innerHTML = `7. Cantidad de <span style="color:${tok.color};font-weight:700;">${tok.name}</span> a aportar como Liquidez Inicial *`;
-            }
-            if (shieldName) shieldName.textContent = tok.name;
-            if (deployBtn) deployBtn.textContent = `⚡ Crear Token con ${tok.name}`;
-            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · 40 COINS + LOGO + 3 WAVES`;
-            if (centerLogo) centerLogo.src = tok.img;
-            if (centerSym) {
-                centerSym.textContent = tok.name;
-                centerSym.style.color = tok.color;
-            }
-            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · 40 Monedas`;
-            if (chartInfo) chartInfo.textContent = `${tok.name} · 3 Ondas`;
-
-            renderWowChips();
-        }
 
         function enterEcosystem() {
             document.getElementById('welcomeOverlay').classList.add('hidden');
         }
 
         function changeLanguage(lang) {
-            const s1 = document.getElementById('languageSelect');
-            const s2 = document.getElementById('welcomeLangSelect');
-            if (s1) s1.value = lang;
-            if (s2) s2.value = lang;
             try { localStorage.setItem('zard_lang', lang); } catch (e) {}
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            if (tabName === 'home') {
-                document.getElementById('tab-home').classList.add('active');
-            } else if (tabName === 'creator') {
-                document.getElementById('tab-creator').classList.add('active');
-                selectLiquidityToken(selectedEcoToken);
-                if (userAccount) refreshAllEcoBalances();
+        function selectLiquidityToken(sym) {
+            if (!ECOSYSTEM_TOKENS[sym]) return;
+            selectedEcoToken = sym;
+            const info = ECOSYSTEM_TOKENS[sym];
+
+            Object.keys(ECOSYSTEM_TOKENS).forEach(key => {
+                const card = document.getElementById(`opt-${key}`);
+                const pill = document.getElementById(`pill-${key}`);
+                const badge = document.getElementById(`badge-${key}`);
+                if (card) card.classList.toggle('selected-lp', key === sym);
+                if (pill) pill.classList.toggle('active', key === sym);
+                if (badge) {
+                    if (key === sym) {
+                        badge.className = 'eco-badge badge-selected';
+                        badge.innerText = '✓ Liquidez Seleccionada';
+                    } else {
+                        badge.className = 'eco-badge badge-ready';
+                        badge.innerText = 'Elegir para Liquidez';
+                    }
+                }
+            });
+
+            const centerImg = document.getElementById('centerLpLogo');
+            const centerName = document.getElementById('centerLpName');
+            const centerCa = document.getElementById('centerLpCa');
+            const stagePill = document.getElementById('activeStagePill');
+            const headerBadge = document.getElementById('headerLpBadge');
+            const chosenInline = document.getElementById('chosenTokenInline');
+            const lpLabel = document.getElementById('lpAmountLabel');
+            const btnSym = document.getElementById('btnTokenSym');
+
+            if (centerImg) centerImg.src = info.logo;
+            if (centerName) {
+                centerName.innerText = info.name;
+                centerName.style.color = info.accent;
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (centerCa) centerCa.innerText = info.address;
+            if (stagePill) stagePill.innerText = `Token LP Activo: ${info.name}`;
+            if (headerBadge) headerBadge.innerText = `Liquidez con: ${info.name}`;
+            if (chosenInline) chosenInline.innerText = `${info.name} seleccionado`;
+            if (lpLabel) {
+                lpLabel.innerHTML = `7. Cantidad de <span style="color:${info.accent};font-weight:700;">${info.name}</span> a aportar como Liquidez Inicial *`;
+            }
+            if (btnSym) btnSym.innerText = info.name;
         }
 
         function handleWalletClick() {
@@ -1581,19 +1174,11 @@
                 return null;
             }
             if (Array.isArray(eth.providers) && eth.providers.length > 0) {
-                if (walletType === 'metamask') {
-                    return eth.providers.find(p => p.isMetaMask && !p.isTrust && !p.isBinance) || eth;
-                }
-                if (walletType === 'trust') {
-                    return eth.providers.find(p => p.isTrust || p.isTrustWallet) || eth;
-                }
-                if (walletType === 'binance') {
-                    return eth.providers.find(p => p.isBinance) || window.BinanceChain || eth;
-                }
+                if (walletType === 'metamask') return eth.providers.find(p => p.isMetaMask && !p.isTrust && !p.isBinance) || eth;
+                if (walletType === 'trust') return eth.providers.find(p => p.isTrust || p.isTrustWallet) || eth;
+                if (walletType === 'binance') return eth.providers.find(p => p.isBinance) || window.BinanceChain || eth;
             }
-            if (walletType === 'binance' && window.BinanceChain) {
-                return window.BinanceChain;
-            }
+            if (walletType === 'binance' && window.BinanceChain) return window.BinanceChain;
             return eth;
         }
 
@@ -1625,39 +1210,29 @@
         async function connectDirectWallet(walletType = 'injected') {
             closeModal('walletModal');
             const statusEl = document.getElementById('statusText');
-
             try {
                 const ethProvider = resolveProvider(walletType);
                 if (!ethProvider) {
-                    if (statusEl) {
-                        statusEl.innerHTML = '⚠️ No se detectó proveedor Web3. Abre esta página desde el navegador DApp de Binance Web3 Wallet, Trust Wallet o MetaMask.';
-                    }
-                    alert('Abre esta DApp desde el navegador interno de tu billetera Web3 (Binance Web3 Wallet, Trust Wallet o MetaMask).');
+                    if (statusEl) statusEl.innerText = 'Abre esta página desde el navegador DApp de tu billetera Web3.';
+                    alert('Abre esta DApp desde el navegador interno de Binance Web3 Wallet, Trust Wallet o MetaMask.');
                     return;
                 }
-
-                if (statusEl) statusEl.innerText = 'Solicitando conexión en tu billetera...';
+                if (statusEl) statusEl.innerText = 'Solicitando conexión...';
                 const accounts = await ethProvider.request({ method: 'eth_requestAccounts' });
                 if (!accounts || accounts.length === 0) return;
 
-                if (statusEl) statusEl.innerText = 'Verificando red BNB Smart Chain...';
                 await ensureBscNetwork(ethProvider);
-
                 provider = new ethers.providers.Web3Provider(ethProvider);
                 const signer = provider.getSigner();
 
-                if (statusEl) statusEl.innerText = 'Firma el mensaje para verificar tu sesión...';
-                const authMsg = `ZAARD INNOVATION · ZARD Finance\nAutorización Web3 en BNB Smart Chain\nCuenta: ${accounts[0]}`;
+                const authMsg = `ZAARD INNOVATION · ZARD FINANCE\nAutorización Web3 en BNB Smart Chain\nCuenta: ${accounts[0]}`;
                 await signer.signMessage(authMsg);
 
                 setConnectedAccount(accounts[0]);
                 enterEcosystem();
-                switchTab('creator');
             } catch (error) {
-                console.error('Error al conectar:', error);
-                if (statusEl) {
-                    statusEl.innerText = 'Conexión cancelada o rechazada en la billetera.';
-                }
+                console.error(error);
+                if (statusEl) statusEl.innerText = 'Conexión cancelada en la billetera.';
             }
         }
 
@@ -1671,7 +1246,7 @@
             }
             const statusEl = document.getElementById('statusText');
             if (statusEl) {
-                statusEl.innerText = 'Conectado a BNB Smart Chain · Leyendo saldos de ZARD, PANGA, ZARED y ZYM...';
+                statusEl.innerText = 'Conectado a BNB Smart Chain · Consultando balances de ZARD, PANGA, ZARED y ZYM...';
             }
             refreshAllEcoBalances();
         }
@@ -1684,7 +1259,7 @@
                 btn.innerText = 'Conectar Billetera';
                 btn.classList.remove('connected');
             }
-            ['ZARD', 'PANGA', 'ZARED', 'ZYM'].forEach(sym => {
+            Object.keys(ECOSYSTEM_TOKENS).forEach(sym => {
                 const el = document.getElementById(`bal-${sym}`);
                 if (el) el.innerText = '0.00';
             });
@@ -1693,37 +1268,24 @@
             closeModal('disconnectModal');
         }
 
-        async function readSingleTokenBalance(tokenAddress, account) {
-            const readProviders = [provider, BSC_READ_PROVIDER].filter(Boolean);
-            for (const prov of readProviders) {
-                try {
-                    const contract = new ethers.Contract(tokenAddress, ERC20_ABI, prov);
-                    const balWei = await contract.balanceOf(account);
-                    let dec = 18;
-                    try {
-                        dec = await contract.decimals();
-                    } catch (_) {
-                        dec = 18;
-                    }
-                    const num = Number(ethers.utils.formatUnits(balWei, dec));
-                    if (!Number.isNaN(num)) {
-                        return num.toLocaleString('en-US', { maximumFractionDigits: 4 });
-                    }
-                } catch (_) {}
-            }
-            return '0.00';
-        }
-
         async function refreshAllEcoBalances() {
-            if (!userAccount) return;
+            if (!userAccount || !provider) return;
             for (const [key, data] of Object.entries(ECOSYSTEM_TOKENS)) {
-                const formatted = await readSingleTokenBalance(data.address, userAccount);
-                const el = document.getElementById(`bal-${key}`);
-                if (el) el.innerText = formatted;
-            }
-            const statusEl = document.getElementById('statusText');
-            if (statusEl) {
-                statusEl.innerText = `Conectado a BNB Smart Chain · Saldos actualizados · Liquidez activa con ${selectedEcoToken}.`;
+                try {
+                    const contract = new ethers.Contract(data.address, ERC20_ABI, provider);
+                    const [balWei, dec] = await Promise.all([
+                        contract.balanceOf(userAccount),
+                        contract.decimals()
+                    ]);
+                    const formatted = Number(ethers.utils.formatUnits(balWei, dec)).toLocaleString('en-US', {
+                        maximumFractionDigits: 4
+                    });
+                    const el = document.getElementById(`bal-${key}`);
+                    if (el) el.innerText = formatted;
+                } catch (e) {
+                    const el = document.getElementById(`bal-${key}`);
+                    if (el) el.innerText = '0.00';
+                }
             }
         }
 
@@ -1733,30 +1295,6 @@
             document.getElementById('tokenSupply').value = val;
         }
 
-        function renderWowChips() {
-            const wrap = document.getElementById('wowTokenChips');
-            if (!wrap) return;
-            wrap.innerHTML = '';
-            Object.entries(ECOSYSTEM_TOKENS).forEach(([key, tok]) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'zard-wow-chip' + (activeShowcaseKey === key ? ' active' : '');
-                btn.innerHTML = `
-                    <img src="${tok.img}" alt="${tok.name}">
-                    <div>
-                        <div style="font-family:'Orbitron',sans-serif; font-size:0.8rem; font-weight:800; color:${tok.color};">${tok.name}</div>
-                        <div style="font-size:0.68rem; color:#e0f2fe;">${tok.address.slice(0, 6)}...${tok.address.slice(-4)}</div>
-                    </div>
-                `;
-                btn.onclick = () => selectLiquidityToken(key);
-                wrap.appendChild(btn);
-            });
-        }
-
-        function triggerCreatorZap() {
-            creatorZapPower = 1.65;
-        }
-
         async function deployEcosystemToken() {
             const name = document.getElementById('tokenName').value.trim();
             const symbol = document.getElementById('tokenSymbol').value.trim().toUpperCase();
@@ -1764,13 +1302,12 @@
             const logoUrl = document.getElementById('tokenLogoUrl').value.trim();
             const description = document.getElementById('tokenDescription').value.trim();
             const website = document.getElementById('tokenWebsite').value.trim();
-
             const twitter = document.getElementById('socialTwitter').value.trim();
             const telegram = document.getElementById('socialTelegram').value.trim();
             const discord = document.getElementById('socialDiscord').value.trim();
             const lpAmount = document.getElementById('ecoLiquidityAmount').value.trim();
             const statusEl = document.getElementById('statusText');
-            const lpToken = ECOSYSTEM_TOKENS[selectedEcoToken] || ECOSYSTEM_TOKENS.ZARD;
+            const lpToken = ECOSYSTEM_TOKENS[selectedEcoToken];
 
             if (!name || !symbol || !supply) {
                 alert('Completa el nombre, símbolo y suministro total del token.');
@@ -1789,7 +1326,7 @@
                 return;
             }
             if (!lpAmount || Number(lpAmount) <= 0) {
-                alert(`Ingresa la cantidad de ${lpToken.name} para la liquidez inicial.`);
+                alert(`Ingresa la cantidad de ${lpToken.name} para aportar como liquidez inicial.`);
                 return;
             }
             if (!userAccount || !provider) {
@@ -1799,8 +1336,6 @@
 
             try {
                 const signer = provider.getSigner();
-                if (statusEl) statusEl.innerText = `Preparando registro de ${name} (${symbol}) con liquidez en ${lpToken.name}...`;
-
                 const payload = [
                     `ZAARD INNOVATION · TOKEN FACTORY (${lpToken.name} LP)`,
                     `Token: ${name} (${symbol})`,
@@ -1814,9 +1349,8 @@
                     `Discord (Opcional): ${discord || 'No especificado'}`
                 ].join('\n');
 
-                if (statusEl) statusEl.innerText = `Confirma la firma de ${name} (${symbol}) en tu billetera...`;
+                if (statusEl) statusEl.innerText = `Confirma la firma de ${name} (${symbol}) con liquidez en ${lpToken.name}...`;
                 await signer.signMessage(payload);
-                creatorZapPower = 1.7;
 
                 if (statusEl) {
                     statusEl.innerHTML = `✅ <strong>${name} (${symbol})</strong> firmado correctamente con liquidez en <strong>${lpToken.name}</strong>.`;
@@ -1828,7 +1362,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', async () => {
-            selectLiquidityToken(selectedEcoToken);
+            selectLiquidityToken("ZARD");
             if (window.ethereum) {
                 try {
                     const accounts = await window.ethereum.request({ method: 'eth_accounts' });
@@ -1840,258 +1374,75 @@
             }
         });
 
-        // ESCENARIO HORIZONTAL: 40 MONEDAS FLOTANTES CON CIRCUITOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS LLAMATIVAS DER
-        (function initCreatorFlameCanvas() {
-            const stage = document.querySelector('.wide-triple-stage');
-            const canvas = document.getElementById('creatorFlameCanvas');
-            if (!stage || !canvas) return;
-            const ctx = canvas.getContext('2d');
-            let w = 0, h = 0, t = 0;
+        // ANIMACIÓN DE CIRCUITOS Y ONDAS DEL ESCENARIO
+        (function initStageCanvases() {
+            const cCanvas = document.getElementById('circuitCanvas');
+            const wCanvas = document.getElementById('waveCanvas');
+            if (!cCanvas || !wCanvas) return;
+            const cCtx = cCanvas.getContext('2d');
+            const wCtx = wCanvas.getContext('2d');
+            let t = 0;
 
-            const sparks = Array.from({ length: 40 }, () => ({
-                x: Math.random(),
-                y: Math.random(),
-                vy: 0.004 + Math.random() * 0.008,
-                vx: (Math.random() - 0.5) * 0.004,
-                r: 1.4 + Math.random() * 2.0
-            }));
+            const nodes = [
+                { x: 45, y: 35 }, { x: 130, y: 25 }, { x: 215, y: 40 },
+                { x: 35, y: 110 }, { x: 130, y: 78 }, { x: 220, y: 112 },
+                { x: 130, y: 130 }
+            ];
 
-            const nodePalette = ['#f0abfc', '#7dd3fc', '#34d399', '#facc15', '#f472b6'];
-            // 40 monedas distribuidas con amplitud en 4 anillos y flotación orgánica dentro de su zona izquierda
-            const fortyCoins = Array.from({ length: 40 }, (_, i) => {
-                const ring = i < 8 ? 0.28 : (i < 18 ? 0.56 : (i < 30 ? 0.84 : 1.08));
-                const countInRing = i < 8 ? 8 : (i < 18 ? 10 : (i < 30 ? 12 : 10));
-                const idxInRing = i < 8 ? i : (i < 18 ? i - 8 : (i < 30 ? i - 18 : i - 30));
-                const angle = (idxInRing / countInRing) * Math.PI * 2 + ring * 0.45;
-                return {
-                    nxRatio: Math.cos(angle) * ring,
-                    nyRatio: Math.sin(angle) * ring,
-                    phase: i * 0.55,
-                    r: 5.6 + (i % 3) * 1.2,
-                    color: nodePalette[i % nodePalette.length],
-                    imgIdx: i % MINI_NODE_LOGOS.length
-                };
-            });
+            function draw() {
+                t += 0.04;
+                const activeColor = ECOSYSTEM_TOKENS[selectedEcoToken].accent;
 
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const rect = stage.getBoundingClientRect();
-                w = Math.max(rect.width, 280);
-                h = Math.max(rect.height, 185);
-                canvas.width = Math.floor(w * dpr);
-                canvas.height = Math.floor(h * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-            window.addEventListener('resize', resize);
-            resize();
+                // Circuitos
+                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+                cCtx.strokeStyle = activeColor;
+                cCtx.lineWidth = 1.6;
+                cCtx.shadowBlur = 10;
+                cCtx.shadowColor = activeColor;
 
-            function drawCrispBolt(x1, y1, x2, y2, color) {
-                ctx.save();
-                ctx.strokeStyle = color;
-                ctx.shadowColor = color;
-                ctx.shadowBlur = 12 + creatorZapPower * 12;
-                ctx.lineWidth = 1.7 + creatorZapPower * 1.0;
-                ctx.beginPath();
-                ctx.moveTo(x1, y1);
-                const steps = 5;
-                for (let i = 1; i < steps; i++) {
-                    const frac = i / steps;
-                    const jitter = (1 - Math.abs(0.5 - frac) * 1.5) * (6 + creatorZapPower * 9);
-                    ctx.lineTo(
-                        x1 + (x2 - x1) * frac + (Math.random() - 0.5) * jitter,
-                        y1 + (y2 - y1) * frac + (Math.random() - 0.5) * jitter
-                    );
+                for (let i = 0; i < nodes.length - 1; i++) {
+                    cCtx.beginPath();
+                    cCtx.moveTo(nodes[i].x, nodes[i].y);
+                    cCtx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
+                    cCtx.stroke();
                 }
-                ctx.lineTo(x2, y2);
-                ctx.stroke();
-                ctx.restore();
+
+                nodes.forEach((n, idx) => {
+                    const pulse = 5 + Math.sin(t * 2 + idx) * 2;
+                    cCtx.beginPath();
+                    cCtx.arc(n.x, n.y, pulse, 0, Math.PI * 2);
+                    cCtx.fillStyle = idx === 4 ? '#06d6a0' : activeColor;
+                    cCtx.fill();
+                });
+
+                // Ondas
+                wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+                const waveColors = [activeColor, '#06d6a0', '#f72585'];
+                waveColors.forEach((col, wIdx) => {
+                    wCtx.beginPath();
+                    wCtx.strokeStyle = col;
+                    wCtx.lineWidth = 2.2;
+                    wCtx.shadowBlur = 12;
+                    wCtx.shadowColor = col;
+                    for (let x = 0; x <= wCanvas.width; x += 4) {
+                        const y = 75 + Math.sin(x * 0.04 + t * (1.5 + wIdx * 0.4) + wIdx) * (24 - wIdx * 4);
+                        if (x === 0) wCtx.moveTo(x, y);
+                        else wCtx.lineTo(x, y);
+                    }
+                    wCtx.stroke();
+                });
+
+                requestAnimationFrame(draw);
             }
-
-            function frame() {
-                if (canvas.offsetParent !== null) {
-                    if (w === 0 || h === 0) resize();
-                    t += 0.032 + creatorZapPower * 0.025;
-                    creatorZapPower = Math.max(0, creatorZapPower - 0.02);
-                    ctx.clearRect(0, 0, w, h);
-
-                    const activeTok = ECOSYSTEM_TOKENS[activeShowcaseKey] || ECOSYSTEM_TOKENS.ZARD;
-
-                    // Cuadrícula ciber-espacial sutil
-                    ctx.save();
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-                    ctx.lineWidth = 1;
-                    const gridStep = 24;
-                    for (let gx = 0; gx < w; gx += gridStep) {
-                        ctx.beginPath();
-                        ctx.moveTo(gx, 0);
-                        ctx.lineTo(gx, h);
-                        ctx.stroke();
-                    }
-                    for (let gy = 0; gy < h; gy += gridStep) {
-                        ctx.beginPath();
-                        ctx.moveTo(0, gy);
-                        ctx.lineTo(w, gy);
-                        ctx.stroke();
-                    }
-                    ctx.restore();
-
-                    // 1. Llamas en la base a lo ancho
-                    const flameCount = 24;
-                    for (let i = 0; i < flameCount; i++) {
-                        const fx = (i / (flameCount - 1)) * w;
-                        const fh = 15 + Math.sin(t * 5.2 + i * 1.1) * 6 + creatorZapPower * 13;
-                        const grad = ctx.createLinearGradient(fx, h, fx, h - fh);
-                        grad.addColorStop(0, '#c084fc');
-                        grad.addColorStop(0.55, '#6ee7b7');
-                        grad.addColorStop(1, 'rgba(110,231,183,0)');
-                        ctx.save();
-                        ctx.fillStyle = grad;
-                        ctx.globalAlpha = 0.52;
-                        ctx.beginPath();
-                        ctx.moveTo(fx - 12, h);
-                        ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 6, h - fh * 0.72, fx, h - fh);
-                        ctx.quadraticCurveTo(fx - Math.sin(t * 7 + i) * 6, h - fh * 0.72, fx + 12, h);
-                        ctx.fill();
-                        ctx.restore();
-                    }
-
-                    // 2. Chispas ascendentes
-                    sparks.forEach(sp => {
-                        sp.y -= sp.vy * (1 + creatorZapPower * 1.35);
-                        sp.x += sp.vx + Math.sin(t * 4 + sp.x * 12) * 0.0016;
-                        if (sp.y < -0.05) { sp.y = 1.05; sp.x = Math.random(); }
-                        if (sp.x < 0) sp.x = 1;
-                        if (sp.x > 1) sp.x = 0;
-                        ctx.save();
-                        ctx.fillStyle = '#ffffff';
-                        ctx.shadowColor = activeTok.color;
-                        ctx.shadowBlur = 8;
-                        ctx.beginPath();
-                        ctx.arc(sp.x * w, sp.y * h, sp.r, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-                    });
-
-                    // Coordenadas siempre horizontales con límites estrictos para no salirse del marco
-                    const colLeftMaxX = w * 0.38;
-                    const colLeftMinX = 12;
-                    const bCx = w * 0.2;
-                    const bCy = h * 0.54;
-                    const spreadX = Math.min(w * 0.165, 82);
-                    const spreadY = Math.min(h * 0.36, 68);
-                    const mCx = w * 0.5;
-                    const mCy = h * 0.54;
-                    const gLeft = w * 0.63;
-                    const gRight = w * 0.975;
-                    const midY = h * 0.54;
-                    const waveAmpBase = Math.min(h * 0.28, 52);
-
-                    // 3. 40 Monedas flotantes con circuitos a la izquierda
-                    fortyCoins.forEach((nd, idx) => {
-                        const floatX = Math.cos(t * 1.6 + nd.phase) * 5.2;
-                        const floatY = Math.sin(t * 2.0 + nd.phase) * 5.5;
-                        let nx = bCx + nd.nxRatio * spreadX + floatX;
-                        let ny = bCy + nd.nyRatio * spreadY + floatY;
-                        nx = Math.max(colLeftMinX + nd.r, Math.min(colLeftMaxX - nd.r, nx));
-                        ny = Math.max(20 + nd.r, Math.min(h - 14 - nd.r, ny));
-
-                        ctx.save();
-                        ctx.strokeStyle = 'rgba(240, 171, 252, 0.42)';
-                        ctx.lineWidth = 1.1;
-                        ctx.beginPath();
-                        ctx.moveTo(bCx, bCy);
-                        ctx.lineTo(nx, bCy);
-                        ctx.lineTo(nx, ny);
-                        ctx.stroke();
-
-                        ctx.fillStyle = '#4c1d95';
-                        ctx.strokeStyle = nd.color;
-                        ctx.lineWidth = 1.7;
-                        ctx.shadowColor = nd.color;
-                        ctx.shadowBlur = 9;
-                        ctx.beginPath();
-                        ctx.arc(nx, ny, nd.r, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.stroke();
-
-                        const imgObj = miniNodeImgs[nd.imgIdx];
-                        if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
-                            ctx.save();
-                            ctx.beginPath();
-                            ctx.arc(nx, ny, Math.max(nd.r - 1.4, 3.2), 0, Math.PI * 2);
-                            ctx.clip();
-                            ctx.drawImage(imgObj, nx - nd.r, ny - nd.r, nd.r * 2, nd.r * 2);
-                            ctx.restore();
-                        }
-                        ctx.restore();
-
-                        if (idx % 3 === 0 && Math.random() < 0.05 + creatorZapPower * 0.12) {
-                            drawCrispBolt(nx, ny, mCx, mCy, nd.color);
-                        }
-                    });
-
-                    // Núcleo central izquierdo del circuito
-                    ctx.save();
-                    ctx.fillStyle = '#581c87';
-                    ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 2.2;
-                    ctx.shadowColor = '#f0abfc';
-                    ctx.shadowBlur = 15;
-                    ctx.beginPath();
-                    ctx.arc(bCx, bCy, 11, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-                    ctx.restore();
-
-                    // 4. Tres (3) ondas llamativas animadas a la derecha
-                    const gw = Math.max(gRight - gLeft, 76);
-                    const wavesConfig = [
-                        { color: '#6ee7b7', fill: 'rgba(110, 231, 183, 0.16)', amp: waveAmpBase, freq: 2.2, speed: 3.4, width: 3.2 },
-                        { color: '#7dd3fc', fill: 'rgba(125, 211, 252, 0.14)', amp: waveAmpBase * 0.82, freq: 3.1, speed: -2.7, width: 2.8 },
-                        { color: '#facc15', fill: 'rgba(250, 204, 21, 0.12)', amp: waveAmpBase * 0.64, freq: 4.0, speed: 4.3, width: 2.5 }
-                    ];
-
-                    wavesConfig.forEach(wv => {
-                        ctx.save();
-                        ctx.strokeStyle = wv.color;
-                        ctx.shadowColor = wv.color;
-                        ctx.shadowBlur = 14;
-                        ctx.lineWidth = wv.width;
-                        ctx.beginPath();
-                        const steps = 48;
-                        for (let s = 0; s <= steps; s++) {
-                            const ratio = s / steps;
-                            const px = gLeft + ratio * gw;
-                            const py = midY + Math.sin(ratio * Math.PI * wv.freq + t * wv.speed) * wv.amp * (1 + creatorZapPower * 0.25);
-                            if (s === 0) ctx.moveTo(px, py);
-                            else ctx.lineTo(px, py);
-                        }
-                        ctx.stroke();
-
-                        ctx.lineTo(gRight, midY);
-                        ctx.lineTo(gLeft, midY);
-                        ctx.closePath();
-                        ctx.fillStyle = wv.fill;
-                        ctx.fill();
-                        ctx.restore();
-                    });
-
-                    if (Math.random() < 0.09 + creatorZapPower * 0.2) {
-                        drawCrispBolt(mCx, mCy, gLeft, midY, '#6ee7b7');
-                    }
-                }
-                requestAnimationFrame(frame);
-            }
-            frame();
+            draw();
         })();
 
-        // FONDO CON ELECTRICIDAD, RAYOS Y CHISPAS
+        // FONDO ELÉCTRICO GLOBAL
         (function initLightningCanvas() {
             const canvas = document.getElementById('lightningCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let sparks = [];
-            let bolts = [];
 
             function resize() {
                 canvas.width = window.innerWidth;
@@ -2100,43 +1451,19 @@
             window.addEventListener('resize', resize);
             resize();
 
-            for (let i = 0; i < 65; i++) {
+            for (let i = 0; i < 45; i++) {
                 sparks.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
-                    vx: (Math.random() - 0.5) * 2.2,
-                    vy: (Math.random() - 0.5) * 2.2,
-                    r: Math.random() * 2.6 + 0.9,
-                    color: Math.random() > 0.35 ? '#4cc9f0' : (Math.random() > 0.5 ? '#06d6a0' : '#f72585')
+                    vx: (Math.random() - 0.5) * 1.8,
+                    vy: (Math.random() - 0.5) * 1.8,
+                    r: Math.random() * 2.2 + 0.8,
+                    color: Math.random() > 0.5 ? '#4cc9f0' : '#06d6a0'
                 });
             }
-
-            function spawnBolt() {
-                const startX = Math.random() * canvas.width;
-                let x = startX;
-                let y = 0;
-                const segments = [];
-                while (y < canvas.height) {
-                    const nextX = x + (Math.random() - 0.5) * 60;
-                    const nextY = y + 20 + Math.random() * 32;
-                    segments.push({ x1: x, y1: y, x2: nextX, y2: nextY });
-                    x = nextX;
-                    y = nextY;
-                }
-                bolts.push({
-                    segments,
-                    life: 16,
-                    color: Math.random() > 0.4 ? 'rgba(76, 201, 240, 0.95)' : 'rgba(6, 214, 160, 0.9)'
-                });
-            }
-
-            setInterval(() => {
-                if (bolts.length < 3) spawnBolt();
-            }, 1300);
 
             function render() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
                 sparks.forEach(s => {
                     s.x += s.vx;
                     s.y += s.vy;
@@ -2146,29 +1473,10 @@
                     ctx.beginPath();
                     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                     ctx.fillStyle = s.color;
-                    ctx.shadowBlur = 14;
+                    ctx.shadowBlur = 12;
                     ctx.shadowColor = s.color;
                     ctx.fill();
                 });
-
-                for (let i = bolts.length - 1; i >= 0; i--) {
-                    const b = bolts[i];
-                    ctx.save();
-                    ctx.strokeStyle = b.color;
-                    ctx.lineWidth = 2.1;
-                    ctx.shadowBlur = 22;
-                    ctx.shadowColor = b.color;
-                    ctx.beginPath();
-                    b.segments.forEach(seg => {
-                        ctx.moveTo(seg.x1, seg.y1);
-                        ctx.lineTo(seg.x2, seg.y2);
-                    });
-                    ctx.stroke();
-                    ctx.restore();
-                    b.life--;
-                    if (b.life <= 0) bolts.splice(i, 1);
-                }
-
                 requestAnimationFrame(render);
             }
             render();
