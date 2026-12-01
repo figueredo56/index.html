@@ -94,6 +94,44 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* PORTADA ROTATIVA CON EFECTO DE CAMBIO */
+        .banner-rotator-box {
+            position: relative;
+            width: 100%;
+            height: 225px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 28px rgba(76, 201, 240, 0.45), 0 0 42px rgba(249, 115, 22, 0.22);
+            background: #080314;
+        }
+
+        .rotator-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.9s ease, transform 4.2s ease;
+            pointer-events: none;
+        }
+
+        .rotator-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
+        }
+
+        .rotator-glow-bar {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(76,201,240,0.08), rgba(7,2,15,0.22) 65%, rgba(249,115,22,0.25));
+            pointer-events: none;
+        }
+
         /* PANTALLA DE BIENVENIDA */
         #welcomeOverlay {
             position: fixed;
@@ -344,15 +382,6 @@
             gap: 10px;
         }
 
-        .hero-banner, .top-creator-img {
-            width: 100%;
-            max-height: 230px;
-            object-fit: cover;
-            border-radius: 16px;
-            border: 2px solid var(--border-glow);
-            box-shadow: 0 0 25px rgba(76,201,240,0.4);
-        }
-
         .welcome-hero h1, .creator-header-banner h2 {
             font-family: 'Orbitron', sans-serif;
             font-size: 1.25rem;
@@ -447,7 +476,7 @@
             text-decoration: none;
         }
 
-        /* BARRA DE ENLACES RÁPIDOS (ESTILO CAPTURA 2) */
+        /* BARRA DE ENLACES RÁPIDOS */
         .quick-links-box {
             background: rgba(14, 6, 30, 0.94);
             border: 1.5px solid rgba(192, 132, 252, 0.45);
@@ -497,7 +526,7 @@
             box-shadow: 0 0 14px rgba(6, 214, 160, 0.4);
         }
 
-        /* CONTENEDOR RECTANGULAR NÍTIDO: BUBBLE MAP + LOGO + GRÁFICA A LO ANCHO */
+        /* CONTENEDOR RECTANGULAR NÍTIDO: BUBBLE MAP (20 NODOS) + LOGO GRANDE + 3 ONDAS */
         .zard-wow-arena {
             position: relative;
             overflow: hidden;
@@ -576,20 +605,20 @@
         .wide-triple-stage {
             position: relative;
             width: 100%;
-            min-height: 220px;
+            min-height: 245px;
             border-radius: 14px;
             overflow: hidden;
             background: #04010c;
             border: 1.5px solid rgba(251, 146, 60, 0.65);
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr 1.25fr;
+            grid-template-columns: 1.25fr 0.9fr 1.25fr;
             align-items: stretch;
         }
 
         @media (max-width: 760px) {
             .wide-triple-stage {
                 grid-template-columns: 1fr;
-                min-height: 430px;
+                min-height: 470px;
             }
         }
 
@@ -637,15 +666,22 @@
 
         .center-logo-medallion {
             margin: auto;
-            width: 96px;
-            height: 96px;
+            width: 122px;
+            height: 122px;
             border-radius: 50%;
-            padding: 4px;
+            padding: 5px;
             background: conic-gradient(from 0deg, #4cc9f0, #f97316, #06d6a0, #f72585, #4cc9f0);
-            box-shadow: 0 0 28px rgba(76, 201, 240, 0.75), 0 0 42px rgba(251, 146, 60, 0.55);
+            box-shadow: 0 0 32px rgba(76, 201, 240, 0.85), 0 0 48px rgba(251, 146, 60, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        @media (max-width: 760px) {
+            .center-logo-medallion {
+                width: 108px;
+                height: 108px;
+            }
         }
 
         .center-logo-medallion img {
@@ -659,10 +695,10 @@
         .center-token-badge {
             text-align: center;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.84rem;
             font-weight: 900;
             color: #ffffff;
-            text-shadow: 0 0 12px rgba(76, 201, 240, 0.9);
+            text-shadow: 0 0 12px rgba(76, 201, 240, 0.95);
         }
 
         .zap-btn {
@@ -1037,16 +1073,20 @@
         </header>
 
         <main class="content-container">
-            <!-- VISTA INICIO (2 ARRIBA Y 2 ABAJO + ENLACES RÁPIDOS) -->
+            <!-- VISTA INICIO -->
             <section id="tab-home" class="view-section active">
                 <div class="welcome-hero">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png" alt="Banner ZARD Finance" class="hero-banner">
+                    <div class="banner-rotator-box" data-rotator>
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285671929-56284b77115a0bdcbf9f41083e68d0a2.png" alt="Portada ZARD 1" class="rotator-slide active">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada ZARD 2" class="rotator-slide">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada ZARD 3" class="rotator-slide">
+                        <div class="rotator-glow-bar"></div>
+                    </div>
                     <h1>Bienvenido al Núcleo de ZARD Finance</h1>
                     <p>Selecciona una opción del ecosistema para comenzar en BNB Smart Chain.</p>
                 </div>
 
                 <div class="hub-cards-grid">
-                    <!-- 1. Arriba izquierda -->
                     <div class="hub-card" onclick="switchTab('creator')">
                         <div class="card-img-banner">
                             <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Crear Token & Liquidez" class="card-custom-img">
@@ -1056,7 +1096,6 @@
                         <span class="card-link-text">Iniciar Creación →</span>
                     </div>
 
-                    <!-- 2. Arriba derecha -->
                     <div class="hub-card" onclick="switchTab('creator')">
                         <div class="card-img-banner">
                             <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="Balances PANGA ZARED ZYM" class="card-custom-img">
@@ -1066,7 +1105,6 @@
                         <span class="card-link-text">Ver Balances →</span>
                     </div>
 
-                    <!-- 3. Abajo izquierda -->
                     <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank', 'noopener,noreferrer')">
                         <div class="card-img-banner">
                             <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARD Ecosistema" class="card-custom-img">
@@ -1076,7 +1114,6 @@
                         <span class="card-link-text">Explorar Web →</span>
                     </div>
 
-                    <!-- 4. Abajo derecha -->
                     <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank', 'noopener,noreferrer')">
                         <div class="card-img-banner">
                             <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZAARD Tracker" class="card-custom-img">
@@ -1101,15 +1138,20 @@
             <!-- VISTA CREADOR -->
             <section id="tab-creator" class="view-section">
                 <div class="creator-header-banner">
-                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="Header Creador" class="top-creator-img">
+                    <div class="banner-rotator-box" data-rotator>
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285671929-56284b77115a0bdcbf9f41083e68d0a2.png" alt="Portada Creador 1" class="rotator-slide active">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada Creador 2" class="rotator-slide">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada Creador 3" class="rotator-slide">
+                        <div class="rotator-glow-bar"></div>
+                    </div>
                     <h2>⚡ CREADOR DE TOKENS & LIQUIDEZ ZARD / PANGA / ZARED / ZYM</h2>
-                    <p>Selecciona un token para ver su bubble map, logo central, gráfica, llamas, chispas y rayos a lo ancho.</p>
+                    <p>Selecciona un token para ver 20 nodos con logos, medallón central grande, 3 ondas, llamas, chispas y rayos.</p>
                 </div>
 
-                <!-- BLOQUE RECTANGULAR NÍTIDO A LO ANCHO: BUBBLE MAP + LOGO + GRÁFICA + LLAMAS/CHISPAS/RAYOS -->
+                <!-- BLOQUE RECTANGULAR NÍTIDO A LO ANCHO -->
                 <div class="zard-wow-arena">
                     <div class="zard-wow-top">
-                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · BUBBLE MAP + LOGO + PULSE CHART</div>
+                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · 20 NODES + LOGO + 3 WAVES</div>
                         <button type="button" class="zap-btn" onclick="triggerCreatorZap()">⚡ DESCARGA ELÉCTRICA</button>
                     </div>
 
@@ -1118,13 +1160,13 @@
                     <div class="wide-triple-stage">
                         <canvas id="creatorFlameCanvas"></canvas>
 
-                        <!-- Columna 1: Bubble Map -->
+                        <!-- Columna 1: 20 Nodos / Monedas con Circuitos -->
                         <div class="stage-col">
-                            <span class="stage-label">🫧 BUBBLE MAP · CAP & NODES</span>
-                            <div id="bubbleMapInfo" style="font-size:0.72rem; color:#bae6fd; font-weight:700; text-shadow:0 0 8px #000;">Red BSC · Nodos activos</div>
+                            <span class="stage-label">🫧 20 CIRCUITS & TOKEN NODES</span>
+                            <div id="bubbleMapInfo" style="font-size:0.72rem; color:#bae6fd; font-weight:700; text-shadow:0 0 8px #000;">ZARD · 20 Nodos activos</div>
                         </div>
 
-                        <!-- Columna 2: Logo del Token Activo -->
+                        <!-- Columna 2: Logo del Token Activo (Más Grande) -->
                         <div class="stage-col" style="align-items:center; justify-content:center; gap:8px;">
                             <div class="center-logo-medallion">
                                 <img id="centerShowcaseLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Activo">
@@ -1132,10 +1174,10 @@
                             <div class="center-token-badge" id="centerShowcaseSymbol">ZARD</div>
                         </div>
 
-                        <!-- Columna 3: Gráfica Nítida -->
+                        <!-- Columna 3: 3 Ondas en Movimiento -->
                         <div class="stage-col">
-                            <span class="stage-label">📈 GRÁFICA · FLUJO & CAPITALIZACIÓN</span>
-                            <div id="chartPulseInfo" style="font-size:0.72rem; color:#bbf7d0; font-weight:700; text-align:right; text-shadow:0 0 8px #000;">Pulso en vivo</div>
+                            <span class="stage-label">🌊 3 ONDAS · FLUJO & CAPITALIZACIÓN</span>
+                            <div id="chartPulseInfo" style="font-size:0.72rem; color:#bbf7d0; font-weight:700; text-align:right; text-shadow:0 0 8px #000;">3 Ondas en vivo</div>
                         </div>
                     </div>
                 </div>
@@ -1312,6 +1354,21 @@
 
     <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
     <script>
+        const MINI_NODE_LOGOS = [
+            "https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png",
+            "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
+            "https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png",
+            "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
+            "https://photos.pinksale.finance/file/pinksale-logo-upload/1790286389131-9ffaade2f1b5bc4c51858adc8fdf4bd4.png"
+        ];
+
+        const miniNodeImgs = MINI_NODE_LOGOS.map(url => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = url;
+            return img;
+        });
+
         const ECOSYSTEM_TOKENS = {
             ZARD:  {
                 address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
@@ -1356,6 +1413,22 @@
         let userAccount = null;
         let provider = null;
 
+        // ROTADOR DE PORTADA CON EFECTO DE CAMBIO
+        (function initBannerRotator() {
+            const boxes = document.querySelectorAll('[data-rotator]');
+            if (!boxes.length) return;
+            setInterval(() => {
+                boxes.forEach(box => {
+                    const slides = box.querySelectorAll('.rotator-slide');
+                    if (slides.length < 2) return;
+                    let idx = Array.from(slides).findIndex(s => s.classList.contains('active'));
+                    slides[idx].classList.remove('active');
+                    const nextIdx = (idx + 1) % slides.length;
+                    slides[nextIdx].classList.add('active');
+                });
+            }, 3400);
+        })();
+
         function selectLiquidityToken(symbol) {
             if (!ECOSYSTEM_TOKENS[symbol]) return;
             selectedEcoToken = symbol;
@@ -1390,14 +1463,14 @@
             }
             if (shieldName) shieldName.textContent = tok.name;
             if (deployBtn) deployBtn.textContent = `⚡ Crear Token con ${tok.name}`;
-            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · BUBBLE MAP + LOGO + PULSE CHART`;
+            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · 20 NODES + LOGO + 3 WAVES`;
             if (centerLogo) centerLogo.src = tok.img;
             if (centerSym) {
                 centerSym.textContent = tok.name;
                 centerSym.style.color = tok.color;
             }
-            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · ${tok.address.slice(0, 8)}...${tok.address.slice(-6)}`;
-            if (chartInfo) chartInfo.textContent = `${tok.name} LP · Pulso Eléctrico Activo`;
+            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · 20 Nodos & Circuitos`;
+            if (chartInfo) chartInfo.textContent = `${tok.name} · 3 Ondas en Vivo`;
 
             renderWowChips();
         }
@@ -1706,7 +1779,7 @@
             }
         });
 
-        // ESCENARIO PANORÁMICO DE ALTA NITIDEZ: BUBBLE MAP + LOGO + GRÁFICA + LLAMAS/CHISPAS/RAYOS
+        // ESCENARIO PANORÁMICO: 20 NODOS CON CIRCUITOS & LOGOS + MEDALLÓN CENTRAL + 3 ONDAS + LLAMAS/CHISPAS/RAYOS
         (function initCreatorFlameCanvas() {
             const stage = document.querySelector('.wide-triple-stage');
             const canvas = document.getElementById('creatorFlameCanvas');
@@ -1714,7 +1787,7 @@
             const ctx = canvas.getContext('2d');
             let w = 0, h = 0, t = 0;
 
-            const sparks = Array.from({ length: 40 }, () => ({
+            const sparks = Array.from({ length: 42 }, () => ({
                 x: Math.random(),
                 y: Math.random(),
                 vy: 0.004 + Math.random() * 0.008,
@@ -1722,11 +1795,25 @@
                 r: 1.5 + Math.random() * 2.1
             }));
 
+            // 20 burbujas distribuidas alrededor del núcleo izquierdo tipo circuito
+            const nodePalette = ['#4cc9f0', '#f3ba2f', '#f72585', '#06d6a0', '#c084fc'];
+            const twentyNodes = Array.from({ length: 20 }, (_, i) => {
+                const ring = i < 7 ? 0.52 : (i < 15 ? 0.85 : 1.15);
+                const angle = (i / (i < 7 ? 7 : (i < 15 ? 8 : 5))) * Math.PI * 2 + (i % 3) * 0.25;
+                return {
+                    bx: Math.cos(angle) * 36 * ring,
+                    by: Math.sin(angle) * 32 * ring,
+                    r: 8.5 + (i % 3) * 2.2,
+                    color: nodePalette[i % nodePalette.length],
+                    imgIdx: i % MINI_NODE_LOGOS.length
+                };
+            });
+
             function resize() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const rect = stage.getBoundingClientRect();
                 w = Math.max(rect.width, 300);
-                h = Math.max(rect.height, 210);
+                h = Math.max(rect.height, 235);
                 canvas.width = Math.floor(w * dpr);
                 canvas.height = Math.floor(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1766,8 +1853,8 @@
                     const activeTok = ECOSYSTEM_TOKENS[activeShowcaseKey] || ECOSYSTEM_TOKENS.ZARD;
                     const stacked = w < 760;
 
-                    // 1. Llamas nítidas en la base a lo ancho
-                    const flameCount = 22;
+                    // 1. Llamas en la base a lo ancho
+                    const flameCount = 24;
                     for (let i = 0; i < flameCount; i++) {
                         const fx = (i / (flameCount - 1)) * w;
                         const fh = 20 + Math.sin(t * 5.2 + i * 1.1) * 9 + creatorZapPower * 16;
@@ -1777,7 +1864,7 @@
                         grad.addColorStop(1, 'rgba(249,115,22,0)');
                         ctx.save();
                         ctx.fillStyle = grad;
-                        ctx.globalAlpha = 0.58;
+                        ctx.globalAlpha = 0.56;
                         ctx.beginPath();
                         ctx.moveTo(fx - 13, h);
                         ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 7, h - fh * 0.72, fx, h - fh);
@@ -1786,7 +1873,7 @@
                         ctx.restore();
                     }
 
-                    // 2. Chispas brillantes
+                    // 2. Chispas ascendentes
                     sparks.forEach(sp => {
                         sp.y -= sp.vy * (1 + creatorZapPower * 1.4);
                         sp.x += sp.vx + Math.sin(t * 4 + sp.x * 12) * 0.0018;
@@ -1803,107 +1890,102 @@
                         ctx.restore();
                     });
 
-                    // Coordenadas de zonas (izquierda: bubble map, centro: logo, derecha: gráfica)
                     const bCx = stacked ? w * 0.5 : w * 0.19;
-                    const bCy = stacked ? h * 0.2 : h * 0.54;
+                    const bCy = stacked ? h * 0.18 : h * 0.55;
                     const mCx = stacked ? w * 0.5 : w * 0.5;
-                    const mCy = stacked ? h * 0.52 : h * 0.54;
-                    const gLeft = stacked ? w * 0.12 : w * 0.63;
-                    const gRight = stacked ? w * 0.88 : w * 0.96;
-                    const gTop = stacked ? h * 0.74 : h * 0.28;
-                    const gBot = stacked ? h * 0.93 : h * 0.82;
+                    const mCy = stacked ? h * 0.51 : h * 0.55;
+                    const gLeft = stacked ? w * 0.08 : w * 0.62;
+                    const gRight = stacked ? w * 0.92 : w * 0.97;
+                    const gTop = stacked ? h * 0.75 : h * 0.24;
+                    const gBot = stacked ? h * 0.95 : h * 0.85;
 
-                    // 3. Bubble Map nítido con nodos y rayos
-                    const bubbleNodes = [
-                        { dx: -34, dy: -22, r: 13, c: '#4cc9f0' },
-                        { dx: 36, dy: -18, r: 10, c: '#f3ba2f' },
-                        { dx: -26, dy: 24, r: 9, c: '#f72585' },
-                        { dx: 30, dy: 22, r: 12, c: '#06d6a0' }
-                    ];
+                    // 3. 20 Nodos tipo moneda con circuitos y logos chiquitos
+                    twentyNodes.forEach((nd, idx) => {
+                        const nx = bCx + nd.bx + Math.cos(t * 1.3 + idx * 0.6) * 2.5;
+                        const ny = bCy + nd.by + Math.sin(t * 1.3 + idx * 0.6) * 2.5;
 
-                    bubbleNodes.forEach((bn, idx) => {
-                        const nx = bCx + bn.dx + Math.cos(t * 1.4 + idx) * 4;
-                        const ny = bCy + bn.dy + Math.sin(t * 1.4 + idx) * 4;
-
+                        // Trazado de circuito ortogonal limpio
                         ctx.save();
-                        ctx.strokeStyle = 'rgba(76, 201, 240, 0.35)';
-                        ctx.lineWidth = 1.3;
+                        ctx.strokeStyle = 'rgba(76, 201, 240, 0.34)';
+                        ctx.lineWidth = 1.25;
                         ctx.beginPath();
                         ctx.moveTo(bCx, bCy);
+                        ctx.lineTo(nx, bCy);
                         ctx.lineTo(nx, ny);
                         ctx.stroke();
 
-                        ctx.fillStyle = 'rgba(10, 6, 26, 0.92)';
-                        ctx.strokeStyle = bn.c;
-                        ctx.lineWidth = 2;
-                        ctx.shadowColor = bn.c;
-                        ctx.shadowBlur = 10;
+                        // Círculo del nodo con borde de color
+                        ctx.fillStyle = '#090416';
+                        ctx.strokeStyle = nd.color;
+                        ctx.lineWidth = 1.8;
+                        ctx.shadowColor = nd.color;
+                        ctx.shadowBlur = 8;
                         ctx.beginPath();
-                        ctx.arc(nx, ny, bn.r, 0, Math.PI * 2);
+                        ctx.arc(nx, ny, nd.r, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.stroke();
+
+                        // Logo pequeño dentro de cada nodo
+                        const imgObj = miniNodeImgs[nd.imgIdx];
+                        if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.arc(nx, ny, Math.max(nd.r - 2, 4), 0, Math.PI * 2);
+                            ctx.clip();
+                            ctx.drawImage(imgObj, nx - nd.r, ny - nd.r, nd.r * 2, nd.r * 2);
+                            ctx.restore();
+                        }
                         ctx.restore();
 
-                        if (Math.random() < 0.12 + creatorZapPower * 0.28) {
-                            drawCrispBolt(nx, ny, mCx, mCy, idx % 2 === 0 ? '#fef08a' : activeTok.color);
+                        if (Math.random() < 0.045 + creatorZapPower * 0.14) {
+                            drawCrispBolt(nx, ny, mCx, mCy, nd.color);
                         }
                     });
 
-                    // Burbuja central del Bubble Map
+                    // Nodo central del circuito izquierdo
                     ctx.save();
-                    ctx.fillStyle = 'rgba(15, 8, 36, 0.95)';
+                    ctx.fillStyle = '#0b051c';
                     ctx.strokeStyle = activeTok.color;
                     ctx.lineWidth = 2.4;
                     ctx.shadowColor = activeTok.color;
                     ctx.shadowBlur = 14;
                     ctx.beginPath();
-                    ctx.arc(bCx, bCy, 16, 0, Math.PI * 2);
+                    ctx.arc(bCx, bCy, 14, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
                     ctx.restore();
 
-                    // 4. Gráfica nítida a la derecha con línea eléctrica y barras de pulso
-                    const gw = Math.max(gRight - gLeft, 80);
-                    const gh = Math.max(gBot - gTop, 40);
-                    const pts = 11;
+                    // 4. Tres (3) ondas animadas a la derecha
+                    const gw = Math.max(gRight - gLeft, 90);
+                    const gh = Math.max(gBot - gTop, 45);
+                    const midY = gTop + gh * 0.5;
+                    const wavesConfig = [
+                        { color: activeTok.color, amp: gh * 0.28, freq: 2.4, speed: 3.2, width: 2.6 },
+                        { color: '#06d6a0', amp: gh * 0.22, freq: 3.3, speed: -2.5, width: 2.1 },
+                        { color: '#f3ba2f', amp: gh * 0.17, freq: 4.4, speed: 4.1, width: 1.9 }
+                    ];
 
-                    ctx.save();
-                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
-                    ctx.lineWidth = 1;
-                    for (let r = 0; r <= 2; r++) {
-                        const gy = gTop + (gh / 2) * r;
+                    wavesConfig.forEach(wv => {
+                        ctx.save();
+                        ctx.strokeStyle = wv.color;
+                        ctx.shadowColor = wv.color;
+                        ctx.shadowBlur = 10;
+                        ctx.lineWidth = wv.width;
                         ctx.beginPath();
-                        ctx.moveTo(gLeft, gy);
-                        ctx.lineTo(gRight, gy);
+                        const steps = 44;
+                        for (let s = 0; s <= steps; s++) {
+                            const ratio = s / steps;
+                            const px = gLeft + ratio * gw;
+                            const py = midY + Math.sin(ratio * Math.PI * wv.freq + t * wv.speed) * wv.amp * (1 + creatorZapPower * 0.25);
+                            if (s === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
                         ctx.stroke();
-                    }
+                        ctx.restore();
+                    });
 
-                    // Barras de pulso
-                    for (let i = 0; i < pts; i++) {
-                        const bx = gLeft + (gw / (pts - 1)) * i;
-                        const barH = (0.25 + 0.65 * Math.abs(Math.sin(t * 2.2 + i * 0.85))) * (gh * 0.45);
-                        ctx.fillStyle = i % 2 === 0 ? 'rgba(6, 214, 160, 0.35)' : 'rgba(76, 201, 240, 0.35)';
-                        ctx.fillRect(bx - 3, gBot - barH, 6, barH);
-                    }
-
-                    // Línea de tendencia nítida
-                    ctx.strokeStyle = activeTok.color;
-                    ctx.shadowColor = activeTok.color;
-                    ctx.shadowBlur = 12;
-                    ctx.lineWidth = 2.6;
-                    ctx.beginPath();
-                    for (let i = 0; i < pts; i++) {
-                        const px = gLeft + (gw / (pts - 1)) * i;
-                        const wave = 0.5 + 0.36 * Math.sin(t * 2.4 + i * 0.9) + 0.12 * Math.cos(t * 4.1 - i);
-                        const py = gBot - Math.min(Math.max(wave, 0.12), 0.92) * gh;
-                        if (i === 0) ctx.moveTo(px, py);
-                        else ctx.lineTo(px, py);
-                    }
-                    ctx.stroke();
-                    ctx.restore();
-
-                    if (Math.random() < 0.11 + creatorZapPower * 0.25) {
-                        drawCrispBolt(mCx, mCy, gLeft, gTop + gh * 0.5, '#fef08a');
+                    if (Math.random() < 0.1 + creatorZapPower * 0.22) {
+                        drawCrispBolt(mCx, mCy, gLeft, midY, '#fef08a');
                     }
                 }
                 requestAnimationFrame(frame);
