@@ -5,27 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title id="page-title">ZARD FINANCE | Creador de Tokens & Ecosistema Web3</title>
 
-    <!-- Etiquetas Open Graph y Twitter para Redes Sociales -->
+    <!-- Open Graph -->
     <meta property="og:url" content="https://figueredo56.github.io/DAIoficial/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="ZARD FINANCE | Creador de Tokens & Ecosistema Web3">
-    <meta property="og:description" content="Crea tokens seguros en BNB Smart Chain eligiendo liquidez con ZARD, PANGA, ZARED o ZYM.">
+    <meta property="og:description" content="Crea tokens en BNB Smart Chain eligiendo liquidez con ZARD, PANGA, ZARED o ZYM.">
     <meta property="og:image" content="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #07020f;
-            --card-bg: rgba(18, 8, 35, 0.92);
-            --primary-purple: #7b2cbf;
+            --bg-color: #030107;
+            --card-bg: rgba(9, 4, 20, 0.95);
+            --primary-purple: #6a1fb0;
             --neon-pink: #f72585;
-            --neon-cyan: #4cc9f0;
-            --neon-green: #06d6a0;
+            --neon-cyan: #38bdf8;
+            --neon-green: #00e68a;
             --neon-red: #ff4d4d;
-            --neon-gold: #f3ba2f;
-            --text-main: #ffffff;
-            --text-muted: #d0c4e8;
-            --border-glow: rgba(76, 201, 240, 0.55);
+            --neon-gold: #eab308;
+            --text-main: #f8fafc;
+            --text-muted: #b8aed1;
+            --border-glow: rgba(56, 189, 248, 0.42);
         }
 
         * {
@@ -39,9 +39,9 @@
         body {
             background-color: var(--bg-color);
             background-image:
-                radial-gradient(circle at 50% 0%, #43108c 0%, transparent 65%),
-                radial-gradient(circle at 10% 90%, #7209b7 0%, transparent 55%),
-                radial-gradient(circle at 90% 40%, rgba(6, 214, 160, 0.16) 0%, transparent 50%);
+                radial-gradient(circle at 50% 0%, rgba(56, 12, 115, 0.48) 0%, transparent 62%),
+                radial-gradient(circle at 12% 92%, rgba(75, 8, 125, 0.42) 0%, transparent 55%),
+                linear-gradient(180deg, #020105 0%, #05020d 55%, #020105 100%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -53,34 +53,24 @@
 
         #lightningCanvas {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100vw;
             height: 100vh;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.85;
+            opacity: 0.65;
         }
 
         @keyframes pulseBorder {
-            0% { box-shadow: 0 0 16px rgba(76, 201, 240, 0.4), 0 0 30px rgba(123, 44, 191, 0.3); }
-            50% { box-shadow: 0 0 34px rgba(6, 214, 160, 0.75), 0 0 55px rgba(247, 37, 133, 0.45); }
-            100% { box-shadow: 0 0 16px rgba(76, 201, 240, 0.4), 0 0 30px rgba(123, 44, 191, 0.3); }
+            0% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.28), 0 0 26px rgba(106, 31, 176, 0.22); }
+            50% { box-shadow: 0 0 26px rgba(0, 230, 138, 0.45), 0 0 42px rgba(247, 37, 133, 0.28); }
+            100% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.28), 0 0 26px rgba(106, 31, 176, 0.22); }
         }
 
         @keyframes powerGlow {
-            0% {
-                transform: translateY(0px) scale(1);
-                box-shadow: 0 0 45px #06d6a0, 0 0 90px #4cc9f0, inset 0 0 28px rgba(6,214,160,0.95);
-            }
-            50% {
-                transform: translateY(-8px) scale(1.04);
-                box-shadow: 0 0 80px #f72585, 0 0 135px #4cc9f0, inset 0 0 42px rgba(76,201,240,1);
-            }
-            100% {
-                transform: translateY(0px) scale(1);
-                box-shadow: 0 0 45px #06d6a0, 0 0 90px #4cc9f0, inset 0 0 28px rgba(6,214,160,0.95);
-            }
+            0% { transform: scale(0.97); box-shadow: 0 0 32px rgba(0, 230, 138, 0.7), 0 0 65px rgba(56, 189, 248, 0.45); }
+            50% { transform: scale(1.03); box-shadow: 0 0 55px rgba(247, 37, 133, 0.75), 0 0 90px rgba(56, 189, 248, 0.65); }
+            100% { transform: scale(0.97); box-shadow: 0 0 32px rgba(0, 230, 138, 0.7), 0 0 65px rgba(56, 189, 248, 0.45); }
         }
 
         @keyframes shimmerBtn {
@@ -94,27 +84,28 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes centerSpinPulse {
-            0% { transform: scale(0.98) rotate(0deg); }
-            50% { transform: scale(1.04) rotate(2deg); }
-            100% { transform: scale(0.98) rotate(0deg); }
+        @keyframes centerCorePulse {
+            0% { transform: scale(0.98); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(0.98); }
         }
 
-        /* PANTALLA DE BIENVENIDA */
+        /* BIENVENIDA OSCURA */
         #welcomeOverlay {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(5, 2, 12, 0.82);
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(2, 1, 6, 0.95);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             overflow-y: auto;
-            padding: 32px 20px;
+            padding: 28px 18px;
             text-align: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
         }
 
         #welcomeOverlay.hidden {
@@ -124,14 +115,14 @@
         }
 
         .giant-glow-logo {
-            width: 185px;
-            height: 185px;
+            width: 175px;
+            height: 175px;
             border-radius: 50%;
             overflow: hidden;
-            border: 4px solid var(--neon-cyan);
-            background: rgba(0,0,0,0.8);
-            padding: 6px;
-            margin-bottom: 22px;
+            border: 3px solid var(--neon-cyan);
+            background: #04020a;
+            padding: 5px;
+            margin-bottom: 20px;
             position: relative;
             z-index: 2;
             animation: powerGlow 3s ease-in-out infinite;
@@ -147,54 +138,51 @@
         .welcome-content-box {
             position: relative;
             z-index: 2;
-            max-width: 760px;
-            margin: 0 auto;
+            max-width: 740px;
+            background: rgba(6, 3, 15, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 20px;
+            padding: 22px 18px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            background: rgba(9, 4, 22, 0.78);
-            border: 1px solid rgba(76, 201, 240, 0.45);
-            border-radius: 22px;
-            padding: 22px 20px;
+            gap: 12px;
         }
 
         .welcome-content-box h1 {
             font-family: 'Orbitron', sans-serif;
-            color: #ffffff;
-            font-size: 1.85rem;
+            font-size: 1.7rem;
+            color: #fff;
             line-height: 1.3;
         }
 
         .welcome-content-box p {
-            color: #f5efff;
-            font-size: 1.1rem;
-            line-height: 1.65;
+            color: var(--text-muted);
+            font-size: 1.04rem;
+            line-height: 1.6;
         }
 
         .ecosystem-enter-btn {
             display: inline-block;
-            padding: 16px 38px;
-            background: linear-gradient(135deg, rgba(123,44,191,0.95), rgba(6,214,160,0.85));
+            padding: 15px 34px;
+            background: linear-gradient(135deg, #4c1d95, #059669);
             border: 2px solid var(--neon-green);
-            border-radius: 16px;
+            border-radius: 14px;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
-            font-weight: bold;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 0 40px rgba(6,214,160,0.75);
-            margin-top: 10px;
-            position: relative;
-            z-index: 2;
+            margin-top: 8px;
+            box-shadow: 0 0 28px rgba(0, 230, 138, 0.45);
         }
 
-        /* ESTRUCTURA PRINCIPAL */
+        /* CONTENEDOR PRINCIPAL */
         .main-wrapper {
             width: 100%;
             max-width: 1120px;
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
             position: relative;
             z-index: 2;
         }
@@ -203,14 +191,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--card-bg);
+            background: rgba(6, 3, 14, 0.96);
             border: 1.5px solid var(--border-glow);
-            padding: 12px 18px;
-            border-radius: 16px;
-            backdrop-filter: blur(14px);
+            padding: 11px 16px;
+            border-radius: 15px;
             position: sticky;
             top: 8px;
             z-index: 50;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo-container {
@@ -231,7 +220,7 @@
         .brand-name {
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
         }
 
         .brand-name .lite {
@@ -245,7 +234,7 @@
         }
 
         .lang-selector {
-            background: rgba(0,0,0,0.65);
+            background: #06030e;
             color: #fff;
             border: 1px solid var(--border-glow);
             padding: 6px 8px;
@@ -256,14 +245,13 @@
 
         .btn-connect {
             background: linear-gradient(135deg, var(--neon-green), #028090);
-            color: #000;
+            color: #020608;
             font-weight: 700;
             border: none;
             padding: 8px 14px;
             border-radius: 10px;
             font-size: 0.8rem;
             cursor: pointer;
-            box-shadow: 0 0 16px rgba(6,214,160,0.65);
         }
 
         .btn-connect.connected {
@@ -274,214 +262,359 @@
         .view-section {
             display: none;
             flex-direction: column;
-            gap: 18px;
-            animation: fadeIn 0.4s ease;
+            gap: 16px;
+            animation: fadeIn 0.35s ease;
         }
 
         .view-section.active {
             display: flex;
         }
 
-        /* BANNER PRINCIPAL CON FÉNIX Y MASCOTA */
-        .top-duo-banner {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        /* PORTADA RECTANGULAR PANORÁMICA (MÁS ANCHA QUE ALTA, IMAGEN COMPLETA) */
+        .wide-cover-carousel {
+            position: relative;
             width: 100%;
+            aspect-ratio: 16 / 7;
+            min-height: 175px;
+            max-height: 290px;
             border-radius: 16px;
             overflow: hidden;
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 28px rgba(76, 201, 240, 0.45);
-            background: #080314;
-            padding: 8px;
+            border: 2px solid var(--border-glow);
+            background: #020106;
+            box-shadow: 0 0 26px rgba(56, 189, 248, 0.25);
+        }
+
+        .wide-cover-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #020106;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+        }
+
+        .wide-cover-slide.active {
+            opacity: 1;
+        }
+
+        /* MENÚ PRINCIPAL */
+        .menu-heading-box {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .menu-heading-box h1, .menu-heading-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .menu-heading-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hub-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
 
         @media (max-width: 650px) {
-            .top-duo-banner {
+            .hub-cards-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        .top-duo-banner img {
-            width: 100%;
-            height: 195px;
-            object-fit: cover;
-            border-radius: 12px;
+        .hub-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        /* ESCENARIO INTERACTIVO DE 3 PANELES (CIRCUITOS/MONEDAS + LOGO CENTRAL + ONDAS) */
-        .lp-stage-card {
-            background: linear-gradient(160deg, rgba(16, 7, 36, 0.96), rgba(8, 22, 42, 0.96));
-            border: 2px solid var(--neon-cyan);
+        .hub-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--neon-green);
+        }
+
+        .card-img-banner {
+            width: 100%;
+            height: 125px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: #030108;
+        }
+
+        .card-custom-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hub-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+
+        .hub-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .card-link-text {
+            display: inline-block;
+            margin-top: auto;
+            padding: 7px 12px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 9px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            align-self: flex-start;
+        }
+
+        /* UN SOLO CONTENEDOR PRINCIPAL DE FLUJO:
+           IZQUIERDA = LOGO PRINCIPAL · DERECHA = MONEDAS PEQUEÑAS CON IMAGEN + ONDAS POTENTES */
+        .creation-flow-container {
+            background: linear-gradient(155deg, rgba(6, 3, 15, 0.98) 0%, rgba(4, 12, 24, 0.98) 55%, rgba(7, 3, 18, 0.98) 100%);
+            border: 2px solid rgba(56, 189, 248, 0.55);
             border-radius: 20px;
             padding: 16px;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            box-shadow: 0 0 32px rgba(76, 201, 240, 0.35);
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(56, 189, 248, 0.22);
         }
 
-        .lp-stage-header {
+        .flow-top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .lp-stage-title {
+        .flow-top-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 800;
             color: var(--neon-green);
         }
 
-        .lp-stage-pill {
+        .flow-top-pill {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.72rem;
             padding: 5px 12px;
             border-radius: 999px;
-            background: rgba(76, 201, 240, 0.16);
+            background: rgba(56, 189, 248, 0.12);
             border: 1px solid var(--neon-cyan);
             color: #fff;
         }
 
-        .lp-selector-tabs {
+        .selector-row-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
         }
 
         @media (max-width: 600px) {
-            .lp-selector-tabs {
+            .selector-row-4 {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        .lp-tab-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1.5px solid rgba(76, 201, 240, 0.35);
+        .token-pill-btn {
+            background: rgba(10, 5, 22, 0.9);
+            border: 1.5px solid rgba(56, 189, 248, 0.3);
             border-radius: 12px;
-            padding: 10px;
+            padding: 9px;
             color: #fff;
             cursor: pointer;
-            text-align: left;
-            transition: all 0.25s ease;
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
+            text-align: left;
+            transition: all 0.22s ease;
         }
 
-        .lp-tab-btn img {
-            width: 34px;
-            height: 34px;
+        .token-pill-btn img {
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             object-fit: cover;
-            border: 1.5px solid rgba(255,255,255,0.3);
         }
 
-        .lp-tab-btn .sym {
+        .token-pill-btn .sym {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             display: block;
         }
 
-        .lp-tab-btn .addr-mini {
-            font-size: 0.65rem;
-            color: var(--text-muted);
+        .token-pill-btn .ca-short {
             font-family: monospace;
+            font-size: 0.64rem;
+            color: var(--text-muted);
         }
 
-        .lp-tab-btn.active {
+        .token-pill-btn.active {
             border-color: var(--neon-green);
-            background: rgba(6, 214, 160, 0.16);
-            box-shadow: 0 0 18px rgba(6, 214, 160, 0.45);
-            transform: translateY(-2px);
+            background: rgba(0, 230, 138, 0.14);
+            box-shadow: 0 0 16px rgba(0, 230, 138, 0.35);
         }
 
-        .triptych-visual-box {
+        /* CUERPO DEL CONTENEDOR ÚNICO: IZQUIERDA LOGO CENTRAL / DERECHA MONEDAS + ONDAS */
+        .single-stage-grid {
             display: grid;
-            grid-template-columns: 1.15fr 0.9fr 1.15fr;
-            gap: 12px;
+            grid-template-columns: 0.85fr 1.65fr;
+            gap: 14px;
             align-items: center;
-            background: radial-gradient(circle at center, rgba(76, 201, 240, 0.18), rgba(6, 3, 16, 0.95));
-            border: 1.5px solid rgba(76, 201, 240, 0.55);
+            background: rgba(2, 4, 10, 0.92);
+            border: 1.5px solid rgba(56, 189, 248, 0.38);
             border-radius: 16px;
-            padding: 14px;
+            padding: 16px;
         }
 
-        @media (max-width: 780px) {
-            .triptych-visual-box {
+        @media (max-width: 800px) {
+            .single-stage-grid {
                 grid-template-columns: 1fr;
-                text-align: center;
             }
         }
 
-        .triptych-panel {
-            background: rgba(5, 10, 22, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 10px;
-            min-height: 170px;
+        .left-core-column {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8px;
         }
 
-        .triptych-caption {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
-            color: var(--neon-cyan);
-            margin-top: 8px;
-            letter-spacing: 0.6px;
-        }
-
-        .center-emblem-frame {
-            width: 146px;
-            height: 146px;
+        .core-logo-ring {
+            width: 144px;
+            height: 144px;
             border-radius: 50%;
             padding: 5px;
             background: conic-gradient(from 0deg, var(--neon-green), var(--neon-cyan), var(--neon-pink), var(--neon-gold), var(--neon-green));
-            box-shadow: 0 0 32px rgba(76, 201, 240, 0.7), 0 0 50px rgba(6, 214, 160, 0.4);
-            animation: centerSpinPulse 4s infinite ease-in-out;
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.55), 0 0 46px rgba(0, 230, 138, 0.32);
+            animation: centerCorePulse 3.5s infinite ease-in-out;
         }
 
-        .center-emblem-frame img {
+        .core-logo-ring img {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            background: #060212;
+            background: #030108;
         }
 
-        .center-token-label {
+        .core-token-title {
             margin-top: 10px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 900;
-            color: #fff;
         }
 
-        .center-token-ca {
+        .core-token-ca {
             font-family: monospace;
-            font-size: 0.68rem;
-            color: var(--neon-green);
+            font-size: 0.66rem;
+            color: var(--text-muted);
             word-break: break-all;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
-        /* TARJETA PRINCIPAL DEL FORMULARIO */
+        /* COLUMNA DERECHA: MONEDAS PEQUEÑAS CON IMAGEN + ONDAS ENERGÉTICAS */
+        .right-spawn-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .spawned-coins-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        @media (max-width: 520px) {
+            .spawned-coins-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .mini-coin-chip {
+            background: rgba(8, 15, 28, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px;
+            padding: 7px 8px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .mini-coin-chip img {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--neon-green);
+        }
+
+        .mini-coin-chip .chip-txt {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            line-height: 1.2;
+        }
+
+        .mini-coin-chip .chip-sub {
+            font-size: 0.58rem;
+            color: var(--neon-green);
+            display: block;
+        }
+
+        .wave-canvas-box {
+            width: 100%;
+            height: 145px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: #02050c;
+        }
+
+        .wave-canvas-box canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* FORMULARIO DE CREACIÓN */
         .liquidity-card {
-            background: rgba(13, 5, 28, 0.94);
-            border: 1.5px solid var(--neon-cyan);
+            background: rgba(7, 3, 17, 0.96);
+            border: 1.5px solid var(--border-glow);
             border-radius: 20px;
             padding: 20px 18px;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            width: 100%;
+            gap: 15px;
             animation: pulseBorder 3.5s infinite ease-in-out;
         }
 
@@ -491,8 +624,8 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            background: rgba(6, 214, 160, 0.12);
-            border: 1px solid rgba(6, 214, 160, 0.4);
+            background: rgba(0, 230, 138, 0.1);
+            border: 1px solid rgba(0, 230, 138, 0.35);
             padding: 9px 14px;
             border-radius: 10px;
             font-size: 0.78rem;
@@ -505,7 +638,6 @@
             height: 8px;
             background: var(--neon-green);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--neon-green);
             margin-right: 6px;
         }
 
@@ -528,8 +660,8 @@
 
         .text-input {
             width: 100%;
-            background: rgba(10, 4, 24, 0.88);
-            border: 1px solid var(--border-glow);
+            background: rgba(4, 2, 10, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 12px;
             padding: 12px 14px;
             color: #fff;
@@ -538,8 +670,7 @@
         }
 
         .text-input:focus {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 14px rgba(76, 201, 240, 0.4);
+            border-color: var(--neon-green);
         }
 
         .text-input.short {
@@ -555,8 +686,8 @@
         }
 
         .supply-btn {
-            background: rgba(0,0,0,0.55);
-            border: 1px solid var(--border-glow);
+            background: rgba(5, 3, 12, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             color: #fff;
             padding: 9px 4px;
             border-radius: 9px;
@@ -568,12 +699,11 @@
         .supply-btn.active {
             background: var(--primary-purple);
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px var(--neon-cyan);
         }
 
         .optional-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(76, 201, 240, 0.4);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(56, 189, 248, 0.35);
             border-radius: 14px;
             padding: 12px;
             display: flex;
@@ -587,7 +717,6 @@
             font-weight: 600;
         }
 
-        /* SELECTOR DE TOKENS PARA LIQUIDEZ */
         .eco-liquidity-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -601,26 +730,21 @@
         }
 
         .eco-token-card {
-            background: rgba(12, 5, 28, 0.88);
-            border: 1.5px solid var(--border-glow);
+            background: rgba(6, 3, 15, 0.95);
+            border: 1.5px solid rgba(56, 189, 248, 0.32);
             border-radius: 16px;
             padding: 13px;
             display: flex;
             flex-direction: column;
             gap: 8px;
             cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .eco-token-card:hover {
-            border-color: var(--neon-cyan);
-            transform: translateY(-2px);
+            transition: all 0.22s ease;
         }
 
         .eco-token-card.selected-lp {
             border-color: var(--neon-green);
-            background: rgba(6, 214, 160, 0.14);
-            box-shadow: 0 0 22px rgba(6, 214, 160, 0.45);
+            background: rgba(0, 230, 138, 0.1);
+            box-shadow: 0 0 20px rgba(0, 230, 138, 0.28);
         }
 
         .eco-token-top {
@@ -630,9 +754,9 @@
         }
 
         .eco-token-top img {
-            width: 50px;
-            height: 50px;
-            min-width: 50px;
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--neon-cyan);
@@ -657,13 +781,13 @@
 
         .eco-liquidity-info span.ca-sub {
             font-family: monospace;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             color: #94a3b8;
             word-break: break-all;
         }
 
         .eco-badge {
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             padding: 2px 8px;
             border-radius: 999px;
             font-weight: 700;
@@ -672,15 +796,15 @@
         }
 
         .badge-selected {
-            background: rgba(6, 214, 160, 0.22);
+            background: rgba(0, 230, 138, 0.2);
             color: var(--neon-green);
             border: 1px solid var(--neon-green);
         }
 
         .badge-ready {
-            background: rgba(76, 201, 240, 0.14);
+            background: rgba(56, 189, 248, 0.12);
             color: var(--neon-cyan);
-            border: 1px solid rgba(76, 201, 240, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.4);
         }
 
         .eco-link {
@@ -688,10 +812,6 @@
             color: var(--neon-cyan);
             text-decoration: none;
             font-weight: 600;
-        }
-
-        .eco-link:hover {
-            text-decoration: underline;
         }
 
         .action-buttons {
@@ -712,16 +832,22 @@
             text-align: center;
         }
 
+        .btn-action.secondary {
+            flex: 0.42;
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid var(--border-glow);
+        }
+
         .btn-action.supply {
             background: linear-gradient(135deg, var(--primary-purple), var(--neon-pink), var(--neon-cyan));
             background-size: 200% 200%;
             animation: shimmerBtn 4s ease infinite;
             color: #fff;
-            box-shadow: 0 0 22px rgba(247,37,133,0.6);
         }
 
         .lp-info-box {
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(2, 1, 7, 0.9);
             border: 1px solid rgba(255,255,255,0.08);
             padding: 12px;
             border-radius: 10px;
@@ -740,9 +866,10 @@
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 2, 12, 0.88);
-            backdrop-filter: blur(6px);
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 1, 6, 0.92);
             z-index: 10000;
             justify-content: center;
             align-items: center;
@@ -750,7 +877,7 @@
         }
 
         .modal-content {
-            background: #140728;
+            background: #0a0417;
             border: 2px solid var(--neon-cyan);
             border-radius: 18px;
             width: 100%;
@@ -763,7 +890,7 @@
         }
 
         .wallet-option {
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-glow);
             padding: 12px 14px;
             border-radius: 12px;
@@ -771,11 +898,6 @@
             font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
-        }
-
-        .wallet-option:hover {
-            background: var(--primary-purple);
-            border-color: var(--neon-cyan);
         }
 
         .wallet-option.disconnect {
@@ -798,32 +920,33 @@
 
     <canvas id="lightningCanvas"></canvas>
 
-    <!-- PANTALLA DE BIENVENIDA -->
+    <!-- 1. PANTALLA DE BIENVENIDA -->
     <div id="welcomeOverlay">
         <div class="giant-glow-logo">
             <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZAARD INNOVATION Core">
         </div>
 
         <div class="welcome-content-box">
-            <h1>CREADOR DE TOKENS & LIQUIDEZ · ZAARD FINANCE</h1>
+            <h1>ZAARD FINANCE · ECOSISTEMA & CREADOR</h1>
             <p>
-                Crea tu token en <strong>BNB Smart Chain (BSC)</strong> y elige con qué activo aportar liquidez inicial:
-                <span style="color: #4cc9f0; font-weight: bold;">ZARD</span>,
-                <span style="color: #f3ba2f; font-weight: bold;">PANGA</span>,
-                <span style="color: #f72585; font-weight: bold;">ZARED</span> o
-                <span style="color: #06d6a0; font-weight: bold;">ZYM</span>.
+                Entra al menú principal para elegir a qué sección ir o crea tu token en <strong>BNB Smart Chain</strong> aportando liquidez con
+                <span style="color: var(--neon-cyan); font-weight: 700;">ZARD</span>,
+                <span style="color: var(--neon-gold); font-weight: 700;">PANGA</span>,
+                <span style="color: var(--neon-pink); font-weight: 700;">ZARED</span> o
+                <span style="color: var(--neon-green); font-weight: 700;">ZYM</span>.
             </p>
             <div>
                 <button type="button" onclick="enterEcosystem()" class="ecosystem-enter-btn">
-                    ⚡ ENTRAR AL CREADOR ↗
+                    ⚡ ENTRAR AL MENÚ PRINCIPAL ↗
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- 2. CONTENEDOR PRINCIPAL -->
     <div class="main-wrapper">
         <header>
-            <div class="logo-container" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <div class="logo-container" onclick="switchTab('home')">
                 <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD Finance" class="nav-logo">
                 <span class="brand-name">ZARD<span class="lite">FINANCE</span></span>
             </div>
@@ -837,74 +960,141 @@
             </div>
         </header>
 
-        <section id="tab-creator" class="view-section active">
-            <!-- BANNER SUPERIOR -->
-            <div class="top-duo-banner">
-                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png" alt="Fénix ZAARD">
-                <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD Finance Mascota">
+        <!-- PORTADA RECTANGULAR PANORÁMICA ROTATIVA (UNA TRAS OTRA) -->
+        <div class="wide-cover-carousel" id="wideCoverCarousel">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png" alt="Portada 1" class="wide-cover-slide active">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada 2" class="wide-cover-slide">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada 3" class="wide-cover-slide">
+        </div>
+
+        <!-- MENÚ PRINCIPAL -->
+        <section id="tab-home" class="view-section active">
+            <div class="menu-heading-box">
+                <h1>Menú Principal del Ecosistema</h1>
+                <p>Elige a qué parte quieres ir o abre el Creador de Tokens con liquidez multitoken.</p>
             </div>
 
-            <!-- ESCENARIO DE LIQUIDEZ: CIRCUITOS + EMBLEMA DEL TOKEN ELEGIDO + ONDAS -->
-            <div class="lp-stage-card">
-                <div class="lp-stage-header">
-                    <div class="lp-stage-title">⚡ ESCENARIO DE LIQUIDEZ · ZARD / PANGA / ZARED / ZYM</div>
-                    <div class="lp-stage-pill" id="activeStagePill">Token LP Activo: ZARD</div>
+            <div class="hub-cards-grid">
+                <div class="hub-card" onclick="switchTab('creator')">
+                    <div class="card-img-banner">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1792865596414-22890f0deb10ff50d0525508a0eea986.png" alt="Creador de Tokens" class="card-custom-img">
+                    </div>
+                    <h3>1. Creador de Tokens & LP</h3>
+                    <p>Elige ZARD, PANGA, ZARED o ZYM para liquidez inicial y revisa balances reales en BSC.</p>
+                    <span class="card-link-text">Abrir Creador &rarr;</span>
                 </div>
 
-                <div class="lp-selector-tabs">
-                    <button type="button" class="lp-tab-btn active" id="pill-ZARD" onclick="selectLiquidityToken('ZARD')">
+                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank')">
+                    <div class="card-img-banner">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD Ecosistema" class="card-custom-img">
+                    </div>
+                    <h3>2. ZAARD Ecosistema</h3>
+                    <p>Visita el portal oficial del ecosistema ZAARD INNOVATION.</p>
+                    <span class="card-link-text">Explorar Web &rarr;</span>
+                </div>
+
+                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-wallet/wallet.html', '_blank')">
+                    <div class="card-img-banner">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="ZAARD Wallet" class="card-custom-img">
+                    </div>
+                    <h3>3. ZAARD Wallet</h3>
+                    <p>Accede a la billetera y herramientas del ecosistema en BNB Smart Chain.</p>
+                    <span class="card-link-text">Abrir Wallet &rarr;</span>
+                </div>
+
+                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank')">
+                    <div class="card-img-banner">
+                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778066658-eefac09b0634ed8847f60f6dc2a826d7.png" alt="ZAARD Tracker" class="card-custom-img">
+                    </div>
+                    <h3>4. Tracker & Gráficos</h3>
+                    <p>Monitorea ZARD, PANGA, ZARED y ZYM en tiempo real.</p>
+                    <span class="card-link-text">Ver Tracker &rarr;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREADOR DE TOKENS -->
+        <section id="tab-creator" class="view-section">
+            <div class="menu-heading-box">
+                <h2>⚡ Creador de Tokens & Liquidez · ZAARD FINANCE</h2>
+                <p>El logo principal en el centro proyecta hacia la derecha las monedas con imagen y las ondas energéticas del token elegido.</p>
+            </div>
+
+            <!-- UN SOLO CONTENEDOR: LOGO EN EL CENTRO · MONEDAS CON IMAGEN + ONDAS A LA DERECHA -->
+            <div class="creation-flow-container">
+                <div class="flow-top-bar">
+                    <div class="flow-top-title">⚡ NÚCLEO DE CREACIÓN · ZARD / PANGA / ZARED / ZYM</div>
+                    <div class="flow-top-pill" id="activeStagePill">Token LP Activo: ZARD</div>
+                </div>
+
+                <div class="selector-row-4">
+                    <button type="button" class="token-pill-btn active" id="pill-ZARD" onclick="selectLiquidityToken('ZARD')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD">
                         <div>
                             <span class="sym" style="color:var(--neon-cyan);">ZARD</span>
-                            <span class="addr-mini">0xE287...A3fB</span>
+                            <span class="ca-short">0xE287...A3fB</span>
                         </div>
                     </button>
 
-                    <button type="button" class="lp-tab-btn" id="pill-PANGA" onclick="selectLiquidityToken('PANGA')">
+                    <button type="button" class="token-pill-btn" id="pill-PANGA" onclick="selectLiquidityToken('PANGA')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
                         <div>
                             <span class="sym" style="color:var(--neon-gold);">PANGA</span>
-                            <span class="addr-mini">0x72fa...cea4</span>
+                            <span class="ca-short">0x72fa...cea4</span>
                         </div>
                     </button>
 
-                    <button type="button" class="lp-tab-btn" id="pill-ZARED" onclick="selectLiquidityToken('ZARED')">
+                    <button type="button" class="token-pill-btn" id="pill-ZARED" onclick="selectLiquidityToken('ZARED')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARED">
                         <div>
                             <span class="sym" style="color:var(--neon-pink);">ZARED</span>
-                            <span class="addr-mini">0xfc2a...690e</span>
+                            <span class="ca-short">0xfc2a...690e</span>
                         </div>
                     </button>
 
-                    <button type="button" class="lp-tab-btn" id="pill-ZYM" onclick="selectLiquidityToken('ZYM')">
+                    <button type="button" class="token-pill-btn" id="pill-ZYM" onclick="selectLiquidityToken('ZYM')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZYM">
                         <div>
                             <span class="sym" style="color:var(--neon-green);">ZYM</span>
-                            <span class="addr-mini">0x3984...7bc7</span>
+                            <span class="ca-short">0x3984...7bc7</span>
                         </div>
                     </button>
                 </div>
 
-                <div class="triptych-visual-box">
-                    <!-- Panel Izquierdo: Circuitos y Monedas -->
-                    <div class="triptych-panel">
-                        <canvas id="circuitCanvas" width="260" height="150" style="width:100%;max-width:260px;height:150px;"></canvas>
-                        <div class="triptych-caption">CIRCUITOS & NODOS BSC</div>
-                    </div>
-
-                    <!-- Panel Central: Imagen en Alta Calidad del Token Elegido para Liquidez -->
-                    <div class="triptych-panel" style="border-color: var(--neon-green);">
-                        <div class="center-emblem-frame">
-                            <img id="centerLpLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Liquidez Seleccionado">
+                <div class="single-stage-grid">
+                    <!-- IZQUIERDA / CENTRO: LOGO PRINCIPAL DEL TOKEN ELEGIDO -->
+                    <div class="left-core-column">
+                        <div class="core-logo-ring">
+                            <img id="centerLpLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Logo Principal">
                         </div>
-                        <div class="center-token-label" id="centerLpName">ZARD</div>
-                        <div class="center-token-ca" id="centerLpCa">0xE2879d1172215E728472D7827586bd2796aFA3fB</div>
+                        <div class="core-token-title" id="centerLpName" style="color:var(--neon-cyan);">ZARD</div>
+                        <div class="core-token-ca" id="centerLpCa">0xE2879d1172215E728472D7827586bd2796aFA3fB</div>
                     </div>
 
-                    <!-- Panel Derecho: Ondas Energéticas -->
-                    <div class="triptych-panel">
-                        <canvas id="waveCanvas" width="260" height="150" style="width:100%;max-width:260px;height:150px;"></canvas>
-                        <div class="triptych-caption">FLUJO DE LIQUIDEZ EN VIVO</div>
+                    <!-- DERECHA: MONEDAS PEQUEÑAS CON IMAGEN + ONDAS POTENTES -->
+                    <div class="right-spawn-column">
+                        <div class="spawned-coins-strip">
+                            <div class="mini-coin-chip">
+                                <img id="chipImg1" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="M1">
+                                <div class="chip-txt">ZARD <span class="chip-sub">LP Activo</span></div>
+                            </div>
+                            <div class="mini-coin-chip">
+                                <img id="chipImg2" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="M2">
+                                <div class="chip-txt">PANGA <span class="chip-sub">BSC Pool</span></div>
+                            </div>
+                            <div class="mini-coin-chip">
+                                <img id="chipImg3" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="M3">
+                                <div class="chip-txt">ZARED <span class="chip-sub">BSC Pool</span></div>
+                            </div>
+                            <div class="mini-coin-chip">
+                                <img id="chipImg4" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="M4">
+                                <div class="chip-txt">ZYM <span class="chip-sub">BSC Pool</span></div>
+                            </div>
+                        </div>
+
+                        <div class="wave-canvas-box">
+                            <canvas id="powerWaveCanvas" width="620" height="145"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -957,7 +1147,6 @@
                     <input type="text" id="socialDiscord" placeholder="Discord (https://discord.gg/tu_servidor)" class="text-input">
                 </div>
 
-                <!-- 6. ELEGIR CON QUÉ TOKEN APORTAR LIQUIDEZ -->
                 <div class="input-group">
                     <label>6. Elige con qué Token aportar Liquidez (<span id="chosenTokenInline" style="color:var(--neon-green);font-weight:700;">ZARD seleccionado</span>)</label>
                     <div class="eco-liquidity-grid">
@@ -1019,20 +1208,20 @@
                     </div>
                 </div>
 
-                <!-- 7. CANTIDAD DE LIQUIDEZ -->
                 <div class="input-group">
                     <label id="lpAmountLabel">7. Cantidad de <span style="color:var(--neon-green);font-weight:700;">ZARD</span> a aportar como Liquidez Inicial *</label>
                     <input type="number" id="ecoLiquidityAmount" placeholder="Ej: 100" step="any" min="0" class="text-input">
                 </div>
 
                 <div class="action-buttons">
+                    <button type="button" class="btn-action secondary" onclick="switchTab('home')">&larr; Menú</button>
                     <button type="button" id="deployTokenBtn" class="btn-action supply" onclick="deployEcosystemToken()">
                         ⚡ Crear Token con <span id="btnTokenSym">ZARD</span>
                     </button>
                 </div>
 
                 <div class="lp-info-box">
-                    <span>Estado: </span><span id="statusText" class="text-glow">Conecta tu billetera Web3 para ver balances en BSC.</span>
+                    <span>Estado: </span><span id="statusText" class="text-glow">Conecta tu billetera Web3 para consultar balances en BSC.</span>
                 </div>
             </div>
         </section>
@@ -1068,13 +1257,13 @@
                 name: "ZARD",
                 address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
                 logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png",
-                accent: "#4cc9f0"
+                accent: "#38bdf8"
             },
             PANGA: {
                 name: "PANGA",
                 address: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
                 logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
-                accent: "#f3ba2f"
+                accent: "#eab308"
             },
             ZARED: {
                 name: "ZARED",
@@ -1086,7 +1275,7 @@
                 name: "ZYM",
                 address: "0x3984bd80e73777f2e790892435338d032b987bc7",
                 logo: "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
-                accent: "#06d6a0"
+                accent: "#00e68a"
             }
         };
 
@@ -1101,10 +1290,22 @@
 
         function enterEcosystem() {
             document.getElementById('welcomeOverlay').classList.add('hidden');
+            switchTab('home');
         }
 
         function changeLanguage(lang) {
             try { localStorage.setItem('zard_lang', lang); } catch (e) {}
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            if (tabName === 'home') {
+                document.getElementById('tab-home').classList.add('active');
+            } else if (tabName === 'creator') {
+                document.getElementById('tab-creator').classList.add('active');
+                if (userAccount) refreshAllEcoBalances();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function selectLiquidityToken(sym) {
@@ -1151,6 +1352,14 @@
                 lpLabel.innerHTML = `7. Cantidad de <span style="color:${info.accent};font-weight:700;">${info.name}</span> a aportar como Liquidez Inicial *`;
             }
             if (btnSym) btnSym.innerText = info.name;
+
+            // Resalta el chip del token elegido en la fila derecha
+            ['ZARD', 'PANGA', 'ZARED', 'ZYM'].forEach((tKey, idx) => {
+                const chip = document.querySelectorAll('.spawned-coins-strip .mini-coin-chip')[idx];
+                if (chip) {
+                    chip.style.borderColor = (tKey === sym) ? info.accent : 'rgba(56, 189, 248, 0.25)';
+                }
+            });
         }
 
         function handleWalletClick() {
@@ -1229,7 +1438,7 @@
                 await signer.signMessage(authMsg);
 
                 setConnectedAccount(accounts[0]);
-                enterEcosystem();
+                document.getElementById('welcomeOverlay').classList.add('hidden');
             } catch (error) {
                 console.error(error);
                 if (statusEl) statusEl.innerText = 'Conexión cancelada en la billetera.';
@@ -1361,83 +1570,61 @@
             }
         }
 
-        window.addEventListener('DOMContentLoaded', async () => {
-            selectLiquidityToken("ZARD");
-            if (window.ethereum) {
-                try {
-                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-                    if (accounts && accounts.length > 0) {
-                        provider = new ethers.providers.Web3Provider(window.ethereum);
-                        setConnectedAccount(accounts[0]);
-                    }
-                } catch (e) {}
-            }
-        });
-
-        // ANIMACIÓN DE CIRCUITOS Y ONDAS DEL ESCENARIO
-        (function initStageCanvases() {
-            const cCanvas = document.getElementById('circuitCanvas');
-            const wCanvas = document.getElementById('waveCanvas');
-            if (!cCanvas || !wCanvas) return;
-            const cCtx = cCanvas.getContext('2d');
-            const wCtx = wCanvas.getContext('2d');
-            let t = 0;
-
-            const nodes = [
-                { x: 45, y: 35 }, { x: 130, y: 25 }, { x: 215, y: 40 },
-                { x: 35, y: 110 }, { x: 130, y: 78 }, { x: 220, y: 112 },
-                { x: 130, y: 130 }
-            ];
-
-            function draw() {
-                t += 0.04;
-                const activeColor = ECOSYSTEM_TOKENS[selectedEcoToken].accent;
-
-                // Circuitos
-                cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-                cCtx.strokeStyle = activeColor;
-                cCtx.lineWidth = 1.6;
-                cCtx.shadowBlur = 10;
-                cCtx.shadowColor = activeColor;
-
-                for (let i = 0; i < nodes.length - 1; i++) {
-                    cCtx.beginPath();
-                    cCtx.moveTo(nodes[i].x, nodes[i].y);
-                    cCtx.lineTo(nodes[i + 1].x, nodes[i + 1].y);
-                    cCtx.stroke();
-                }
-
-                nodes.forEach((n, idx) => {
-                    const pulse = 5 + Math.sin(t * 2 + idx) * 2;
-                    cCtx.beginPath();
-                    cCtx.arc(n.x, n.y, pulse, 0, Math.PI * 2);
-                    cCtx.fillStyle = idx === 4 ? '#06d6a0' : activeColor;
-                    cCtx.fill();
-                });
-
-                // Ondas
-                wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
-                const waveColors = [activeColor, '#06d6a0', '#f72585'];
-                waveColors.forEach((col, wIdx) => {
-                    wCtx.beginPath();
-                    wCtx.strokeStyle = col;
-                    wCtx.lineWidth = 2.2;
-                    wCtx.shadowBlur = 12;
-                    wCtx.shadowColor = col;
-                    for (let x = 0; x <= wCanvas.width; x += 4) {
-                        const y = 75 + Math.sin(x * 0.04 + t * (1.5 + wIdx * 0.4) + wIdx) * (24 - wIdx * 4);
-                        if (x === 0) wCtx.moveTo(x, y);
-                        else wCtx.lineTo(x, y);
-                    }
-                    wCtx.stroke();
-                });
-
-                requestAnimationFrame(draw);
-            }
-            draw();
+        // CARRUSEL RECTANGULAR SUPERIOR (UNA IMAGEN TRAS OTRA)
+        (function initWideCarousel() {
+            const slides = document.querySelectorAll('#wideCoverCarousel .wide-cover-slide');
+            if (!slides.length) return;
+            let idx = 0;
+            setInterval(() => {
+                slides[idx].classList.remove('active');
+                idx = (idx + 1) % slides.length;
+                slides[idx].classList.add('active');
+            }, 3200);
         })();
 
-        // FONDO ELÉCTRICO GLOBAL
+        // ONDAS POTENTES A LA DERECHA DEL LOGO CENTRAL
+        (function initPowerWaves() {
+            const canvas = document.getElementById('powerWaveCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let phase = 0;
+
+            function renderWaves() {
+                phase += 0.065;
+                const w = canvas.width;
+                const h = canvas.height;
+                const primaryColor = ECOSYSTEM_TOKENS[selectedEcoToken].accent;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const layers = [
+                    { color: primaryColor, amp: 34, freq: 0.022, speed: 1.0, width: 3.4 },
+                    { color: '#00e68a', amp: 26, freq: 0.032, speed: 1.45, width: 2.6 },
+                    { color: '#f72585', amp: 18, freq: 0.044, speed: -1.15, width: 2.2 }
+                ];
+
+                layers.forEach((l, idx) => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.strokeStyle = l.color;
+                    ctx.lineWidth = l.width;
+                    ctx.shadowColor = l.color;
+                    ctx.shadowBlur = 18;
+                    for (let x = 0; x <= w; x += 4) {
+                        const y = h / 2 + Math.sin(x * l.freq + phase * l.speed + idx * 1.2) * l.amp;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(renderWaves);
+            }
+            renderWaves();
+        })();
+
+        // CHISPAS SUTILES EN FONDO OSCURO
         (function initLightningCanvas() {
             const canvas = document.getElementById('lightningCanvas');
             if (!canvas) return;
@@ -1451,14 +1638,14 @@
             window.addEventListener('resize', resize);
             resize();
 
-            for (let i = 0; i < 45; i++) {
+            for (let i = 0; i < 36; i++) {
                 sparks.push({
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
-                    vx: (Math.random() - 0.5) * 1.8,
-                    vy: (Math.random() - 0.5) * 1.8,
-                    r: Math.random() * 2.2 + 0.8,
-                    color: Math.random() > 0.5 ? '#4cc9f0' : '#06d6a0'
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4,
+                    r: Math.random() * 2 + 0.7,
+                    color: Math.random() > 0.5 ? '#38bdf8' : '#00e68a'
                 });
             }
 
@@ -1473,7 +1660,7 @@
                     ctx.beginPath();
                     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                     ctx.fillStyle = s.color;
-                    ctx.shadowBlur = 12;
+                    ctx.shadowBlur = 10;
                     ctx.shadowColor = s.color;
                     ctx.fill();
                 });
@@ -1481,6 +1668,19 @@
             }
             render();
         })();
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            selectLiquidityToken("ZARD");
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    if (accounts && accounts.length > 0) {
+                        provider = new ethers.providers.Web3Provider(window.ethereum);
+                        setConnectedAccount(accounts[0]);
+                    }
+                } catch (e) {}
+            }
+        });
     </script>
 </body>
 </html>
