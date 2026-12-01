@@ -89,29 +89,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        @keyframes phoenixFlicker {
-            0% {
-                border-color: #9d4edd;
-                box-shadow: 0 0 18px rgba(157, 78, 221, 0.75), inset 0 0 14px rgba(157, 78, 221, 0.25);
-                text-shadow: 0 0 14px rgba(157, 78, 221, 0.9);
-            }
-            33% {
-                border-color: #4cc9f0;
-                box-shadow: 0 0 26px rgba(76, 201, 240, 0.85), inset 0 0 16px rgba(76, 201, 240, 0.25);
-                text-shadow: 0 0 16px rgba(76, 201, 240, 0.95);
-            }
-            66% {
-                border-color: #06d6a0;
-                box-shadow: 0 0 26px rgba(6, 214, 160, 0.85), inset 0 0 16px rgba(6, 214, 160, 0.25);
-                text-shadow: 0 0 16px rgba(6, 214, 160, 0.95);
-            }
-            100% {
-                border-color: #9d4edd;
-                box-shadow: 0 0 18px rgba(157, 78, 221, 0.75), inset 0 0 14px rgba(157, 78, 221, 0.25);
-                text-shadow: 0 0 14px rgba(157, 78, 221, 0.9);
-            }
-        }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -369,7 +346,7 @@
 
         .hero-banner, .top-creator-img {
             width: 100%;
-            max-height: 240px;
+            max-height: 230px;
             object-fit: cover;
             border-radius: 16px;
             border: 2px solid var(--border-glow);
@@ -390,7 +367,7 @@
             color: var(--text-muted);
         }
 
-        /* CUADRÍCULA 2x2 */
+        /* CUADRÍCULA 2x2 DE DApps / SECCIONES */
         .hub-cards-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -414,21 +391,21 @@
             cursor: pointer;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             backdrop-filter: blur(10px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 18px rgba(76, 201, 240, 0.16);
         }
 
         .hub-card:hover {
             transform: translateY(-4px);
             border-color: var(--neon-cyan);
-            box-shadow: 0 0 25px rgba(76, 201, 240, 0.5);
+            box-shadow: 0 0 28px rgba(76, 201, 240, 0.55), 0 0 36px rgba(247, 37, 133, 0.22);
         }
 
         .card-img-banner {
             width: 100%;
-            height: 125px;
+            height: 122px;
             border-radius: 10px;
             overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(76, 201, 240, 0.35);
             background: #0b041a;
         }
 
@@ -467,153 +444,72 @@
             font-weight: 700;
             color: var(--neon-cyan);
             align-self: flex-start;
-        }
-
-        /* BANNER TITILANTE MORADO / AZUL / VERDE */
-        .phoenix-tech-marquee {
-            background: linear-gradient(135deg, rgba(22, 8, 46, 0.95), rgba(10, 24, 48, 0.95));
-            border: 2px solid #9d4edd;
-            border-radius: 16px;
-            padding: 16px 18px;
-            text-align: center;
-            animation: phoenixFlicker 3.6s infinite ease-in-out;
-        }
-
-        .phoenix-tech-marquee .marquee-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 900;
-            letter-spacing: 0.8px;
-            background: linear-gradient(90deg, #c77dff, #4cc9f0, #06d6a0, #c77dff);
-            background-size: 250% 250%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shimmerBtn 4s linear infinite;
-            margin-bottom: 6px;
-        }
-
-        .phoenix-tech-marquee .marquee-sub {
-            font-size: 0.8rem;
-            color: #e9d8fd;
-            line-height: 1.45;
-        }
-
-        .portal-preview-section {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-glow);
-            border-radius: 16px;
-            padding: 16px;
-            backdrop-filter: blur(10px);
-        }
-
-        .portal-preview-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .portal-preview-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #fff;
-            font-family: 'Orbitron', sans-serif;
-        }
-
-        .portal-preview-btn {
-            background: linear-gradient(135deg, rgba(76,201,240,0.2), rgba(123,44,191,0.3));
-            border: 1px solid var(--neon-cyan);
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 600;
             text-decoration: none;
         }
 
-        .iframe-container {
-            width: 100%;
-            height: 440px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-glow);
-            background: #05020c;
-        }
-
-        .iframe-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* INNOVACIÓN Y REMASTERIZACIÓN */
-        .innovation-tech-banner {
-            background: linear-gradient(135deg, rgba(20, 9, 38, 0.94), rgba(45, 10, 75, 0.9));
-            border: 2px solid var(--neon-cyan);
-            border-radius: 22px;
-            padding: 20px;
+        /* BARRA DE ENLACES RÁPIDOS (ESTILO CAPTURA 2) */
+        .quick-links-box {
+            background: rgba(14, 6, 30, 0.94);
+            border: 1.5px solid rgba(192, 132, 252, 0.45);
+            border-radius: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            box-shadow: 0 0 35px rgba(76, 201, 240, 0.35);
+            gap: 10px;
+            box-shadow: 0 0 24px rgba(123, 44, 191, 0.25);
         }
 
-        .innovation-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .innovation-badge-icon {
-            width: 58px;
-            height: 58px;
-            min-width: 58px;
-            border-radius: 50%;
-            border: 2px solid var(--neon-green);
-            object-fit: cover;
-            box-shadow: 0 0 15px var(--neon-green);
-        }
-
-        .innovation-title-area h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.05rem;
-            background: linear-gradient(90deg, #fff, var(--neon-cyan), var(--neon-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .innovation-title-area p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .innovation-manifesto {
-            background: rgba(10, 4, 24, 0.85);
-            border: 1px solid rgba(123, 44, 191, 0.6);
-            border-radius: 14px;
-            padding: 14px;
+        .quick-links-title {
+            text-align: center;
             font-size: 0.82rem;
+            font-weight: 700;
             color: #e9d5ff;
-            line-height: 1.6;
         }
 
-        /* BLOQUE SUPER WOW XENOCRYPT EN CREADOR */
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 650px) {
+            .quick-links-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .quick-link-pill {
+            background: rgba(30, 12, 58, 0.9);
+            border: 1px solid rgba(76, 201, 240, 0.4);
+            color: #f8fafc;
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-link-pill:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 14px rgba(6, 214, 160, 0.4);
+        }
+
+        /* CONTENEDOR RECTANGULAR NÍTIDO: BUBBLE MAP + LOGO + GRÁFICA A LO ANCHO */
         .zard-wow-arena {
             position: relative;
             overflow: hidden;
             background:
                 radial-gradient(circle at 50% 0%, rgba(76, 201, 240, 0.24), transparent 60%),
-                radial-gradient(circle at 15% 95%, rgba(251, 146, 60, 0.24), transparent 55%),
+                radial-gradient(circle at 15% 95%, rgba(251, 146, 60, 0.25), transparent 55%),
                 radial-gradient(circle at 85% 90%, rgba(247, 37, 133, 0.22), transparent 55%),
-                rgba(12, 5, 26, 0.96);
+                rgba(10, 4, 24, 0.96);
             border: 2px solid var(--neon-cyan);
             border-radius: 18px;
             padding: 16px;
-            box-shadow: 0 0 36px rgba(76, 201, 240, 0.35), 0 0 65px rgba(251, 146, 60, 0.18);
+            box-shadow: 0 0 36px rgba(76, 201, 240, 0.35), 0 0 65px rgba(251, 146, 60, 0.2);
             animation: pulseBorder 3.4s infinite ease-in-out;
         }
 
@@ -628,7 +524,7 @@
 
         .zard-wow-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 900;
             background: linear-gradient(90deg, #4cc9f0, #06d6a0, #fbbf24, #f72585);
             -webkit-background-clip: text;
@@ -677,13 +573,96 @@
             transform: translateY(-2px);
         }
 
-        #creatorFlameCanvas {
+        .wide-triple-stage {
+            position: relative;
             width: 100%;
-            height: 170px;
-            border-radius: 12px;
-            display: block;
+            min-height: 220px;
+            border-radius: 14px;
+            overflow: hidden;
             background: #04010c;
-            border: 1.5px solid rgba(251, 146, 60, 0.6);
+            border: 1.5px solid rgba(251, 146, 60, 0.65);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr 1.25fr;
+            align-items: stretch;
+        }
+
+        @media (max-width: 760px) {
+            .wide-triple-stage {
+                grid-template-columns: 1fr;
+                min-height: 430px;
+            }
+        }
+
+        #creatorFlameCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .stage-col {
+            position: relative;
+            z-index: 2;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(76, 201, 240, 0.18);
+        }
+
+        .stage-col:last-child {
+            border-right: none;
+        }
+
+        @media (max-width: 760px) {
+            .stage-col {
+                border-right: none;
+                border-bottom: 1px solid rgba(76, 201, 240, 0.22);
+            }
+            .stage-col:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .stage-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: #fef08a;
+            text-shadow: 0 0 10px rgba(0,0,0,0.95);
+        }
+
+        .center-logo-medallion {
+            margin: auto;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(from 0deg, #4cc9f0, #f97316, #06d6a0, #f72585, #4cc9f0);
+            box-shadow: 0 0 28px rgba(76, 201, 240, 0.75), 0 0 42px rgba(251, 146, 60, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-logo-medallion img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #07020f;
+        }
+
+        .center-token-badge {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(76, 201, 240, 0.9);
         }
 
         .zap-btn {
@@ -1058,59 +1037,63 @@
         </header>
 
         <main class="content-container">
-            <!-- VISTA INICIO -->
+            <!-- VISTA INICIO (2 ARRIBA Y 2 ABAJO + ENLACES RÁPIDOS) -->
             <section id="tab-home" class="view-section active">
                 <div class="welcome-hero">
                     <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png" alt="Banner ZARD Finance" class="hero-banner">
-                    <h1>CREADOR DE TOKENS & ECOSISTEMA ZARD</h1>
-                    <p>Elige liquidez inicial con <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZARED</strong> o <strong>ZYM</strong> en BNB Smart Chain.</p>
+                    <h1>Bienvenido al Núcleo de ZARD Finance</h1>
+                    <p>Selecciona una opción del ecosistema para comenzar en BNB Smart Chain.</p>
                 </div>
 
                 <div class="hub-cards-grid">
+                    <!-- 1. Arriba izquierda -->
                     <div class="hub-card" onclick="switchTab('creator')">
                         <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Crear Token ZARD" class="card-custom-img">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Crear Token & Liquidez" class="card-custom-img">
                         </div>
-                        <h3>Crear Token con Liquidez Multi-Activa</h3>
-                        <p>Elige si aportar liquidez inicial con ZARD, PANGA, ZARED o ZYM y configura los datos del token.</p>
-                        <span class="card-link-text">Abrir Creador →</span>
+                        <h3>Crear Token & Liquidez</h3>
+                        <p>Crea tu token eligiendo liquidez inicial con ZARD, PANGA, ZARED o ZYM.</p>
+                        <span class="card-link-text">Iniciar Creación →</span>
                     </div>
 
+                    <!-- 2. Arriba derecha -->
                     <div class="hub-card" onclick="switchTab('creator')">
                         <div class="card-img-banner">
-                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="Balances Ecosistema" class="card-custom-img">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="Balances PANGA ZARED ZYM" class="card-custom-img">
                         </div>
-                        <h3>Balances ZARD · PANGA · ZARED · ZYM</h3>
-                        <p>Revisa tus saldos actualizados en BNB Smart Chain y selecciona tu activo de liquidez.</p>
+                        <h3>Balances & Activos BSC</h3>
+                        <p>Consulta saldos en vivo de ZARD, PANGA, ZARED y ZYM en BNB Smart Chain.</p>
                         <span class="card-link-text">Ver Balances →</span>
                     </div>
-                </div>
 
-                <div class="phoenix-tech-marquee">
-                    <div class="marquee-title">⚡ XENOCRYPT · BNB SMART CHAIN · MULTI-TOKEN LIQUIDITY ENGINE ⚡</div>
-                    <div class="marquee-sub">Contratos activos en BSC para ZARD, PANGA, ZARED y ZYM listos para liquidez con llamas, chispas y rayos en vivo.</div>
-                </div>
-
-                <div class="portal-preview-section">
-                    <div class="portal-preview-header">
-                        <span class="portal-preview-title">🌐 Portal Oficial ZAARD INNOVATION</span>
-                        <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" rel="noopener noreferrer" class="portal-preview-btn">Abrir Sitio Oficial ↗</a>
-                    </div>
-                    <div class="iframe-container">
-                        <iframe src="https://figueredo56.github.io/DAIoficial/" title="Portal Oficial ZAARD"></iframe>
-                    </div>
-                </div>
-
-                <div class="innovation-tech-banner">
-                    <div class="innovation-header">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="Icono Innovación" class="innovation-badge-icon">
-                        <div class="innovation-title-area">
-                            <h3>ZAARD INNOVATION · XENOCRYPT</h3>
-                            <p>Arquitectura Web3 con liquidez seleccionable en los 4 tokens del ecosistema.</p>
+                    <!-- 3. Abajo izquierda -->
+                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank', 'noopener,noreferrer')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" alt="ZARD Ecosistema" class="card-custom-img">
                         </div>
+                        <h3>ZARD Ecosistema</h3>
+                        <p>Explora las plataformas y el portal oficial de ZAARD INNOVATION.</p>
+                        <span class="card-link-text">Explorar Web →</span>
                     </div>
-                    <div class="innovation-manifesto">
-                        Cada token creado en <strong>ZARD Finance</strong> permite elegir entre <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZARED</strong> o <strong>ZYM</strong> para aportar liquidez inicial en BNB Smart Chain.
+
+                    <!-- 4. Abajo derecha -->
+                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank', 'noopener,noreferrer')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="ZAARD Tracker" class="card-custom-img">
+                        </div>
+                        <h3>ZAARD & PANGA Tracker</h3>
+                        <p>Rastreador de métricas y análisis de tokens del ecosistema en tiempo real.</p>
+                        <span class="card-link-text">Abrir Tracker →</span>
+                    </div>
+                </div>
+
+                <div class="quick-links-box">
+                    <div class="quick-links-title">🔗 Enlaces Rápidos del Ecosistema</div>
+                    <div class="quick-links-grid">
+                        <button type="button" class="quick-link-pill" onclick="switchTab('home')">⚡ Núcleo ZARD</button>
+                        <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" rel="noopener noreferrer" class="quick-link-pill">🌐 Web Oficial</a>
+                        <a href="https://figueredo56.github.io/zaard-wallet/wallet.html" target="_blank" rel="noopener noreferrer" class="quick-link-pill">👛 ZARD Wallet</a>
+                        <a href="https://figueredo56.github.io/zaard-tracker/" target="_blank" rel="noopener noreferrer" class="quick-link-pill">📊 Tracker Pro</a>
                     </div>
                 </div>
             </section>
@@ -1120,18 +1103,41 @@
                 <div class="creator-header-banner">
                     <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png" alt="Header Creador" class="top-creator-img">
                     <h2>⚡ CREADOR DE TOKENS & LIQUIDEZ ZARD / PANGA / ZARED / ZYM</h2>
-                    <p>Selecciona cualquiera de los 4 tokens para dar liquidez y activar su pulso de llamas, chispas y rayos.</p>
+                    <p>Selecciona un token para ver su bubble map, logo central, gráfica, llamas, chispas y rayos a lo ancho.</p>
                 </div>
 
-                <!-- BLOQUE SUPER WOW CON LLAMAS, CHISPAS Y RAYOS -->
+                <!-- BLOQUE RECTANGULAR NÍTIDO A LO ANCHO: BUBBLE MAP + LOGO + GRÁFICA + LLAMAS/CHISPAS/RAYOS -->
                 <div class="zard-wow-arena">
                     <div class="zard-wow-top">
-                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD CORE · PLASMA & LIGHTNING ENGINE</div>
+                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · BUBBLE MAP + LOGO + PULSE CHART</div>
                         <button type="button" class="zap-btn" onclick="triggerCreatorZap()">⚡ DESCARGA ELÉCTRICA</button>
                     </div>
 
                     <div class="zard-wow-chips" id="wowTokenChips"></div>
-                    <canvas id="creatorFlameCanvas"></canvas>
+
+                    <div class="wide-triple-stage">
+                        <canvas id="creatorFlameCanvas"></canvas>
+
+                        <!-- Columna 1: Bubble Map -->
+                        <div class="stage-col">
+                            <span class="stage-label">🫧 BUBBLE MAP · CAP & NODES</span>
+                            <div id="bubbleMapInfo" style="font-size:0.72rem; color:#bae6fd; font-weight:700; text-shadow:0 0 8px #000;">Red BSC · Nodos activos</div>
+                        </div>
+
+                        <!-- Columna 2: Logo del Token Activo -->
+                        <div class="stage-col" style="align-items:center; justify-content:center; gap:8px;">
+                            <div class="center-logo-medallion">
+                                <img id="centerShowcaseLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Activo">
+                            </div>
+                            <div class="center-token-badge" id="centerShowcaseSymbol">ZARD</div>
+                        </div>
+
+                        <!-- Columna 3: Gráfica Nítida -->
+                        <div class="stage-col">
+                            <span class="stage-label">📈 GRÁFICA · FLUJO & CAPITALIZACIÓN</span>
+                            <div id="chartPulseInfo" style="font-size:0.72rem; color:#bbf7d0; font-weight:700; text-align:right; text-shadow:0 0 8px #000;">Pulso en vivo</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="creator-card">
@@ -1354,7 +1360,7 @@
             if (!ECOSYSTEM_TOKENS[symbol]) return;
             selectedEcoToken = symbol;
             activeShowcaseKey = symbol;
-            creatorZapPower = 1.15;
+            creatorZapPower = 1.25;
 
             Object.keys(ECOSYSTEM_TOKENS).forEach(key => {
                 const card = document.getElementById(`opt-${key}`);
@@ -1373,6 +1379,10 @@
             const shieldName = document.getElementById('shieldTokenName');
             const deployBtn = document.getElementById('deployTokenBtn');
             const arenaTitle = document.getElementById('wowArenaTitle');
+            const centerLogo = document.getElementById('centerShowcaseLogo');
+            const centerSym = document.getElementById('centerShowcaseSymbol');
+            const bubbleInfo = document.getElementById('bubbleMapInfo');
+            const chartInfo = document.getElementById('chartPulseInfo');
 
             if (lpLabel) lpLabel.textContent = tok.name;
             if (amtLabel) {
@@ -1380,7 +1390,14 @@
             }
             if (shieldName) shieldName.textContent = tok.name;
             if (deployBtn) deployBtn.textContent = `⚡ Crear Token con ${tok.name}`;
-            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} CORE · PLASMA & LIGHTNING ENGINE`;
+            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · BUBBLE MAP + LOGO + PULSE CHART`;
+            if (centerLogo) centerLogo.src = tok.img;
+            if (centerSym) {
+                centerSym.textContent = tok.name;
+                centerSym.style.color = tok.color;
+            }
+            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · ${tok.address.slice(0, 8)}...${tok.address.slice(-6)}`;
+            if (chartInfo) chartInfo.textContent = `${tok.name} LP · Pulso Eléctrico Activo`;
 
             renderWowChips();
         }
@@ -1603,7 +1620,7 @@
         }
 
         function triggerCreatorZap() {
-            creatorZapPower = 1.5;
+            creatorZapPower = 1.65;
         }
 
         async function deployEcosystemToken() {
@@ -1665,7 +1682,7 @@
 
                 if (statusEl) statusEl.innerText = `Confirma la firma de ${name} (${symbol}) en tu billetera...`;
                 await signer.signMessage(payload);
-                creatorZapPower = 1.6;
+                creatorZapPower = 1.7;
 
                 if (statusEl) {
                     statusEl.innerHTML = `✅ <strong>${name} (${symbol})</strong> firmado correctamente con liquidez en <strong>${lpToken.name}</strong>.`;
@@ -1689,42 +1706,50 @@
             }
         });
 
-        // CANVAS DE LLAMAS, CHISPAS Y RAYOS DENTRO DEL BLOQUE CREADOR
+        // ESCENARIO PANORÁMICO DE ALTA NITIDEZ: BUBBLE MAP + LOGO + GRÁFICA + LLAMAS/CHISPAS/RAYOS
         (function initCreatorFlameCanvas() {
+            const stage = document.querySelector('.wide-triple-stage');
             const canvas = document.getElementById('creatorFlameCanvas');
-            if (!canvas) return;
+            if (!stage || !canvas) return;
             const ctx = canvas.getContext('2d');
             let w = 0, h = 0, t = 0;
 
-            const sparks = Array.from({ length: 34 }, () => ({
+            const sparks = Array.from({ length: 40 }, () => ({
                 x: Math.random(),
                 y: Math.random(),
                 vy: 0.004 + Math.random() * 0.008,
-                vx: (Math.random() - 0.5) * 0.005,
-                r: 1.5 + Math.random() * 2.2
+                vx: (Math.random() - 0.5) * 0.004,
+                r: 1.5 + Math.random() * 2.1
             }));
 
             function resize() {
-                const rect = canvas.getBoundingClientRect();
-                w = canvas.width = Math.max(rect.width, 260);
-                h = canvas.height = Math.max(rect.height, 150);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = stage.getBoundingClientRect();
+                w = Math.max(rect.width, 300);
+                h = Math.max(rect.height, 210);
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
             window.addEventListener('resize', resize);
             resize();
 
-            function drawBolt(x1, y1, x2, y2, color) {
+            function drawCrispBolt(x1, y1, x2, y2, color) {
                 ctx.save();
                 ctx.strokeStyle = color;
                 ctx.shadowColor = color;
-                ctx.shadowBlur = 14 + creatorZapPower * 16;
-                ctx.lineWidth = 1.6 + creatorZapPower * 1.2;
+                ctx.shadowBlur = 12 + creatorZapPower * 14;
+                ctx.lineWidth = 1.8 + creatorZapPower * 1.1;
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 const steps = 6;
                 for (let i = 1; i < steps; i++) {
-                    const r = i / steps;
-                    const j = (1 - Math.abs(0.5 - r) * 1.5) * (9 + creatorZapPower * 12);
-                    ctx.lineTo(x1 + (x2 - x1) * r + (Math.random() - 0.5) * j, y1 + (y2 - y1) * r + (Math.random() - 0.5) * j);
+                    const frac = i / steps;
+                    const jitter = (1 - Math.abs(0.5 - frac) * 1.5) * (7 + creatorZapPower * 10);
+                    ctx.lineTo(
+                        x1 + (x2 - x1) * frac + (Math.random() - 0.5) * jitter,
+                        y1 + (y2 - y1) * frac + (Math.random() - 0.5) * jitter
+                    );
                 }
                 ctx.lineTo(x2, y2);
                 ctx.stroke();
@@ -1739,69 +1764,147 @@
                     ctx.clearRect(0, 0, w, h);
 
                     const activeTok = ECOSYSTEM_TOKENS[activeShowcaseKey] || ECOSYSTEM_TOKENS.ZARD;
+                    const stacked = w < 760;
 
-                    for (let i = 0; i < 14; i++) {
-                        const fx = (i / 13) * w;
-                        const fh = 22 + Math.sin(t * 5 + i) * 10 + creatorZapPower * 18;
+                    // 1. Llamas nítidas en la base a lo ancho
+                    const flameCount = 22;
+                    for (let i = 0; i < flameCount; i++) {
+                        const fx = (i / (flameCount - 1)) * w;
+                        const fh = 20 + Math.sin(t * 5.2 + i * 1.1) * 9 + creatorZapPower * 16;
                         const grad = ctx.createLinearGradient(fx, h, fx, h - fh);
                         grad.addColorStop(0, '#f97316');
-                        grad.addColorStop(0.6, '#facc15');
+                        grad.addColorStop(0.55, '#facc15');
                         grad.addColorStop(1, 'rgba(249,115,22,0)');
                         ctx.save();
                         ctx.fillStyle = grad;
-                        ctx.globalAlpha = 0.55;
+                        ctx.globalAlpha = 0.58;
                         ctx.beginPath();
-                        ctx.moveTo(fx - 14, h);
-                        ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 8, h - fh * 0.7, fx, h - fh);
-                        ctx.quadraticCurveTo(fx - Math.sin(t * 7 + i) * 8, h - fh * 0.7, fx + 14, h);
+                        ctx.moveTo(fx - 13, h);
+                        ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 7, h - fh * 0.72, fx, h - fh);
+                        ctx.quadraticCurveTo(fx - Math.sin(t * 7 + i) * 7, h - fh * 0.72, fx + 13, h);
                         ctx.fill();
                         ctx.restore();
                     }
 
+                    // 2. Chispas brillantes
                     sparks.forEach(sp => {
-                        sp.y -= sp.vy * (1 + creatorZapPower * 1.5);
-                        sp.x += sp.vx + Math.sin(t * 4 + sp.x * 10) * 0.002;
+                        sp.y -= sp.vy * (1 + creatorZapPower * 1.4);
+                        sp.x += sp.vx + Math.sin(t * 4 + sp.x * 12) * 0.0018;
                         if (sp.y < -0.05) { sp.y = 1.05; sp.x = Math.random(); }
                         if (sp.x < 0) sp.x = 1;
                         if (sp.x > 1) sp.x = 0;
                         ctx.save();
-                        ctx.fillStyle = '#fde047';
+                        ctx.fillStyle = '#fef08a';
                         ctx.shadowColor = activeTok.color;
-                        ctx.shadowBlur = 10;
+                        ctx.shadowBlur = 9;
                         ctx.beginPath();
                         ctx.arc(sp.x * w, sp.y * h, sp.r, 0, Math.PI * 2);
                         ctx.fill();
                         ctx.restore();
                     });
 
-                    const cx = w * 0.5;
-                    const cy = h * 0.45;
-                    const keys = Object.keys(ECOSYSTEM_TOKENS);
-                    keys.forEach((k, idx) => {
-                        const ang = t * 0.7 + (idx * Math.PI * 0.5);
-                        const nx = cx + Math.cos(ang) * (w * 0.28);
-                        const ny = cy + Math.sin(ang) * (h * 0.25);
-                        if (Math.random() < 0.14 + creatorZapPower * 0.3) {
-                            drawBolt(cx, cy, nx, ny, k === activeShowcaseKey ? '#fde047' : ECOSYSTEM_TOKENS[k].color);
-                        }
+                    // Coordenadas de zonas (izquierda: bubble map, centro: logo, derecha: gráfica)
+                    const bCx = stacked ? w * 0.5 : w * 0.19;
+                    const bCy = stacked ? h * 0.2 : h * 0.54;
+                    const mCx = stacked ? w * 0.5 : w * 0.5;
+                    const mCy = stacked ? h * 0.52 : h * 0.54;
+                    const gLeft = stacked ? w * 0.12 : w * 0.63;
+                    const gRight = stacked ? w * 0.88 : w * 0.96;
+                    const gTop = stacked ? h * 0.74 : h * 0.28;
+                    const gBot = stacked ? h * 0.93 : h * 0.82;
+
+                    // 3. Bubble Map nítido con nodos y rayos
+                    const bubbleNodes = [
+                        { dx: -34, dy: -22, r: 13, c: '#4cc9f0' },
+                        { dx: 36, dy: -18, r: 10, c: '#f3ba2f' },
+                        { dx: -26, dy: 24, r: 9, c: '#f72585' },
+                        { dx: 30, dy: 22, r: 12, c: '#06d6a0' }
+                    ];
+
+                    bubbleNodes.forEach((bn, idx) => {
+                        const nx = bCx + bn.dx + Math.cos(t * 1.4 + idx) * 4;
+                        const ny = bCy + bn.dy + Math.sin(t * 1.4 + idx) * 4;
+
                         ctx.save();
-                        ctx.fillStyle = ECOSYSTEM_TOKENS[k].color;
-                        ctx.shadowColor = ECOSYSTEM_TOKENS[k].color;
-                        ctx.shadowBlur = 12;
+                        ctx.strokeStyle = 'rgba(76, 201, 240, 0.35)';
+                        ctx.lineWidth = 1.3;
                         ctx.beginPath();
-                        ctx.arc(nx, ny, k === activeShowcaseKey ? 7 : 4.5, 0, Math.PI * 2);
+                        ctx.moveTo(bCx, bCy);
+                        ctx.lineTo(nx, ny);
+                        ctx.stroke();
+
+                        ctx.fillStyle = 'rgba(10, 6, 26, 0.92)';
+                        ctx.strokeStyle = bn.c;
+                        ctx.lineWidth = 2;
+                        ctx.shadowColor = bn.c;
+                        ctx.shadowBlur = 10;
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, bn.r, 0, Math.PI * 2);
                         ctx.fill();
+                        ctx.stroke();
                         ctx.restore();
+
+                        if (Math.random() < 0.12 + creatorZapPower * 0.28) {
+                            drawCrispBolt(nx, ny, mCx, mCy, idx % 2 === 0 ? '#fef08a' : activeTok.color);
+                        }
                     });
 
+                    // Burbuja central del Bubble Map
                     ctx.save();
-                    ctx.fillStyle = '#ffffff';
+                    ctx.fillStyle = 'rgba(15, 8, 36, 0.95)';
+                    ctx.strokeStyle = activeTok.color;
+                    ctx.lineWidth = 2.4;
                     ctx.shadowColor = activeTok.color;
-                    ctx.shadowBlur = 18;
+                    ctx.shadowBlur = 14;
                     ctx.beginPath();
-                    ctx.arc(cx, cy, 8 + Math.sin(t * 5) * 2, 0, Math.PI * 2);
+                    ctx.arc(bCx, bCy, 16, 0, Math.PI * 2);
                     ctx.fill();
+                    ctx.stroke();
                     ctx.restore();
+
+                    // 4. Gráfica nítida a la derecha con línea eléctrica y barras de pulso
+                    const gw = Math.max(gRight - gLeft, 80);
+                    const gh = Math.max(gBot - gTop, 40);
+                    const pts = 11;
+
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+                    ctx.lineWidth = 1;
+                    for (let r = 0; r <= 2; r++) {
+                        const gy = gTop + (gh / 2) * r;
+                        ctx.beginPath();
+                        ctx.moveTo(gLeft, gy);
+                        ctx.lineTo(gRight, gy);
+                        ctx.stroke();
+                    }
+
+                    // Barras de pulso
+                    for (let i = 0; i < pts; i++) {
+                        const bx = gLeft + (gw / (pts - 1)) * i;
+                        const barH = (0.25 + 0.65 * Math.abs(Math.sin(t * 2.2 + i * 0.85))) * (gh * 0.45);
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(6, 214, 160, 0.35)' : 'rgba(76, 201, 240, 0.35)';
+                        ctx.fillRect(bx - 3, gBot - barH, 6, barH);
+                    }
+
+                    // Línea de tendencia nítida
+                    ctx.strokeStyle = activeTok.color;
+                    ctx.shadowColor = activeTok.color;
+                    ctx.shadowBlur = 12;
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    for (let i = 0; i < pts; i++) {
+                        const px = gLeft + (gw / (pts - 1)) * i;
+                        const wave = 0.5 + 0.36 * Math.sin(t * 2.4 + i * 0.9) + 0.12 * Math.cos(t * 4.1 - i);
+                        const py = gBot - Math.min(Math.max(wave, 0.12), 0.92) * gh;
+                        if (i === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+
+                    if (Math.random() < 0.11 + creatorZapPower * 0.25) {
+                        drawCrispBolt(mCx, mCy, gLeft, gTop + gh * 0.5, '#fef08a');
+                    }
                 }
                 requestAnimationFrame(frame);
             }
