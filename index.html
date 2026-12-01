@@ -16,7 +16,6 @@
         :root {
             --bg-color: #030108;
             --card-bg: rgba(11, 5, 24, 0.95);
-            --purple-zone: rgba(88, 24, 168, 0.28);
             --primary-purple: #7b2cbf;
             --neon-pink: #f72585;
             --neon-cyan: #38bdf8;
@@ -59,7 +58,7 @@
             height: 100vh;
             z-index: 1;
             pointer-events: none;
-            opacity: 0.85;
+            opacity: 0.88;
         }
 
         @keyframes pulseBorder {
@@ -86,14 +85,19 @@
         }
 
         @keyframes flamePulse {
-            0% { transform: scale(0.98) rotate(-1deg); box-shadow: 0 0 26px #ff6b00, 0 0 52px rgba(247, 37, 133, 0.65), 0 0 75px rgba(56, 189, 248, 0.45); }
+            0% { transform: scale(0.98) rotate(-1deg); box-shadow: 0 0 26px #ff5500, 0 0 52px rgba(247, 37, 133, 0.65), 0 0 75px rgba(56, 189, 248, 0.45); }
             50% { transform: scale(1.05) rotate(1deg); box-shadow: 0 0 42px #ffae00, 0 0 78px rgba(0, 255, 157, 0.7), 0 0 100px rgba(168, 85, 247, 0.65); }
-            100% { transform: scale(0.98) rotate(-1deg); box-shadow: 0 0 26px #ff6b00, 0 0 52px rgba(247, 37, 133, 0.65), 0 0 75px rgba(56, 189, 248, 0.45); }
+            100% { transform: scale(0.98) rotate(-1deg); box-shadow: 0 0 26px #ff5500, 0 0 52px rgba(247, 37, 133, 0.65), 0 0 75px rgba(56, 189, 248, 0.45); }
         }
 
-        @keyframes sparkTwinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.7); }
-            50% { opacity: 1; transform: scale(1.35); }
+        @keyframes cloudDriftA {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(12px, -9px) scale(1.08); }
+        }
+
+        @keyframes cloudDriftB {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-11px, 8px) scale(0.93); }
         }
 
         /* BIENVENIDA */
@@ -278,7 +282,7 @@
             display: flex;
         }
 
-        /* PORTADA SUPERIOR MÁS ACERCADA Y COMPLETA DENTRO DEL MISMO CONTENEDOR */
+        /* PORTADA SUPERIOR PANORÁMICA CON LAS 3 IMÁGENES ELEGIDAS */
         .wide-cover-carousel {
             position: relative;
             width: 100%;
@@ -327,15 +331,21 @@
             color: var(--text-muted);
         }
 
-        /* TARJETAS DEL MENÚ CON IMÁGENES AMPLIAS Y COMPLETAS */
-        .hub-cards-grid {
+        /* TARJETAS DEL MENÚ CON DIVISOR EN CRUZ ENTRE 2 ARRIBA Y 2 ABAJO */
+        .hub-rows-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hub-pair-row {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
         }
 
         @media (max-width: 650px) {
-            .hub-cards-grid {
+            .hub-pair-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -360,7 +370,7 @@
 
         .card-img-banner {
             width: 100%;
-            height: 158px;
+            height: 162px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(168, 85, 247, 0.45);
@@ -372,12 +382,12 @@
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
-            transform: scale(1.04);
+            transform: scale(1.05);
             transition: transform 0.35s ease;
         }
 
         .hub-card:hover .card-custom-img {
-            transform: scale(1.09);
+            transform: scale(1.1);
         }
 
         .hub-card h3 {
@@ -405,59 +415,22 @@
             align-self: flex-start;
         }
 
-        /* ARENA INTERACTIVA INFERIOR DEL MENÚ (LLENA EL ESPACIO VACÍO CON LOGOS QUE APARECEN/DESAPARECEN Y RAYOS) */
-        .token-arena-showcase {
-            position: relative;
-            background: linear-gradient(150deg, rgba(35, 10, 74, 0.92), rgba(7, 16, 36, 0.96), rgba(22, 6, 48, 0.95));
-            border: 2px solid rgba(168, 85, 247, 0.65);
-            border-radius: 20px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            overflow: hidden;
-            box-shadow: 0 0 36px rgba(123, 44, 191, 0.35), 0 0 22px rgba(0, 255, 157, 0.2);
-        }
-
-        .arena-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .arena-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: var(--neon-green);
-            text-shadow: 0 0 12px rgba(0, 255, 157, 0.55);
-        }
-
-        .arena-badge {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(123, 44, 191, 0.35);
-            border: 1px solid var(--neon-cyan);
-            color: #fff;
-        }
-
-        .arena-stage {
+        /* DIVISOR EN CRUZ CON ONDAS ARRIBA/ABAJO + LOGOS ROTANDO UNO A UNO EN EL CENTRO */
+        .cross-wave-divider {
             position: relative;
             width: 100%;
-            height: 235px;
-            border-radius: 15px;
+            height: 136px;
+            border-radius: 18px;
             overflow: hidden;
-            border: 1.5px solid rgba(56, 189, 248, 0.45);
-            background: radial-gradient(circle at center, rgba(107, 33, 168, 0.35), rgba(3, 7, 18, 0.98));
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            background: radial-gradient(circle at center, rgba(88, 28, 135, 0.42), rgba(4, 10, 24, 0.97));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 26px rgba(56, 189, 248, 0.25), 0 0 22px rgba(0, 255, 157, 0.18);
         }
 
-        #arenaFxCanvas {
+        #crossWaveCanvas {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -466,53 +439,53 @@
             pointer-events: none;
         }
 
-        .floating-token-orb {
-            position: absolute;
+        .cross-center-token-slot {
+            position: relative;
             z-index: 2;
-            width: 68px;
-            height: 68px;
+            width: 74px;
+            height: 74px;
             border-radius: 50%;
-            padding: 3px;
-            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green), var(--neon-pink));
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
+            padding: 4px;
+            background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-green), var(--neon-pink), var(--neon-gold), var(--neon-cyan));
+            box-shadow: 0 0 24px rgba(0, 255, 157, 0.7), 0 0 38px rgba(56, 189, 248, 0.55);
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.65s ease, transform 0.65s ease;
-            cursor: pointer;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
 
-        .floating-token-orb img {
+        .cross-center-token-slot.swap-out {
+            opacity: 0;
+            transform: scale(0.55) rotate(-25deg);
+        }
+
+        .cross-center-token-slot img {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            background: #04010a;
+            background: #04010c;
         }
 
-        .floating-token-orb .orb-tag {
+        .cross-token-pill {
             position: absolute;
-            bottom: -16px;
+            bottom: -18px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 800;
-            padding: 1px 6px;
+            padding: 2px 8px;
             border-radius: 999px;
-            background: #060312;
+            background: #05020e;
             border: 1px solid var(--neon-green);
-            color: #fff;
+            color: var(--neon-green);
             white-space: nowrap;
         }
 
-        .floating-token-orb.vanished {
-            opacity: 0.08;
-            transform: scale(0.55) !important;
-        }
-
-        /* CONTENEDOR DE SELECCIÓN DE TOKEN CON FONDO MORADITO */
+        /* CONTENEDOR DE SELECCIÓN DE TOKEN CON FONDO MORADITO + NUBES ELÉCTRICAS DE PROFUNDIDAD */
         .creation-flow-container {
-            background: linear-gradient(155deg, rgba(64, 15, 128, 0.48) 0%, rgba(28, 7, 58, 0.96) 45%, rgba(12, 5, 30, 0.98) 100%);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(64, 15, 128, 0.52) 0%, rgba(28, 7, 58, 0.96) 45%, rgba(12, 5, 30, 0.98) 100%);
             border: 2px solid rgba(192, 132, 252, 0.65);
             border-radius: 20px;
             padding: 16px;
@@ -520,6 +493,27 @@
             flex-direction: column;
             gap: 14px;
             box-shadow: 0 0 35px rgba(126, 34, 206, 0.35), 0 0 22px rgba(56, 189, 248, 0.2);
+        }
+
+        .electric-cloud-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cloud-img-node {
+            position: absolute;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: blur(0.4px) drop-shadow(0 0 12px rgba(192, 132, 252, 0.55));
+            pointer-events: none;
+        }
+
+        .creation-flow-container > *:not(.electric-cloud-layer) {
+            position: relative;
+            z-index: 2;
         }
 
         .flow-top-bar {
@@ -551,10 +545,10 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            background: rgba(59, 7, 100, 0.32);
+            background: rgba(59, 7, 100, 0.36);
             padding: 10px;
             border-radius: 15px;
-            border: 1px solid rgba(192, 132, 252, 0.32);
+            border: 1px solid rgba(192, 132, 252, 0.35);
         }
 
         @media (max-width: 600px) {
@@ -603,13 +597,12 @@
             box-shadow: 0 0 18px rgba(0, 255, 157, 0.42);
         }
 
-        /* ESCENARIO CENTRAL: LOGO CON LLAMAS/CHISPAS + MONEDAS + ONDAS DE AZUL A VERDE */
         .single-stage-grid {
             display: grid;
             grid-template-columns: 0.88fr 1.62fr;
             gap: 14px;
             align-items: center;
-            background: linear-gradient(135deg, rgba(46, 10, 102, 0.55), rgba(6, 18, 38, 0.96));
+            background: linear-gradient(135deg, rgba(46, 10, 102, 0.52), rgba(6, 18, 38, 0.94));
             border: 1.5px solid rgba(192, 132, 252, 0.45);
             border-radius: 16px;
             padding: 16px;
@@ -682,14 +675,13 @@
         }
 
         .mini-coin-chip {
-            background: rgba(15, 7, 36, 0.95);
+            background: rgba(15, 7, 36, 0.94);
             border: 1.5px solid rgba(168, 85, 247, 0.45);
             border-radius: 12px;
             padding: 7px 8px;
             display: flex;
             align-items: center;
             gap: 7px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .mini-coin-chip img {
@@ -722,14 +714,171 @@
             border-radius: 13px;
             overflow: hidden;
             border: 1.5px solid rgba(0, 255, 157, 0.55);
-            background: linear-gradient(90deg, rgba(14, 116, 214, 0.48) 0%, rgba(8, 145, 178, 0.42) 48%, rgba(5, 150, 105, 0.48) 100%);
-            box-shadow: inset 0 0 25px rgba(0, 255, 157, 0.2), 0 0 20px rgba(56, 189, 248, 0.28);
+            background: linear-gradient(90deg, rgba(14, 116, 214, 0.5) 0%, rgba(8, 145, 178, 0.44) 48%, rgba(5, 150, 105, 0.5) 100%);
+            box-shadow: inset 0 0 25px rgba(0, 255, 157, 0.22), 0 0 20px rgba(56, 189, 248, 0.3);
         }
 
         .wave-canvas-box canvas {
             width: 100%;
             height: 100%;
             display: block;
+        }
+
+        /* ARENA CON NUBES ELÉCTRICAS DE PROFUNDIDAD */
+        .token-arena-showcase {
+            position: relative;
+            background: linear-gradient(150deg, rgba(35, 10, 74, 0.92), rgba(7, 16, 36, 0.96), rgba(22, 6, 48, 0.95));
+            border: 2px solid rgba(168, 85, 247, 0.65);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 36px rgba(123, 44, 191, 0.35), 0 0 22px rgba(0, 255, 157, 0.2);
+        }
+
+        .arena-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .arena-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+
+        .arena-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(123, 44, 191, 0.35);
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+        }
+
+        .arena-stage {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            background: radial-gradient(circle at center, rgba(107, 33, 168, 0.35), rgba(3, 7, 18, 0.98));
+        }
+
+        #arenaFxCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .floating-token-orb {
+            position: absolute;
+            z-index: 3;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-green), var(--neon-pink));
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.65s ease, transform 0.65s ease;
+            cursor: pointer;
+        }
+
+        .floating-token-orb img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #04010a;
+        }
+
+        .floating-token-orb .orb-tag {
+            position: absolute;
+            bottom: -16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: #060312;
+            border: 1px solid var(--neon-green);
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .floating-token-orb.vanished {
+            opacity: 0.08;
+            transform: scale(0.55) !important;
+        }
+
+        /* CONTENEDOR WEB OFICIAL DE ZAARD ABAJO */
+        .portal-preview-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: linear-gradient(155deg, rgba(24, 9, 52, 0.95), rgba(6, 14, 30, 0.97));
+            border: 1.5px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 0 26px rgba(123, 44, 191, 0.25);
+        }
+
+        .portal-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .portal-preview-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .portal-preview-btn {
+            background: linear-gradient(135deg, rgba(123, 44, 191, 0.35), rgba(0, 255, 157, 0.2));
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 410px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: #04010c;
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         /* FORMULARIO */
@@ -1089,11 +1238,11 @@
             </div>
         </header>
 
-        <!-- PORTADA SUPERIOR PANORÁMICA ACERCADA Y COMPLETA -->
+        <!-- PORTADA SUPERIOR CON LAS 3 IMÁGENES SOLICITADAS -->
         <div class="wide-cover-carousel" id="wideCoverCarousel">
-            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png" alt="Portada 1" class="wide-cover-slide active">
-            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada 2" class="wide-cover-slide">
-            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790287451706-4593a246bbbf27b508770c328ab883c0.png" alt="Portada 3" class="wide-cover-slide">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="Portada 1" class="wide-cover-slide active">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778066658-eefac09b0634ed8847f60f6dc2a826d7.png" alt="Portada 2" class="wide-cover-slide">
+            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778012283-75f376ee8b42fbf00a8a9e5c9d9799a8.png" alt="Portada 3" class="wide-cover-slide">
         </div>
 
         <!-- MENÚ PRINCIPAL -->
@@ -1103,60 +1252,83 @@
                 <p>Elige a qué parte quieres ir o abre el Creador de Tokens con liquidez multitoken.</p>
             </div>
 
-            <div class="hub-cards-grid">
-                <div class="hub-card" onclick="switchTab('creator')">
-                    <div class="card-img-banner">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1792865596414-22890f0deb10ff50d0525508a0eea986.png" alt="Creador de Tokens" class="card-custom-img">
+            <div class="hub-rows-wrapper">
+                <!-- 2 TARJETAS ARRIBA -->
+                <div class="hub-pair-row">
+                    <div class="hub-card" onclick="switchTab('creator')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1792865596414-22890f0deb10ff50d0525508a0eea986.png" alt="Creador de Tokens" class="card-custom-img">
+                        </div>
+                        <h3>1. Creador de Tokens & LP</h3>
+                        <p>Elige ZARD, PANGA, ZARED o ZYM para liquidez inicial y revisa balances reales en BSC.</p>
+                        <span class="card-link-text">Abrir Creador &rarr;</span>
                     </div>
-                    <h3>1. Creador de Tokens & LP</h3>
-                    <p>Elige ZARD, PANGA, ZARED o ZYM para liquidez inicial y revisa balances reales en BSC.</p>
-                    <span class="card-link-text">Abrir Creador &rarr;</span>
+
+                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778066658-eefac09b0634ed8847f60f6dc2a826d7.png" alt="ZAARD Ecosistema" class="card-custom-img">
+                        </div>
+                        <h3>2. ZAARD Ecosistema</h3>
+                        <p>Visita el portal oficial del ecosistema ZAARD INNOVATION.</p>
+                        <span class="card-link-text">Explorar Web &rarr;</span>
+                    </div>
                 </div>
 
-                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/DAIoficial/', '_blank')">
-                    <div class="card-img-banner">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794687559048-16ebac67278e144f98b264e40bf5690d.png" alt="ZAARD Ecosistema" class="card-custom-img">
+                <!-- DIVISOR EN CRUZ CON ONDAS ARRIBA/ABAJO Y LOGOS ROTANDO UNO A UNO AL CENTRO -->
+                <div class="cross-wave-divider">
+                    <canvas id="crossWaveCanvas" width="960" height="136"></canvas>
+                    <div class="cross-center-token-slot" id="crossTokenSlot">
+                        <img id="crossTokenImg" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Rotativo">
+                        <span class="cross-token-pill" id="crossTokenLabel">ZARD</span>
                     </div>
-                    <h3>2. ZAARD Ecosistema</h3>
-                    <p>Visita el portal oficial del ecosistema ZAARD INNOVATION.</p>
-                    <span class="card-link-text">Explorar Web &rarr;</span>
                 </div>
 
-                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-wallet/wallet.html', '_blank')">
-                    <div class="card-img-banner">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD Wallet" class="card-custom-img">
+                <!-- 2 TARJETAS ABAJO -->
+                <div class="hub-pair-row">
+                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-wallet/wallet.html', '_blank')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778087598-7211c8eacb0881c46be5963a77a79230.png" alt="ZAARD Wallet" class="card-custom-img">
+                        </div>
+                        <h3>3. ZAARD Wallet</h3>
+                        <p>Accede a la billetera y herramientas del ecosistema en BNB Smart Chain.</p>
+                        <span class="card-link-text">Abrir Wallet &rarr;</span>
                     </div>
-                    <h3>3. ZAARD Wallet</h3>
-                    <p>Accede a la billetera y herramientas del ecosistema en BNB Smart Chain.</p>
-                    <span class="card-link-text">Abrir Wallet &rarr;</span>
-                </div>
 
-                <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank')">
-                    <div class="card-img-banner">
-                        <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778066658-eefac09b0634ed8847f60f6dc2a826d7.png" alt="ZAARD Tracker" class="card-custom-img">
+                    <div class="hub-card" onclick="window.open('https://figueredo56.github.io/zaard-tracker/', '_blank')">
+                        <div class="card-img-banner">
+                            <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794778012283-75f376ee8b42fbf00a8a9e5c9d9799a8.png" alt="ZAARD Tracker" class="card-custom-img">
+                        </div>
+                        <h3>4. Tracker & Gráficos</h3>
+                        <p>Monitorea ZARD, PANGA, ZARED y ZYM en tiempo real.</p>
+                        <span class="card-link-text">Ver Tracker &rarr;</span>
                     </div>
-                    <h3>4. Tracker & Gráficos</h3>
-                    <p>Monitorea ZARD, PANGA, ZARED y ZYM en tiempo real.</p>
-                    <span class="card-link-text">Ver Tracker &rarr;</span>
                 </div>
             </div>
 
-            <!-- ESCENARIO VIVO DE TOKENS INTERACTUANDO CON RAYOS Y CHISPAS -->
+            <!-- ESCENARIO VIVO CON NUBES ELÉCTRICAS DE PROFUNDIDAD, RAYOS Y TOKENS -->
             <div class="token-arena-showcase">
+                <div class="electric-cloud-layer">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" class="cloud-img-node" style="width:42px;height:42px;left:6%;top:14%;opacity:0.24;animation:cloudDriftA 6s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" class="cloud-img-node" style="width:74px;height:74px;left:22%;top:56%;opacity:0.18;animation:cloudDriftB 7.5s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" class="cloud-img-node" style="width:36px;height:36px;left:46%;top:12%;opacity:0.28;animation:cloudDriftA 5.2s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790292969136-01bee0f6ff1ce50a2cc21e0d00d5c426.png" class="cloud-img-node" style="width:82px;height:82px;left:68%;top:48%;opacity:0.16;animation:cloudDriftB 8s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" class="cloud-img-node" style="width:48px;height:48px;left:86%;top:18%;opacity:0.25;animation:cloudDriftA 6.8s infinite ease-in-out;">
+                </div>
+
                 <div class="arena-header-row">
-                    <div class="arena-title">⚡ NÚCLEO VIVO · TOKENS INTERACTUANDO EN BSC</div>
-                    <div class="arena-badge">RAYOS & CHISPAS · ACTIVO</div>
+                    <div class="arena-title">⚡ NÚCLEO VIVO · TOKENS & NUBES ELÉCTRICAS</div>
+                    <div class="arena-badge">PROFUNDIDAD & RAYOS · BSC</div>
                 </div>
 
                 <div class="arena-stage" id="arenaStage">
-                    <canvas id="arenaFxCanvas" width="900" height="235"></canvas>
+                    <canvas id="arenaFxCanvas" width="900" height="240"></canvas>
 
-                    <div class="floating-token-orb" id="orb-ZARD" style="left:10%;top:22%;" onclick="selectLiquidityToken('ZARD');switchTab('creator')">
+                    <div class="floating-token-orb" id="orb-ZARD" style="left:11%;top:22%;" onclick="selectLiquidityToken('ZARD');switchTab('creator')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="ZARD">
                         <span class="orb-tag">ZARD</span>
                     </div>
 
-                    <div class="floating-token-orb" id="orb-PANGA" style="left:32%;top:54%;" onclick="selectLiquidityToken('PANGA');switchTab('creator')">
+                    <div class="floating-token-orb" id="orb-PANGA" style="left:33%;top:54%;" onclick="selectLiquidityToken('PANGA');switchTab('creator')">
                         <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" alt="PANGA">
                         <span class="orb-tag">PANGA</span>
                     </div>
@@ -1172,6 +1344,17 @@
                     </div>
                 </div>
             </div>
+
+            <!-- CONTENEDOR INFERIOR CON LA PÁGINA WEB OFICIAL DE ZAARD -->
+            <div class="portal-preview-section">
+                <div class="portal-preview-header">
+                    <span class="portal-preview-title">🌐 Portal Oficial ZAARD INNOVATION</span>
+                    <a href="https://figueredo56.github.io/DAIoficial/" target="_blank" class="portal-preview-btn">Abrir Web Completa ↗</a>
+                </div>
+                <div class="iframe-container">
+                    <iframe src="https://figueredo56.github.io/DAIoficial/" title="ZAARD Web Oficial"></iframe>
+                </div>
+            </div>
         </section>
 
         <!-- CREADOR DE TOKENS -->
@@ -1181,8 +1364,16 @@
                 <p>El logo principal en el centro impulsa las monedas hacia la derecha y las ondas de azul a verde.</p>
             </div>
 
-            <!-- CONTENEDOR MORADITO: SELECCIÓN + LOGO EN LLAMAS + MONEDAS + ONDAS AZUL A VERDE -->
+            <!-- CONTENEDOR MORADITO CON NUBES ELÉCTRICAS DE PROFUNDIDAD -->
             <div class="creation-flow-container">
+                <div class="electric-cloud-layer">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png" class="cloud-img-node" style="width:38px;height:38px;left:4%;top:12%;opacity:0.22;animation:cloudDriftA 6.4s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png" class="cloud-img-node" style="width:76px;height:76px;left:28%;top:62%;opacity:0.16;animation:cloudDriftB 7.8s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png" class="cloud-img-node" style="width:34px;height:34px;left:55%;top:15%;opacity:0.25;animation:cloudDriftA 5.5s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790292969136-01bee0f6ff1ce50a2cc21e0d00d5c426.png" class="cloud-img-node" style="width:84px;height:84px;left:76%;top:54%;opacity:0.15;animation:cloudDriftB 8.2s infinite ease-in-out;">
+                    <img src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790286366724-9003585f30626b9963bd86a5cf26c8ca.png" class="cloud-img-node" style="width:46px;height:46px;left:89%;top:16%;opacity:0.22;animation:cloudDriftA 6.9s infinite ease-in-out;">
+                </div>
+
                 <div class="flow-top-bar">
                     <div class="flow-top-title">🔥 NÚCLEO DE CREACIÓN · ZARD / PANGA / ZARED / ZYM</div>
                     <div class="flow-top-pill" id="activeStagePill">Token LP Activo: ZARD</div>
@@ -1716,7 +1907,7 @@
             }
         }
 
-        // CARRUSEL SUPERIOR
+        // CARRUSEL SUPERIOR CON LAS 3 IMÁGENES SOLICITADAS
         (function initWideCarousel() {
             const slides = document.querySelectorAll('#wideCoverCarousel .wide-cover-slide');
             if (!slides.length) return;
@@ -1728,7 +1919,90 @@
             }, 3200);
         })();
 
-        // ARENA DEL MENÚ: LOGOS QUE APARECEN/DESAPARECEN + RAYOS Y CHISPAS ENTRE ELLOS
+        // DIVISOR EN CRUZ CON ONDAS ARRIBA/ABAJO Y LOGOS ROTANDO UNO POR UNO
+        (function initCrossWaveDivider() {
+            const canvas = document.getElementById('crossWaveCanvas');
+            const slot = document.getElementById('crossTokenSlot');
+            const imgEl = document.getElementById('crossTokenImg');
+            const labelEl = document.getElementById('crossTokenLabel');
+            if (!canvas || !slot || !imgEl || !labelEl) return;
+
+            const keys = ['ZARD', 'PANGA', 'ZARED', 'ZYM'];
+            let tokenIdx = 0;
+
+            setInterval(() => {
+                slot.classList.add('swap-out');
+                setTimeout(() => {
+                    tokenIdx = (tokenIdx + 1) % keys.length;
+                    const tData = ECOSYSTEM_TOKENS[keys[tokenIdx]];
+                    imgEl.src = tData.logo;
+                    labelEl.innerText = tData.name;
+                    labelEl.style.color = tData.accent;
+                    labelEl.style.borderColor = tData.accent;
+                    slot.classList.remove('swap-out');
+                }, 320);
+            }, 1900);
+
+            const ctx = canvas.getContext('2d');
+            let phase = 0;
+
+            function renderCrossWaves() {
+                phase += 0.06;
+                const w = canvas.width;
+                const h = canvas.height;
+                const cx = w / 2;
+                const cy = h / 2;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Ondas horizontales (izquierda / derecha)
+                const hGrad = ctx.createLinearGradient(0, 0, w, 0);
+                hGrad.addColorStop(0, '#38bdf8');
+                hGrad.addColorStop(0.5, '#00ff9d');
+                hGrad.addColorStop(1, '#f72585');
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.strokeStyle = hGrad;
+                ctx.lineWidth = 2.6;
+                ctx.shadowColor = '#00ff9d';
+                ctx.shadowBlur = 14;
+                for (let x = 0; x <= w; x += 5) {
+                    const y = cy + Math.sin(x * 0.025 + phase) * 18;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                // Ondas verticales (arriba / abajo) formando cruz energética
+                const vGrad = ctx.createLinearGradient(0, 0, 0, h);
+                vGrad.addColorStop(0, '#00ff9d');
+                vGrad.addColorStop(0.5, '#38bdf8');
+                vGrad.addColorStop(1, '#c084fc');
+
+                [-26, 26].forEach((offsetX, i) => {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.strokeStyle = vGrad;
+                    ctx.lineWidth = 2.2;
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.shadowBlur = 12;
+                    for (let y = 0; y <= h; y += 4) {
+                        const x = cx + offsetX + Math.sin(y * 0.08 + phase * (i === 0 ? 1.3 : -1.3)) * 14;
+                        if (y === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(renderCrossWaves);
+            }
+            renderCrossWaves();
+        })();
+
+        // ARENA DEL MENÚ CON RAYOS Y CHISPAS
         (function initMenuTokenArena() {
             const canvas = document.getElementById('arenaFxCanvas');
             const orbs = ['ZARD', 'PANGA', 'ZARED', 'ZYM'].map(k => document.getElementById(`orb-${k}`)).filter(Boolean);
@@ -1776,15 +2050,13 @@
                     { x: w * 0.82, y: h * 0.68 + Math.cos(t * 2.4 + 2) * 10 }
                 ];
 
-                // Rayos eléctricos entre tokens
                 for (let i = 0; i < pts.length - 1; i++) {
                     if (Math.sin(t * 5 + i * 2) > -0.25) {
                         drawBolt(pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y, i % 2 === 0 ? '#00ff9d' : '#38bdf8');
                     }
                 }
 
-                // Chispas brillantes
-                for (let s = 0; s < 24; s++) {
+                for (let s = 0; s < 26; s++) {
                     const sx = ((s * 97 + t * 55) % w);
                     const sy = ((s * 53 + Math.sin(t + s) * 40 + h) % h);
                     ctx.beginPath();
@@ -1845,8 +2117,7 @@
                     ctx.restore();
                 });
 
-                // Chispas energéticas sobre la onda
-                for (let k = 0; k < 14; k++) {
+                for (let k = 0; k < 16; k++) {
                     const cx = ((k * 52 + phase * 38) % w);
                     const cy = h / 2 + Math.sin(cx * 0.025 + phase) * 32;
                     ctx.beginPath();
