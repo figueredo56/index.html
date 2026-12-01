@@ -103,7 +103,7 @@
             overflow: hidden;
             border: 2px solid var(--neon-cyan);
             box-shadow: 0 0 28px rgba(76, 201, 240, 0.45), 0 0 42px rgba(249, 115, 22, 0.22);
-            background: #080314;
+            background: #1a0b38;
         }
 
         .rotator-slide {
@@ -128,7 +128,7 @@
             position: absolute;
             inset: 0;
             z-index: 2;
-            background: linear-gradient(180deg, rgba(76,201,240,0.08), rgba(7,2,15,0.22) 65%, rgba(249,115,22,0.25));
+            background: linear-gradient(180deg, rgba(125,211,252,0.12), rgba(24,10,56,0.22) 65%, rgba(168,85,247,0.25));
             pointer-events: none;
         }
 
@@ -137,7 +137,7 @@
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: rgba(5, 2, 12, 0.78);
+            background: rgba(9, 4, 24, 0.84);
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -163,7 +163,7 @@
             background-image: url('https://photos.pinksale.finance/file/pinksale-logo-upload/1790375348672-4de629a77b910ca4b3f245dda1b233f0.png');
             background-size: cover;
             background-position: center;
-            opacity: 0.2;
+            opacity: 0.22;
             z-index: 0;
             pointer-events: none;
         }
@@ -173,8 +173,8 @@
             top: 15px;
             right: 18px;
             z-index: 5;
-            background: rgba(0, 0, 0, 0.88);
-            border: 1px solid rgba(76, 201, 240, 0.75);
+            background: rgba(14, 6, 36, 0.92);
+            border: 1px solid rgba(125, 211, 252, 0.8);
             padding: 7px 13px;
             border-radius: 12px;
             backdrop-filter: blur(10px);
@@ -198,7 +198,7 @@
             border-radius: 50%;
             overflow: hidden;
             border: 4px solid var(--neon-cyan);
-            background: rgba(0,0,0,0.8);
+            background: rgba(24, 10, 56, 0.85);
             padding: 6px;
             margin-bottom: 24px;
             position: relative;
@@ -216,32 +216,82 @@
         .welcome-content-box {
             position: relative;
             z-index: 2;
-            max-width: 780px;
+            max-width: 820px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
-            background: rgba(9, 4, 22, 0.72);
-            border: 1px solid rgba(76, 201, 240, 0.45);
+            gap: 14px;
+            background: rgba(18, 8, 46, 0.82);
+            border: 1.5px solid rgba(168, 85, 247, 0.65);
             border-radius: 22px;
-            padding: 24px 20px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 0 40px rgba(76, 201, 240, 0.3);
+            padding: 24px 22px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 45px rgba(168, 85, 247, 0.45), 0 0 30px rgba(125, 211, 252, 0.25);
         }
 
-        .welcome-content-box h1 {
+        .welcome-brand-potent {
             font-family: 'Orbitron', sans-serif;
-            color: #ffffff;
-            font-size: 1.95rem;
-            line-height: 1.3;
-            text-shadow: 0 0 25px rgba(76, 201, 240, 0.85), 0 0 45px rgba(247, 37, 133, 0.55);
+            font-size: 2.05rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+            color: #c084fc;
+            text-shadow: 0 0 18px #9333ea, 0 0 38px #7e22ce, 0 0 60px rgba(168, 85, 247, 0.85);
         }
 
-        .welcome-content-box p {
-            color: #f5efff;
-            font-size: 1.18rem;
+        @media (max-width: 560px) {
+            .welcome-brand-potent {
+                font-size: 1.48rem;
+            }
+        }
+
+        .welcome-sub-tech {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #7dd3fc;
+            letter-spacing: 0.6px;
+        }
+
+        .welcome-green-copy {
+            color: #34d399;
+            font-size: 1.02rem;
             line-height: 1.72;
-            font-weight: 400;
+            font-weight: 500;
+            text-align: left;
+            text-shadow: 0 0 12px rgba(52, 211, 153, 0.22);
+        }
+
+        .welcome-green-copy p {
+            margin-bottom: 10px;
+        }
+
+        .welcome-green-copy p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tok-zard {
+            color: #38bdf8;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+        }
+
+        .tok-panga {
+            color: #facc15;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+        }
+
+        .tok-zared {
+            color: #f472b6;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.55);
+        }
+
+        .tok-zym {
+            color: #a78bfa;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.55);
         }
 
         .ecosystem-enter-btn {
@@ -531,14 +581,14 @@
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 50% 0%, rgba(76, 201, 240, 0.24), transparent 60%),
-                radial-gradient(circle at 15% 95%, rgba(251, 146, 60, 0.25), transparent 55%),
-                radial-gradient(circle at 85% 90%, rgba(247, 37, 133, 0.22), transparent 55%),
-                rgba(10, 4, 24, 0.96);
+                radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.28), transparent 60%),
+                radial-gradient(circle at 15% 95%, rgba(168, 85, 247, 0.28), transparent 55%),
+                radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.24), transparent 55%),
+                rgba(16, 8, 42, 0.96);
             border: 2px solid var(--neon-cyan);
             border-radius: 18px;
             padding: 14px;
-            box-shadow: 0 0 36px rgba(76, 201, 240, 0.35), 0 0 65px rgba(251, 146, 60, 0.2);
+            box-shadow: 0 0 36px rgba(76, 201, 240, 0.35), 0 0 65px rgba(168, 85, 247, 0.25);
             animation: pulseBorder 3.4s infinite ease-in-out;
         }
 
@@ -555,7 +605,7 @@
             font-family: 'Orbitron', sans-serif;
             font-size: 0.92rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #4cc9f0, #06d6a0, #fbbf24, #f72585);
+            background: linear-gradient(90deg, #7dd3fc, #c084fc, #34d399, #facc15);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -579,8 +629,8 @@
             gap: 8px;
             padding: 7px 9px;
             border-radius: 12px;
-            background: rgba(22, 10, 44, 0.92);
-            border: 1.5px solid rgba(76, 201, 240, 0.35);
+            background: rgba(34, 16, 74, 0.92);
+            border: 1.5px solid rgba(125, 211, 252, 0.45);
             color: #fff;
             cursor: pointer;
             transition: all 0.22s ease;
@@ -592,25 +642,28 @@
             height: 28px;
             border-radius: 50%;
             object-fit: cover;
-            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
         }
 
         .zard-wow-chip.active {
-            border-color: #fef08a;
-            box-shadow: 0 0 20px rgba(76, 201, 240, 0.6), 0 0 28px rgba(251, 146, 60, 0.4);
-            background: linear-gradient(135deg, rgba(76, 201, 240, 0.25), rgba(251, 146, 60, 0.25));
+            border-color: #e0f2fe;
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.65), 0 0 28px rgba(168, 85, 247, 0.45);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.32));
             transform: translateY(-2px);
         }
 
-        /* SIEMPRE EN 3 COLUMNAS A LO ANCHO (INCLUSO EN MÓVIL) */
+        /* FONDO CIBER-ESPACIAL MORADITO A AZUL CLARITO (SIN NEGRO OSCURO) */
         .wide-triple-stage {
             position: relative;
             width: 100%;
             height: 215px;
             border-radius: 14px;
             overflow: hidden;
-            background: #04010c;
-            border: 1.5px solid rgba(251, 146, 60, 0.65);
+            background:
+                radial-gradient(circle at 20% 25%, rgba(192, 132, 252, 0.55), transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(125, 211, 252, 0.52), transparent 55%),
+                linear-gradient(125deg, #2b1055 0%, #4c1d95 42%, #1d4ed8 78%, #38bdf8 100%);
+            border: 1.5px solid rgba(125, 211, 252, 0.8);
             display: grid;
             grid-template-columns: 1.25fr 0.95fr 1.25fr;
             align-items: stretch;
@@ -639,7 +692,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-right: 1px solid rgba(76, 201, 240, 0.16);
+            border-right: 1px solid rgba(224, 242, 254, 0.22);
             min-width: 0;
         }
 
@@ -652,8 +705,8 @@
             font-size: 0.6rem;
             font-weight: 800;
             letter-spacing: 0.4px;
-            color: #fef08a;
-            text-shadow: 0 0 10px rgba(0,0,0,0.98);
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -665,8 +718,8 @@
             height: 128px;
             border-radius: 50%;
             padding: 4px;
-            background: conic-gradient(from 0deg, #4cc9f0, #f97316, #06d6a0, #f72585, #4cc9f0);
-            box-shadow: 0 0 34px rgba(76, 201, 240, 0.9), 0 0 52px rgba(251, 146, 60, 0.7);
+            background: conic-gradient(from 0deg, #7dd3fc, #c084fc, #34d399, #f472b6, #7dd3fc);
+            box-shadow: 0 0 34px rgba(125, 211, 252, 0.9), 0 0 52px rgba(192, 132, 252, 0.75);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -684,7 +737,7 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            background: #07020f;
+            background: #2e1065;
         }
 
         .center-token-badge {
@@ -693,11 +746,11 @@
             font-size: 0.78rem;
             font-weight: 900;
             color: #ffffff;
-            text-shadow: 0 0 12px rgba(76, 201, 240, 0.95);
+            text-shadow: 0 0 12px rgba(125, 211, 252, 0.95);
         }
 
         .zap-btn {
-            background: linear-gradient(135deg, #f97316, #f72585, #4cc9f0);
+            background: linear-gradient(135deg, #9333ea, #38bdf8, #06d6a0);
             color: #fff;
             border: none;
             padding: 7px 14px;
@@ -706,7 +759,7 @@
             font-size: 0.72rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(251, 146, 60, 0.65);
+            box-shadow: 0 0 20px rgba(125, 211, 252, 0.65);
         }
 
         /* FORMULARIO DE CREACIÓN */
@@ -1040,8 +1093,12 @@
         </div>
 
         <div class="welcome-content-box">
-            <h1>ZAARD INNOVATION · ZARD FINANCE</h1>
-            <p>Crea tokens seguros sin impuestos en BNB Smart Chain eligiendo liquidez con <strong>ZARD</strong>, <strong>PANGA</strong>, <strong>ZARED</strong> o <strong>ZYM</strong> y consulta tus balances reales al instante.</p>
+            <div class="welcome-brand-potent">ZAARD INNOVATION</div>
+            <div class="welcome-sub-tech">ARQUITECTURA DE DESPLIEGUE BEP-20 · LIQUIDEZ MULTI-ACTIVO · BNB SMART CHAIN</div>
+            <div class="welcome-green-copy">
+                <p>ZAARD INNOVATION redefine el despliegue on-chain en BNB Smart Chain mediante contratos minimalistas zero-tax de 18 decimales, firma criptográfica directa desde billetera y parámetros estructurados de suministro, metadatos verificables (PinkSale / IPFS) y enlaces comunitarios.</p>
+                <p>Cada creación permite seleccionar respaldo de liquidez inicial con <span class="tok-zard">ZARD</span>, <span class="tok-panga">PANGA</span>, <span class="tok-zared">ZARED</span> o <span class="tok-zym">ZYM</span>, consultando balances reales en vivo directamente desde la red y marcando la pauta técnica del futuro Web3.</p>
+            </div>
         </div>
 
         <button type="button" class="ecosystem-enter-btn" onclick="enterEcosystem()">⚡ ENTRAR A ZARD FINANCE</button>
@@ -1158,7 +1215,7 @@
                         <!-- Izquierda: 20 Nodos con Circuitos -->
                         <div class="stage-col">
                             <span class="stage-label">🫧 20 CIRCUITS & NODES</span>
-                            <div id="bubbleMapInfo" style="font-size:0.62rem; color:#bae6fd; font-weight:700; text-shadow:0 0 8px #000;">ZARD · 20 Nodos</div>
+                            <div id="bubbleMapInfo" style="font-size:0.62rem; color:#e0f2fe; font-weight:700; text-shadow:0 0 8px rgba(29,78,216,0.9);">ZARD · 20 Nodos</div>
                         </div>
 
                         <!-- Centro: Logo del Token Activo (Sobresaliente) -->
@@ -1172,7 +1229,7 @@
                         <!-- Derecha: 3 Ondas en Movimiento -->
                         <div class="stage-col">
                             <span class="stage-label" style="text-align:right;">🌊 3 ONDAS · FLUJO</span>
-                            <div id="chartPulseInfo" style="font-size:0.62rem; color:#bbf7d0; font-weight:700; text-align:right; text-shadow:0 0 8px #000;">3 Ondas en vivo</div>
+                            <div id="chartPulseInfo" style="font-size:0.62rem; color:#f0fdf4; font-weight:700; text-align:right; text-shadow:0 0 8px rgba(29,78,216,0.9);">3 Ondas en vivo</div>
                         </div>
                     </div>
                 </div>
@@ -1367,28 +1424,28 @@
             ZARD:  {
                 address: "0xE2879d1172215E728472D7827586bd2796aFA3fB",
                 name: "ZARD",
-                color: "#4cc9f0",
+                color: "#38bdf8",
                 img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png",
                 canProvideLP: true
             },
             PANGA: {
                 address: "0x72faa326fa27a920a351f04e7abcbc4de522cea4",
                 name: "PANGA",
-                color: "#f3ba2f",
+                color: "#facc15",
                 img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png",
                 canProvideLP: true
             },
             ZARED: {
                 address: "0xfc2aca08fc64e51793c32e9088fc43a57d39690e",
                 name: "ZARED",
-                color: "#f72585",
+                color: "#f472b6",
                 img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1794605349763-3b36fe22e2048e05bbf50f8bdf231392.png",
                 canProvideLP: true
             },
             ZYM:   {
                 address: "0x3984bd80e73777f2e790892435338d032b987bc7",
                 name: "ZYM",
-                color: "#06d6a0",
+                color: "#c084fc",
                 img: "https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png",
                 canProvideLP: true
             }
@@ -1678,7 +1735,7 @@
                     <img src="${tok.img}" alt="${tok.name}">
                     <div>
                         <div style="font-family:'Orbitron',sans-serif; font-size:0.8rem; font-weight:800; color:${tok.color};">${tok.name}</div>
-                        <div style="font-size:0.68rem; color:#cbd5e1;">${tok.address.slice(0, 6)}...${tok.address.slice(-4)}</div>
+                        <div style="font-size:0.68rem; color:#e0f2fe;">${tok.address.slice(0, 6)}...${tok.address.slice(-4)}</div>
                     </div>
                 `;
                 btn.onclick = () => selectLiquidityToken(key);
@@ -1773,7 +1830,7 @@
             }
         });
 
-        // ESCENARIO HORIZONTAL: 20 NODOS CON CIRCUITOS & LOGOS A LA IZQUIERDA | LOGO GRANDE AL CENTRO | 3 ONDAS A LA DERECHA
+        // ESCENARIO HORIZONTAL CIBER-ESPACIAL: 20 NODOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS DER
         (function initCreatorFlameCanvas() {
             const stage = document.querySelector('.wide-triple-stage');
             const canvas = document.getElementById('creatorFlameCanvas');
@@ -1789,7 +1846,7 @@
                 r: 1.4 + Math.random() * 2.0
             }));
 
-            const nodePalette = ['#4cc9f0', '#f3ba2f', '#f72585', '#06d6a0', '#c084fc'];
+            const nodePalette = ['#7dd3fc', '#facc15', '#f472b6', '#34d399', '#c084fc'];
             const twentyNodes = Array.from({ length: 20 }, (_, i) => {
                 const tier = i < 6 ? 0.34 : (i < 14 ? 0.68 : 1.0);
                 const angle = (i / (i < 6 ? 6 : (i < 14 ? 8 : 6))) * Math.PI * 2 + (i % 2) * 0.3;
@@ -1845,18 +1902,37 @@
 
                     const activeTok = ECOSYSTEM_TOKENS[activeShowcaseKey] || ECOSYSTEM_TOKENS.ZARD;
 
-                    // 1. Llamas nítidas en la base a lo ancho
+                    // Cuadrícula sutil ciber-espacial morado/azul clarito
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(224, 242, 254, 0.11)';
+                    ctx.lineWidth = 1;
+                    const gridStep = 24;
+                    for (let gx = 0; gx < w; gx += gridStep) {
+                        ctx.beginPath();
+                        ctx.moveTo(gx, 0);
+                        ctx.lineTo(gx, h);
+                        ctx.stroke();
+                    }
+                    for (let gy = 0; gy < h; gy += gridStep) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, gy);
+                        ctx.lineTo(w, gy);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+
+                    // 1. Llamas en la base a lo ancho
                     const flameCount = 24;
                     for (let i = 0; i < flameCount; i++) {
                         const fx = (i / (flameCount - 1)) * w;
-                        const fh = 16 + Math.sin(t * 5.2 + i * 1.1) * 7 + creatorZapPower * 14;
+                        const fh = 15 + Math.sin(t * 5.2 + i * 1.1) * 6 + creatorZapPower * 13;
                         const grad = ctx.createLinearGradient(fx, h, fx, h - fh);
-                        grad.addColorStop(0, '#f97316');
-                        grad.addColorStop(0.55, '#facc15');
-                        grad.addColorStop(1, 'rgba(249,115,22,0)');
+                        grad.addColorStop(0, '#c084fc');
+                        grad.addColorStop(0.55, '#7dd3fc');
+                        grad.addColorStop(1, 'rgba(125,211,252,0)');
                         ctx.save();
                         ctx.fillStyle = grad;
-                        ctx.globalAlpha = 0.56;
+                        ctx.globalAlpha = 0.52;
                         ctx.beginPath();
                         ctx.moveTo(fx - 12, h);
                         ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 6, h - fh * 0.72, fx, h - fh);
@@ -1873,7 +1949,7 @@
                         if (sp.x < 0) sp.x = 1;
                         if (sp.x > 1) sp.x = 0;
                         ctx.save();
-                        ctx.fillStyle = '#fef08a';
+                        ctx.fillStyle = '#f0f9ff';
                         ctx.shadowColor = activeTok.color;
                         ctx.shadowBlur = 8;
                         ctx.beginPath();
@@ -1900,19 +1976,19 @@
                         const ny = bCy + nd.nyRatio * spreadY + Math.sin(t * 1.4 + idx * 0.6) * 2;
 
                         ctx.save();
-                        ctx.strokeStyle = 'rgba(76, 201, 240, 0.38)';
-                        ctx.lineWidth = 1.2;
+                        ctx.strokeStyle = 'rgba(224, 242, 254, 0.5)';
+                        ctx.lineWidth = 1.25;
                         ctx.beginPath();
                         ctx.moveTo(bCx, bCy);
                         ctx.lineTo(nx, bCy);
                         ctx.lineTo(nx, ny);
                         ctx.stroke();
 
-                        ctx.fillStyle = '#090416';
+                        ctx.fillStyle = '#3b1d7a';
                         ctx.strokeStyle = nd.color;
-                        ctx.lineWidth = 1.7;
+                        ctx.lineWidth = 1.8;
                         ctx.shadowColor = nd.color;
-                        ctx.shadowBlur = 8;
+                        ctx.shadowBlur = 9;
                         ctx.beginPath();
                         ctx.arc(nx, ny, nd.r, 0, Math.PI * 2);
                         ctx.fill();
@@ -1936,11 +2012,11 @@
 
                     // Hub central izquierdo
                     ctx.save();
-                    ctx.fillStyle = '#0b051c';
-                    ctx.strokeStyle = activeTok.color;
+                    ctx.fillStyle = '#4c1d95';
+                    ctx.strokeStyle = '#e0f2fe';
                     ctx.lineWidth = 2.2;
                     ctx.shadowColor = activeTok.color;
-                    ctx.shadowBlur = 13;
+                    ctx.shadowBlur = 14;
                     ctx.beginPath();
                     ctx.arc(bCx, bCy, 11, 0, Math.PI * 2);
                     ctx.fill();
@@ -1950,9 +2026,9 @@
                     // 4. Tres (3) ondas animadas a la derecha
                     const gw = Math.max(gRight - gLeft, 70);
                     const wavesConfig = [
-                        { color: activeTok.color, amp: waveAmpBase, freq: 2.3, speed: 3.1, width: 2.4 },
-                        { color: '#06d6a0', amp: waveAmpBase * 0.78, freq: 3.2, speed: -2.4, width: 2.0 },
-                        { color: '#f3ba2f', amp: waveAmpBase * 0.58, freq: 4.2, speed: 4.0, width: 1.8 }
+                        { color: '#ffffff', amp: waveAmpBase, freq: 2.3, speed: 3.1, width: 2.5 },
+                        { color: '#34d399', amp: waveAmpBase * 0.78, freq: 3.2, speed: -2.4, width: 2.1 },
+                        { color: '#facc15', amp: waveAmpBase * 0.58, freq: 4.2, speed: 4.0, width: 1.9 }
                     ];
 
                     wavesConfig.forEach(wv => {
@@ -1975,7 +2051,7 @@
                     });
 
                     if (Math.random() < 0.09 + creatorZapPower * 0.2) {
-                        drawCrispBolt(mCx, mCy, gLeft, midY, '#fef08a');
+                        drawCrispBolt(mCx, mCy, gLeft, midY, '#ffffff');
                     }
                 }
                 requestAnimationFrame(frame);
