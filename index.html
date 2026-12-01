@@ -216,24 +216,24 @@
         .welcome-content-box {
             position: relative;
             z-index: 2;
-            max-width: 820px;
+            max-width: 860px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            background: rgba(18, 8, 46, 0.82);
-            border: 1.5px solid rgba(168, 85, 247, 0.65);
-            border-radius: 22px;
-            padding: 24px 22px;
+            gap: 16px;
+            background: rgba(18, 8, 46, 0.85);
+            border: 1.5px solid rgba(168, 85, 247, 0.7);
+            border-radius: 24px;
+            padding: 28px 24px;
             backdrop-filter: blur(10px);
             box-shadow: 0 0 45px rgba(168, 85, 247, 0.45), 0 0 30px rgba(125, 211, 252, 0.25);
         }
 
         .welcome-brand-potent {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.05rem;
+            font-size: 2.25rem;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
             line-height: 1.2;
             color: #c084fc;
             text-shadow: 0 0 18px #9333ea, 0 0 38px #7e22ce, 0 0 60px rgba(168, 85, 247, 0.85);
@@ -241,29 +241,37 @@
 
         @media (max-width: 560px) {
             .welcome-brand-potent {
-                font-size: 1.48rem;
+                font-size: 1.62rem;
             }
         }
 
         .welcome-sub-tech {
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.92rem;
+            font-size: 1.02rem;
             font-weight: 700;
             color: #7dd3fc;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
+            line-height: 1.45;
         }
 
         .welcome-green-copy {
             color: #34d399;
-            font-size: 1.02rem;
-            line-height: 1.72;
+            font-size: 1.18rem;
+            line-height: 1.8;
             font-weight: 500;
             text-align: left;
-            text-shadow: 0 0 12px rgba(52, 211, 153, 0.22);
+            text-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+        }
+
+        @media (max-width: 560px) {
+            .welcome-green-copy {
+                font-size: 1.08rem;
+                line-height: 1.72;
+            }
         }
 
         .welcome-green-copy p {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .welcome-green-copy p:last-child {
@@ -289,9 +297,9 @@
         }
 
         .tok-zym {
-            color: #a78bfa;
+            color: #c084fc;
             font-weight: 800;
-            text-shadow: 0 0 10px rgba(167, 139, 250, 0.55);
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.55);
         }
 
         .ecosystem-enter-btn {
@@ -576,14 +584,12 @@
             box-shadow: 0 0 14px rgba(6, 214, 160, 0.4);
         }
 
-        /* CONTENEDOR RECTANGULAR NÍTIDO A LO ANCHO: 20 NODOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS DER */
+        /* CONTENEDOR RECTANGULAR NÍTIDO A LO ANCHO: 40 NODOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS DER */
         .zard-wow-arena {
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 50% 0%, rgba(125, 211, 252, 0.28), transparent 60%),
-                radial-gradient(circle at 15% 95%, rgba(168, 85, 247, 0.28), transparent 55%),
-                radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.24), transparent 55%),
+                linear-gradient(90deg, rgba(147, 51, 234, 0.24), rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.24)),
                 rgba(16, 8, 42, 0.96);
             border: 2px solid var(--neon-cyan);
             border-radius: 18px;
@@ -605,7 +611,7 @@
             font-family: 'Orbitron', sans-serif;
             font-size: 0.92rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #7dd3fc, #c084fc, #34d399, #facc15);
+            background: linear-gradient(90deg, #c084fc, #7dd3fc, #34d399, #facc15);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -652,27 +658,28 @@
             transform: translateY(-2px);
         }
 
-        /* FONDO CIBER-ESPACIAL MORADITO A AZUL CLARITO (SIN NEGRO OSCURO) */
+        /* DEGRADADO HORIZONTAL: MORADITO IZQUIERDA -> AZUL MEDIO -> VERDECITO DERECHA */
         .wide-triple-stage {
             position: relative;
             width: 100%;
-            height: 215px;
+            height: 228px;
             border-radius: 14px;
             overflow: hidden;
             background:
-                radial-gradient(circle at 20% 25%, rgba(192, 132, 252, 0.55), transparent 55%),
-                radial-gradient(circle at 80% 75%, rgba(125, 211, 252, 0.52), transparent 55%),
-                linear-gradient(125deg, #2b1055 0%, #4c1d95 42%, #1d4ed8 78%, #38bdf8 100%);
-            border: 1.5px solid rgba(125, 211, 252, 0.8);
+                radial-gradient(circle at 12% 50%, rgba(192, 132, 252, 0.55), transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.55), transparent 52%),
+                radial-gradient(circle at 88% 50%, rgba(52, 211, 153, 0.55), transparent 48%),
+                linear-gradient(90deg, #3b0764 0%, #5b21b6 24%, #1d4ed8 50%, #0284c7 74%, #059669 100%);
+            border: 1.5px solid rgba(125, 211, 252, 0.85);
             display: grid;
-            grid-template-columns: 1.25fr 0.95fr 1.25fr;
+            grid-template-columns: 1.32fr 0.92fr 1.24fr;
             align-items: stretch;
         }
 
         @media (max-width: 560px) {
             .wide-triple-stage {
-                height: 185px;
-                grid-template-columns: 1.2fr 0.92fr 1.2fr;
+                height: 196px;
+                grid-template-columns: 1.28fr 0.9fr 1.22fr;
             }
         }
 
@@ -692,7 +699,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-right: 1px solid rgba(224, 242, 254, 0.22);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
             min-width: 0;
         }
 
@@ -706,20 +713,23 @@
             font-weight: 800;
             letter-spacing: 0.4px;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
+        /* LOGO PRINCIPAL MÁS GRANDE PERO SIEMPRE CONTENIDO DENTRO DEL MARCO */
         .center-logo-medallion {
             margin: auto;
-            width: 128px;
-            height: 128px;
+            width: 142px;
+            height: 142px;
+            max-width: 92%;
+            max-height: 76%;
             border-radius: 50%;
-            padding: 4px;
-            background: conic-gradient(from 0deg, #7dd3fc, #c084fc, #34d399, #f472b6, #7dd3fc);
-            box-shadow: 0 0 34px rgba(125, 211, 252, 0.9), 0 0 52px rgba(192, 132, 252, 0.75);
+            padding: 5px;
+            background: conic-gradient(from 0deg, #c084fc, #7dd3fc, #34d399, #facc15, #c084fc);
+            box-shadow: 0 0 36px rgba(125, 211, 252, 0.95), 0 0 54px rgba(52, 211, 153, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -727,8 +737,8 @@
 
         @media (max-width: 560px) {
             .center-logo-medallion {
-                width: 104px;
-                height: 104px;
+                width: 116px;
+                height: 116px;
             }
         }
 
@@ -743,14 +753,14 @@
         .center-token-badge {
             text-align: center;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 900;
             color: #ffffff;
-            text-shadow: 0 0 12px rgba(125, 211, 252, 0.95);
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.75);
         }
 
         .zap-btn {
-            background: linear-gradient(135deg, #9333ea, #38bdf8, #06d6a0);
+            background: linear-gradient(135deg, #9333ea, #38bdf8, #10b981);
             color: #fff;
             border: none;
             padding: 7px 14px;
@@ -1197,13 +1207,13 @@
                         <div class="rotator-glow-bar"></div>
                     </div>
                     <h2>⚡ CREADOR DE TOKENS & LIQUIDEZ ZARD / PANGA / ZARED / ZYM</h2>
-                    <p>20 nodos con circuitos y logos a la izquierda, logo principal grande al centro y 3 ondas a la derecha.</p>
+                    <p>40 monedas flotando con circuitos a la izquierda, logo grande al centro y 3 ondas llamativas a la derecha.</p>
                 </div>
 
                 <!-- BLOQUE RECTANGULAR NÍTIDO A LO ANCHO -->
                 <div class="zard-wow-arena">
                     <div class="zard-wow-top">
-                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · 20 NODES + LOGO + 3 WAVES</div>
+                        <div class="zard-wow-title" id="wowArenaTitle">🔥⚡ ZARD · 40 COINS + LOGO + 3 WAVES</div>
                         <button type="button" class="zap-btn" onclick="triggerCreatorZap()">⚡ DESCARGA ELÉCTRICA</button>
                     </div>
 
@@ -1212,13 +1222,13 @@
                     <div class="wide-triple-stage">
                         <canvas id="creatorFlameCanvas"></canvas>
 
-                        <!-- Izquierda: 20 Nodos con Circuitos -->
+                        <!-- Izquierda: 40 Monedas Flotantes con Circuitos -->
                         <div class="stage-col">
-                            <span class="stage-label">🫧 20 CIRCUITS & NODES</span>
-                            <div id="bubbleMapInfo" style="font-size:0.62rem; color:#e0f2fe; font-weight:700; text-shadow:0 0 8px rgba(29,78,216,0.9);">ZARD · 20 Nodos</div>
+                            <span class="stage-label">🫧 40 COINS & CIRCUITS</span>
+                            <div id="bubbleMapInfo" style="font-size:0.62rem; color:#f3e8ff; font-weight:700; text-shadow:0 0 8px rgba(0,0,0,0.6);">ZARD · 40 Monedas</div>
                         </div>
 
-                        <!-- Centro: Logo del Token Activo (Sobresaliente) -->
+                        <!-- Centro: Logo del Token Activo (Grande y Contenida) -->
                         <div class="stage-col" style="align-items:center; justify-content:center; gap:4px;">
                             <div class="center-logo-medallion">
                                 <img id="centerShowcaseLogo" src="https://photos.pinksale.finance/file/pinksale-logo-upload/1790285851823-4955b8f5511ea8235af22dfb82371c91.png" alt="Token Activo">
@@ -1226,10 +1236,10 @@
                             <div class="center-token-badge" id="centerShowcaseSymbol">ZARD</div>
                         </div>
 
-                        <!-- Derecha: 3 Ondas en Movimiento -->
+                        <!-- Derecha: 3 Ondas Llamativas en Movimiento -->
                         <div class="stage-col">
                             <span class="stage-label" style="text-align:right;">🌊 3 ONDAS · FLUJO</span>
-                            <div id="chartPulseInfo" style="font-size:0.62rem; color:#f0fdf4; font-weight:700; text-align:right; text-shadow:0 0 8px rgba(29,78,216,0.9);">3 Ondas en vivo</div>
+                            <div id="chartPulseInfo" style="font-size:0.62rem; color:#d1fae5; font-weight:700; text-align:right; text-shadow:0 0 8px rgba(0,0,0,0.6);">3 Ondas activas</div>
                         </div>
                     </div>
                 </div>
@@ -1514,13 +1524,13 @@
             }
             if (shieldName) shieldName.textContent = tok.name;
             if (deployBtn) deployBtn.textContent = `⚡ Crear Token con ${tok.name}`;
-            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · 20 NODES + LOGO + 3 WAVES`;
+            if (arenaTitle) arenaTitle.textContent = `🔥⚡ ${tok.name} · 40 COINS + LOGO + 3 WAVES`;
             if (centerLogo) centerLogo.src = tok.img;
             if (centerSym) {
                 centerSym.textContent = tok.name;
                 centerSym.style.color = tok.color;
             }
-            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · 20 Nodos`;
+            if (bubbleInfo) bubbleInfo.textContent = `${tok.name} · 40 Monedas`;
             if (chartInfo) chartInfo.textContent = `${tok.name} · 3 Ondas`;
 
             renderWowChips();
@@ -1830,7 +1840,7 @@
             }
         });
 
-        // ESCENARIO HORIZONTAL CIBER-ESPACIAL: 20 NODOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS DER
+        // ESCENARIO HORIZONTAL: 40 MONEDAS FLOTANTES CON CIRCUITOS IZQ | LOGO GRANDE CENTRO | 3 ONDAS LLAMATIVAS DER
         (function initCreatorFlameCanvas() {
             const stage = document.querySelector('.wide-triple-stage');
             const canvas = document.getElementById('creatorFlameCanvas');
@@ -1838,7 +1848,7 @@
             const ctx = canvas.getContext('2d');
             let w = 0, h = 0, t = 0;
 
-            const sparks = Array.from({ length: 38 }, () => ({
+            const sparks = Array.from({ length: 40 }, () => ({
                 x: Math.random(),
                 y: Math.random(),
                 vy: 0.004 + Math.random() * 0.008,
@@ -1846,14 +1856,18 @@
                 r: 1.4 + Math.random() * 2.0
             }));
 
-            const nodePalette = ['#7dd3fc', '#facc15', '#f472b6', '#34d399', '#c084fc'];
-            const twentyNodes = Array.from({ length: 20 }, (_, i) => {
-                const tier = i < 6 ? 0.34 : (i < 14 ? 0.68 : 1.0);
-                const angle = (i / (i < 6 ? 6 : (i < 14 ? 8 : 6))) * Math.PI * 2 + (i % 2) * 0.3;
+            const nodePalette = ['#f0abfc', '#7dd3fc', '#34d399', '#facc15', '#f472b6'];
+            // 40 monedas distribuidas con amplitud en 4 anillos y flotación orgánica dentro de su zona izquierda
+            const fortyCoins = Array.from({ length: 40 }, (_, i) => {
+                const ring = i < 8 ? 0.28 : (i < 18 ? 0.56 : (i < 30 ? 0.84 : 1.08));
+                const countInRing = i < 8 ? 8 : (i < 18 ? 10 : (i < 30 ? 12 : 10));
+                const idxInRing = i < 8 ? i : (i < 18 ? i - 8 : (i < 30 ? i - 18 : i - 30));
+                const angle = (idxInRing / countInRing) * Math.PI * 2 + ring * 0.45;
                 return {
-                    nxRatio: Math.cos(angle) * tier,
-                    nyRatio: Math.sin(angle) * tier,
-                    r: 6.8 + (i % 3) * 1.4,
+                    nxRatio: Math.cos(angle) * ring,
+                    nyRatio: Math.sin(angle) * ring,
+                    phase: i * 0.55,
+                    r: 5.6 + (i % 3) * 1.2,
                     color: nodePalette[i % nodePalette.length],
                     imgIdx: i % MINI_NODE_LOGOS.length
                 };
@@ -1863,7 +1877,7 @@
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
                 const rect = stage.getBoundingClientRect();
                 w = Math.max(rect.width, 280);
-                h = Math.max(rect.height, 175);
+                h = Math.max(rect.height, 185);
                 canvas.width = Math.floor(w * dpr);
                 canvas.height = Math.floor(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1875,8 +1889,8 @@
                 ctx.save();
                 ctx.strokeStyle = color;
                 ctx.shadowColor = color;
-                ctx.shadowBlur = 11 + creatorZapPower * 12;
-                ctx.lineWidth = 1.6 + creatorZapPower * 1.0;
+                ctx.shadowBlur = 12 + creatorZapPower * 12;
+                ctx.lineWidth = 1.7 + creatorZapPower * 1.0;
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 const steps = 5;
@@ -1896,15 +1910,15 @@
             function frame() {
                 if (canvas.offsetParent !== null) {
                     if (w === 0 || h === 0) resize();
-                    t += 0.03 + creatorZapPower * 0.025;
+                    t += 0.032 + creatorZapPower * 0.025;
                     creatorZapPower = Math.max(0, creatorZapPower - 0.02);
                     ctx.clearRect(0, 0, w, h);
 
                     const activeTok = ECOSYSTEM_TOKENS[activeShowcaseKey] || ECOSYSTEM_TOKENS.ZARD;
 
-                    // Cuadrícula sutil ciber-espacial morado/azul clarito
+                    // Cuadrícula ciber-espacial sutil
                     ctx.save();
-                    ctx.strokeStyle = 'rgba(224, 242, 254, 0.11)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
                     ctx.lineWidth = 1;
                     const gridStep = 24;
                     for (let gx = 0; gx < w; gx += gridStep) {
@@ -1928,8 +1942,8 @@
                         const fh = 15 + Math.sin(t * 5.2 + i * 1.1) * 6 + creatorZapPower * 13;
                         const grad = ctx.createLinearGradient(fx, h, fx, h - fh);
                         grad.addColorStop(0, '#c084fc');
-                        grad.addColorStop(0.55, '#7dd3fc');
-                        grad.addColorStop(1, 'rgba(125,211,252,0)');
+                        grad.addColorStop(0.55, '#6ee7b7');
+                        grad.addColorStop(1, 'rgba(110,231,183,0)');
                         ctx.save();
                         ctx.fillStyle = grad;
                         ctx.globalAlpha = 0.52;
@@ -1949,7 +1963,7 @@
                         if (sp.x < 0) sp.x = 1;
                         if (sp.x > 1) sp.x = 0;
                         ctx.save();
-                        ctx.fillStyle = '#f0f9ff';
+                        ctx.fillStyle = '#ffffff';
                         ctx.shadowColor = activeTok.color;
                         ctx.shadowBlur = 8;
                         ctx.beginPath();
@@ -1958,35 +1972,41 @@
                         ctx.restore();
                     });
 
-                    // Coordenadas siempre horizontales: Izquierda (20 nodos) | Centro (Logo) | Derecha (3 ondas)
-                    const bCx = w * 0.18;
+                    // Coordenadas siempre horizontales con límites estrictos para no salirse del marco
+                    const colLeftMaxX = w * 0.38;
+                    const colLeftMinX = 12;
+                    const bCx = w * 0.2;
                     const bCy = h * 0.54;
-                    const spreadX = Math.min(w * 0.14, 66);
-                    const spreadY = Math.min(h * 0.34, 62);
+                    const spreadX = Math.min(w * 0.165, 82);
+                    const spreadY = Math.min(h * 0.36, 68);
                     const mCx = w * 0.5;
                     const mCy = h * 0.54;
-                    const gLeft = w * 0.65;
-                    const gRight = w * 0.965;
+                    const gLeft = w * 0.63;
+                    const gRight = w * 0.975;
                     const midY = h * 0.54;
-                    const waveAmpBase = Math.min(h * 0.24, 42);
+                    const waveAmpBase = Math.min(h * 0.28, 52);
 
-                    // 3. 20 Nodos con circuitos y mini-logos a la izquierda
-                    twentyNodes.forEach((nd, idx) => {
-                        const nx = bCx + nd.nxRatio * spreadX + Math.cos(t * 1.4 + idx * 0.6) * 2;
-                        const ny = bCy + nd.nyRatio * spreadY + Math.sin(t * 1.4 + idx * 0.6) * 2;
+                    // 3. 40 Monedas flotantes con circuitos a la izquierda
+                    fortyCoins.forEach((nd, idx) => {
+                        const floatX = Math.cos(t * 1.6 + nd.phase) * 5.2;
+                        const floatY = Math.sin(t * 2.0 + nd.phase) * 5.5;
+                        let nx = bCx + nd.nxRatio * spreadX + floatX;
+                        let ny = bCy + nd.nyRatio * spreadY + floatY;
+                        nx = Math.max(colLeftMinX + nd.r, Math.min(colLeftMaxX - nd.r, nx));
+                        ny = Math.max(20 + nd.r, Math.min(h - 14 - nd.r, ny));
 
                         ctx.save();
-                        ctx.strokeStyle = 'rgba(224, 242, 254, 0.5)';
-                        ctx.lineWidth = 1.25;
+                        ctx.strokeStyle = 'rgba(240, 171, 252, 0.42)';
+                        ctx.lineWidth = 1.1;
                         ctx.beginPath();
                         ctx.moveTo(bCx, bCy);
                         ctx.lineTo(nx, bCy);
                         ctx.lineTo(nx, ny);
                         ctx.stroke();
 
-                        ctx.fillStyle = '#3b1d7a';
+                        ctx.fillStyle = '#4c1d95';
                         ctx.strokeStyle = nd.color;
-                        ctx.lineWidth = 1.8;
+                        ctx.lineWidth = 1.7;
                         ctx.shadowColor = nd.color;
                         ctx.shadowBlur = 9;
                         ctx.beginPath();
@@ -1998,47 +2018,47 @@
                         if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
                             ctx.save();
                             ctx.beginPath();
-                            ctx.arc(nx, ny, Math.max(nd.r - 1.6, 3.5), 0, Math.PI * 2);
+                            ctx.arc(nx, ny, Math.max(nd.r - 1.4, 3.2), 0, Math.PI * 2);
                             ctx.clip();
                             ctx.drawImage(imgObj, nx - nd.r, ny - nd.r, nd.r * 2, nd.r * 2);
                             ctx.restore();
                         }
                         ctx.restore();
 
-                        if (Math.random() < 0.04 + creatorZapPower * 0.12) {
+                        if (idx % 3 === 0 && Math.random() < 0.05 + creatorZapPower * 0.12) {
                             drawCrispBolt(nx, ny, mCx, mCy, nd.color);
                         }
                     });
 
-                    // Hub central izquierdo
+                    // Núcleo central izquierdo del circuito
                     ctx.save();
-                    ctx.fillStyle = '#4c1d95';
-                    ctx.strokeStyle = '#e0f2fe';
+                    ctx.fillStyle = '#581c87';
+                    ctx.strokeStyle = '#ffffff';
                     ctx.lineWidth = 2.2;
-                    ctx.shadowColor = activeTok.color;
-                    ctx.shadowBlur = 14;
+                    ctx.shadowColor = '#f0abfc';
+                    ctx.shadowBlur = 15;
                     ctx.beginPath();
                     ctx.arc(bCx, bCy, 11, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.stroke();
                     ctx.restore();
 
-                    // 4. Tres (3) ondas animadas a la derecha
-                    const gw = Math.max(gRight - gLeft, 70);
+                    // 4. Tres (3) ondas llamativas animadas a la derecha
+                    const gw = Math.max(gRight - gLeft, 76);
                     const wavesConfig = [
-                        { color: '#ffffff', amp: waveAmpBase, freq: 2.3, speed: 3.1, width: 2.5 },
-                        { color: '#34d399', amp: waveAmpBase * 0.78, freq: 3.2, speed: -2.4, width: 2.1 },
-                        { color: '#facc15', amp: waveAmpBase * 0.58, freq: 4.2, speed: 4.0, width: 1.9 }
+                        { color: '#6ee7b7', fill: 'rgba(110, 231, 183, 0.16)', amp: waveAmpBase, freq: 2.2, speed: 3.4, width: 3.2 },
+                        { color: '#7dd3fc', fill: 'rgba(125, 211, 252, 0.14)', amp: waveAmpBase * 0.82, freq: 3.1, speed: -2.7, width: 2.8 },
+                        { color: '#facc15', fill: 'rgba(250, 204, 21, 0.12)', amp: waveAmpBase * 0.64, freq: 4.0, speed: 4.3, width: 2.5 }
                     ];
 
                     wavesConfig.forEach(wv => {
                         ctx.save();
                         ctx.strokeStyle = wv.color;
                         ctx.shadowColor = wv.color;
-                        ctx.shadowBlur = 9;
+                        ctx.shadowBlur = 14;
                         ctx.lineWidth = wv.width;
                         ctx.beginPath();
-                        const steps = 42;
+                        const steps = 48;
                         for (let s = 0; s <= steps; s++) {
                             const ratio = s / steps;
                             const px = gLeft + ratio * gw;
@@ -2047,11 +2067,17 @@
                             else ctx.lineTo(px, py);
                         }
                         ctx.stroke();
+
+                        ctx.lineTo(gRight, midY);
+                        ctx.lineTo(gLeft, midY);
+                        ctx.closePath();
+                        ctx.fillStyle = wv.fill;
+                        ctx.fill();
                         ctx.restore();
                     });
 
                     if (Math.random() < 0.09 + creatorZapPower * 0.2) {
-                        drawCrispBolt(mCx, mCy, gLeft, midY, '#ffffff');
+                        drawCrispBolt(mCx, mCy, gLeft, midY, '#6ee7b7');
                     }
                 }
                 requestAnimationFrame(frame);
